@@ -1,0 +1,255 @@
+{
+ "output": {
+  "path": "output/tort_gift.mp4",
+  "size": "9:16",
+  "fps": 30,
+  "crf": 20
+ },
+ "defaults": {
+  "fit": "cover",
+  "grade": null
+ },
+ "clips": [
+  {
+   "src": "input/generated/tort_bg_0.mp4",
+   "in": 0,
+   "out": 4.3,
+   "zoom": {
+    "from": 1.0,
+    "to": 1.06
+   },
+   "transition": {
+    "type": "zoom",
+    "duration": 0.3
+   }
+  },
+  {
+   "src": "input/generated/tort_bg_1.mp4",
+   "in": 0,
+   "out": 4.3,
+   "zoom": {
+    "from": 1.0,
+    "to": 1.06
+   },
+   "transition": {
+    "type": "whip",
+    "duration": 0.3
+   }
+  },
+  {
+   "src": "input/generated/tort_bg_2.mp4",
+   "in": 0,
+   "out": 4.3,
+   "zoom": {
+    "from": 1.0,
+    "to": 1.06
+   },
+   "transition": {
+    "type": "circle",
+    "duration": 0.3
+   }
+  },
+  {
+   "src": "input/generated/tort_bg_3.mp4",
+   "in": 0,
+   "out": 4.3,
+   "zoom": {
+    "from": 1.0,
+    "to": 1.06
+   },
+   "transition": {
+    "type": "zoom",
+    "duration": 0.3
+   }
+  },
+  {
+   "src": "input/generated/tort_bg_4.mp4",
+   "in": 0,
+   "out": 8.0,
+   "zoom": {
+    "from": 1.0,
+    "to": 1.08
+   }
+  }
+ ],
+ "motion": [
+  {
+   "template": "kinetic",
+   "start": 0.05,
+   "duration": 3.95,
+   "params": {
+    "icon": "🎁",
+    "lines": [
+     "Для вас",
+     "небольшой",
+     "*подарок*"
+    ],
+    "color": "#151515",
+    "accent": "#FFFFFF",
+    "deco_colors": [
+     "#FFFFFF",
+     "#FF8A00",
+     "#FFF6B0"
+    ],
+    "size": 0.12,
+    "delay": 0.15
+   }
+  },
+  {
+   "template": "kinetic",
+   "start": 4.05,
+   "duration": 3.95,
+   "params": {
+    "icon": "🎂",
+    "lines": [
+     "Пиши слово",
+     "*«ТОРТ»*"
+    ],
+    "caption": "чтобы его *получить*",
+    "color": "#151515",
+    "accent": "#FFFFFF",
+    "deco_colors": [
+     "#FFFFFF",
+     "#FF8A00",
+     "#FFF6B0"
+    ],
+    "size": 0.13,
+    "delay": 0.15
+   }
+  },
+  {
+   "template": "kinetic",
+   "start": 8.05,
+   "duration": 3.95,
+   "params": {
+    "icon": "💛",
+    "lines": [
+     "Благодарим",
+     "за вашу",
+     "*активность*"
+    ],
+    "color": "#151515",
+    "accent": "#FFFFFF",
+    "deco_colors": [
+     "#FFFFFF",
+     "#FF8A00",
+     "#FFF6B0"
+    ],
+    "size": 0.11,
+    "word_step": 0.18,
+    "delay": 0.15
+   }
+  },
+  {
+   "template": "kinetic",
+   "start": 12.05,
+   "duration": 3.95,
+   "params": {
+    "icon": "🥳",
+    "lines": [
+     "Будем рады",
+     "скрасить ваш",
+     "*праздник!*"
+    ],
+    "color": "#151515",
+    "accent": "#FFFFFF",
+    "deco_colors": [
+     "#FFFFFF",
+     "#FF8A00",
+     "#FFF6B0"
+    ],
+    "size": 0.105,
+    "word_step": 0.2,
+    "delay": 0.15
+   }
+  },
+  {
+   "template": "kinetic",
+   "start": 16.05,
+   "duration": 7.95,
+   "params": {
+    "icon": "🎂",
+    "lines": [
+     "Пиши слово",
+     "*«ТОРТ»*"
+    ],
+    "caption": "и забирай свой *подарок* 🎁",
+    "caption_time": 2.0,
+    "color": "#151515",
+    "accent": "#FFFFFF",
+    "deco_colors": [
+     "#FFFFFF",
+     "#FF8A00",
+     "#FFF6B0"
+    ],
+    "size": 0.14,
+    "delay": 0.15,
+    "word_times": [
+     0.4,
+     0.5,
+     1.95
+    ]
+   }
+  },
+  {
+   "template": "progress",
+   "start": 0,
+   "duration": 24.0,
+   "params": {
+    "accent": "#151515",
+    "thickness": 0.005
+   }
+  }
+ ],
+ "music": {
+  "src": "input/generated/music_tort.wav",
+  "volume": 0.9,
+  "duck": false,
+  "fade_in": 0.05,
+  "fade_out": 2.0,
+  "loop": false
+ },
+ "sfx": {
+  "transitions": "whoosh",
+  "volume": 0.35,
+  "extra": [
+   {
+    "src": "pop",
+    "at": 0.5,
+    "volume": 0.5
+   },
+   {
+    "src": "impact",
+    "at": 4.45,
+    "volume": 0.7
+   },
+   {
+    "src": "pop",
+    "at": 8.4,
+    "volume": 0.45
+   },
+   {
+    "src": "pop",
+    "at": 12.4,
+    "volume": 0.45
+   },
+   {
+    "src": "riser",
+    "at": 16.2,
+    "volume": 0.4
+   },
+   {
+    "src": "impact",
+    "at": 18.0,
+    "volume": 0.8
+   },
+   {
+    "src": "ding",
+    "at": 20.1,
+    "volume": 0.4
+   }
+  ]
+ },
+ "vignette": 0.15,
+ "loudness": -14
+}
