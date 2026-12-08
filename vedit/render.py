@@ -269,7 +269,9 @@ def render(spec_path, preview=False):
         else:
             td = min(td, segs[i - 1][1] * 0.5, di * 0.5)
             off = cur_len - td
-            fc.append(f"{cur_v}[{i}:v]xfade=transition={typ}:duration={td:.3f}:offset={off:.3f}{nv}")
+            # после concat timebase меняется — выравниваем, иначе xfade падает
+            fc.append(f"{cur_v}settb=AVTB[xa{i}];[{i}:v]settb=AVTB[xb{i}];"
+                      f"[xa{i}][xb{i}]xfade=transition={typ}:duration={td:.3f}:offset={off:.3f}{nv}")
             fc.append(f"{cur_a}[{i}:a]acrossfade=d={td:.3f}:c1=tri:c2=tri{na}")
             starts.append(off)
             trans_marks.append((off + td / 2, typ, clips[i - 1]))

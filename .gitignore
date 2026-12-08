@@ -7,3 +7,6 @@ __pycache__/
 *.pyc
 .DS_Store
 input/generated/
+
+# исходники с личными данными (телефон, ФИО) — не коммитим
+input/wa/

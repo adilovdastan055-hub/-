@@ -1,0 +1,695 @@
+{
+ "output": {
+  "path": "output/egov_spravka_tv.mp4",
+  "size": "16:9",
+  "fps": 30,
+  "crf": 18
+ },
+ "defaults": {
+  "fit": "cover",
+  "grade": "none",
+  "transition": "cut"
+ },
+ "clips": [
+  {
+   "title": "КТО *ПРОПИСАН* В КВАРТИРЕ?",
+   "subtitle": "Справка о зарегистрированных лицах — пошагово, 2 способа",
+   "duration": 5.0,
+   "bg": "#0B1A2C",
+   "anim": "zoom",
+   "font": "Unbounded Black",
+   "accent": "#2FD38A",
+   "size": 0.062,
+   "subtitle_color": "#C9D6E3",
+   "transition": {
+    "type": "dip",
+    "duration": 0.5
+   }
+  },
+  {
+   "title": "СПОСОБ *1*",
+   "subtitle": "Через компьютер — портал egov.kz (нужна ЭЦП)",
+   "duration": 3.0,
+   "bg": "#0B1A2C",
+   "anim": "zoom",
+   "font": "Unbounded Black",
+   "accent": "#2FD38A",
+   "size": 0.09,
+   "subtitle_color": "#C9D6E3",
+   "transition": {
+    "type": "dip",
+    "duration": 0.5
+   }
+  },
+  {
+   "src": "input/wa/v1_tv.mp4",
+   "in": 0.0,
+   "out": 4.3,
+   "fit": "cover",
+   "grade": "none"
+  },
+  {
+   "src": "input/wa/v1_tv.mp4",
+   "in": 5.0,
+   "out": 12.0,
+   "fit": "cover",
+   "grade": "none"
+  },
+  {
+   "src": "input/wa/v1_tv.mp4",
+   "in": 12.3,
+   "out": 23.7,
+   "fit": "cover",
+   "grade": "none"
+  },
+  {
+   "src": "input/wa/v1_tv.mp4",
+   "in": 23.8,
+   "out": 34.5,
+   "fit": "cover",
+   "grade": "none"
+  },
+  {
+   "src": "input/wa/v1_tv.mp4",
+   "in": 34.5,
+   "out": 42.8,
+   "fit": "cover",
+   "grade": "none"
+  },
+  {
+   "src": "input/wa/v1_tv.mp4",
+   "in": 44.0,
+   "out": 47.6,
+   "fit": "cover",
+   "grade": "none"
+  },
+  {
+   "src": "input/wa/v1_tv.mp4",
+   "in": 48.0,
+   "out": 56.1,
+   "fit": "cover",
+   "grade": "none"
+  },
+  {
+   "src": "input/wa/v1_tv.mp4",
+   "in": 56.1,
+   "out": 65.4,
+   "fit": "cover",
+   "grade": "none"
+  },
+  {
+   "src": "input/wa/v1_tv.mp4",
+   "in": 65.5,
+   "out": 69.9,
+   "fit": "cover",
+   "grade": "none"
+  },
+  {
+   "src": "input/wa/v1_tv.mp4",
+   "in": 70.1,
+   "out": 81.2,
+   "fit": "cover",
+   "grade": "none",
+   "transition": {
+    "type": "dip",
+    "duration": 0.5
+   }
+  },
+  {
+   "title": "СПОСОБ *2*",
+   "subtitle": "Через телефон — приложение eGov Mobile",
+   "duration": 3.0,
+   "bg": "#0B1A2C",
+   "anim": "zoom",
+   "font": "Unbounded Black",
+   "accent": "#2FD38A",
+   "size": 0.09,
+   "subtitle_color": "#C9D6E3",
+   "transition": {
+    "type": "dip",
+    "duration": 0.5
+   }
+  },
+  {
+   "src": "input/wa/v2_tv.mp4",
+   "in": 0.0,
+   "out": 4.6,
+   "fit": "cover",
+   "grade": "none",
+   "mute": true,
+   "speed": 1.0
+  },
+  {
+   "src": "input/wa/v2_tv.mp4",
+   "in": 4.6,
+   "out": 9.3,
+   "fit": "cover",
+   "grade": "none",
+   "mute": true,
+   "speed": 1.0
+  },
+  {
+   "src": "input/wa/v2_tv.mp4",
+   "in": 9.3,
+   "out": 14.1,
+   "fit": "cover",
+   "grade": "none",
+   "mute": true,
+   "speed": 1.0
+  },
+  {
+   "src": "input/wa/v2_tv.mp4",
+   "in": 14.1,
+   "out": 21.2,
+   "fit": "cover",
+   "grade": "none",
+   "mute": true,
+   "speed": 1.0
+  },
+  {
+   "src": "input/wa/v2_tv.mp4",
+   "in": 21.2,
+   "out": 23.5,
+   "fit": "cover",
+   "grade": "none",
+   "mute": true,
+   "speed": 1.0
+  },
+  {
+   "src": "input/wa/v2_tv.mp4",
+   "in": 23.5,
+   "out": 31.0,
+   "fit": "cover",
+   "grade": "none",
+   "mute": true,
+   "speed": 1.0
+  },
+  {
+   "src": "input/wa/v2_tv.mp4",
+   "in": 31.0,
+   "out": 35.3,
+   "fit": "cover",
+   "grade": "none",
+   "mute": true,
+   "speed": 2.0
+  },
+  {
+   "src": "input/wa/v2_tv.mp4",
+   "in": 35.3,
+   "out": 42.6,
+   "fit": "cover",
+   "grade": "none",
+   "mute": true,
+   "speed": 1.0
+  },
+  {
+   "src": "input/wa/v2_tv.mp4",
+   "in": 42.6,
+   "out": 49.3,
+   "fit": "cover",
+   "grade": "none",
+   "mute": true,
+   "speed": 1.0
+  },
+  {
+   "src": "input/wa/v2_tv.mp4",
+   "in": 49.3,
+   "out": 56.6,
+   "fit": "cover",
+   "grade": "none",
+   "mute": true,
+   "speed": 1.0,
+   "freeze_end": 2.5,
+   "transition": {
+    "type": "dip",
+    "duration": 0.5
+   }
+  },
+  {
+   "title": "*ГОТОВО!*",
+   "subtitle": "Сохраните скриншот списка и предоставьте туда, где его требуют",
+   "duration": 5.0,
+   "bg": "#0B1A2C",
+   "anim": "zoom",
+   "font": "Unbounded Black",
+   "accent": "#2FD38A",
+   "size": 0.1,
+   "subtitle_color": "#C9D6E3",
+   "transition": "cut"
+  }
+ ],
+ "overlays": [
+  {
+   "text": "Как узнать, кто *прописан* в вашей квартире",
+   "start": 7.15,
+   "end": 11.3,
+   "anim": "slide_up",
+   "pos": [
+    0.5,
+    0.918
+   ],
+   "size": 0.026,
+   "font": "Montserrat Bold",
+   "color": "#FFFFFF",
+   "accent": "#2FD38A",
+   "outline": 0,
+   "fade_out": 150
+  },
+  {
+   "text": "*ШАГ 1*   Откройте портал *egov.kz* и нажмите *«Войти»*",
+   "start": 11.450000000000001,
+   "end": 18.3,
+   "anim": "slide_up",
+   "pos": [
+    0.5,
+    0.918
+   ],
+   "size": 0.026,
+   "font": "Montserrat Bold",
+   "color": "#FFFFFF",
+   "accent": "#2FD38A",
+   "outline": 0,
+   "fade_out": 150
+  },
+  {
+   "text": "*ШАГ 2*   Для входа нужна *ЭЦП*  (нет ЭЦП — смотрите Способ 2)",
+   "start": 18.45,
+   "end": 29.7,
+   "anim": "slide_up",
+   "pos": [
+    0.5,
+    0.918
+   ],
+   "size": 0.026,
+   "font": "Montserrat Bold",
+   "color": "#FFFFFF",
+   "accent": "#2FD38A",
+   "outline": 0,
+   "fade_out": 150
+  },
+  {
+   "text": "*ШАГ 3*   Выберите файл сертификата, ключ *AUTH_RSA* и введите пароль",
+   "start": 29.849999999999998,
+   "end": 40.4,
+   "anim": "slide_up",
+   "pos": [
+    0.5,
+    0.918
+   ],
+   "size": 0.026,
+   "font": "Montserrat Bold",
+   "color": "#FFFFFF",
+   "accent": "#2FD38A",
+   "outline": 0,
+   "fade_out": 150
+  },
+  {
+   "text": "*ШАГ 4*   После входа откройте *«Личный кабинет»*",
+   "start": 40.55,
+   "end": 48.699999999999996,
+   "anim": "slide_up",
+   "pos": [
+    0.5,
+    0.918
+   ],
+   "size": 0.026,
+   "font": "Montserrat Bold",
+   "color": "#FFFFFF",
+   "accent": "#2FD38A",
+   "outline": 0,
+   "fade_out": 150
+  },
+  {
+   "text": "*ШАГ 5*   В меню слева выберите раздел *«Имущество»*",
+   "start": 48.849999999999994,
+   "end": 52.3,
+   "anim": "slide_up",
+   "pos": [
+    0.5,
+    0.918
+   ],
+   "size": 0.026,
+   "font": "Montserrat Bold",
+   "color": "#FFFFFF",
+   "accent": "#2FD38A",
+   "outline": 0,
+   "fade_out": 150
+  },
+  {
+   "text": "*ШАГ 6*   «Недвижимость» → *«Показать список зарегистрированных лиц»*",
+   "start": 52.449999999999996,
+   "end": 60.4,
+   "anim": "slide_up",
+   "pos": [
+    0.5,
+    0.918
+   ],
+   "size": 0.026,
+   "font": "Montserrat Bold",
+   "color": "#FFFFFF",
+   "accent": "#2FD38A",
+   "outline": 0,
+   "fade_out": 150
+  },
+  {
+   "text": "*ШАГ 7*   Откроется список всех, кто *прописан* в квартире",
+   "start": 60.55,
+   "end": 69.7,
+   "anim": "slide_up",
+   "pos": [
+    0.5,
+    0.918
+   ],
+   "size": 0.026,
+   "font": "Montserrat Bold",
+   "color": "#FFFFFF",
+   "accent": "#2FD38A",
+   "outline": 0,
+   "fade_out": 150
+  },
+  {
+   "text": "*ШАГ 8*   Сделайте *скриншот* страницы или нажмите *«Скачать список»*",
+   "start": 69.85000000000001,
+   "end": 74.10000000000001,
+   "anim": "slide_up",
+   "pos": [
+    0.5,
+    0.918
+   ],
+   "size": 0.026,
+   "font": "Montserrat Bold",
+   "color": "#FFFFFF",
+   "accent": "#2FD38A",
+   "outline": 0,
+   "fade_out": 150
+  },
+  {
+   "text": "Отдельную адресную справку сейчас *не выдают* — используйте этот способ",
+   "start": 74.25000000000001,
+   "end": 84.70000000000002,
+   "anim": "slide_up",
+   "pos": [
+    0.5,
+    0.918
+   ],
+   "size": 0.026,
+   "font": "Montserrat Bold",
+   "color": "#FFFFFF",
+   "accent": "#2FD38A",
+   "outline": 0,
+   "fade_out": 150
+  },
+  {
+   "text": "ШАГ 1",
+   "start": 87.30000000000001,
+   "end": 91.80000000000001,
+   "anim": "pop",
+   "pos": [
+    0.66,
+    0.33
+   ],
+   "size": 0.03,
+   "font": "Unbounded Black",
+   "color": "#0B1A2C",
+   "box": "#2FD38A",
+   "fade_out": 150
+  },
+  {
+   "text": "Откройте приложение\n*eGov Mobile*, нажмите\n«Вход / Регистрация»\nи выберите *«Выпустить новые»*",
+   "start": 87.45000000000002,
+   "end": 91.80000000000001,
+   "anim": "slide_up",
+   "pos": [
+    0.66,
+    0.52
+   ],
+   "size": 0.036,
+   "font": "Montserrat Bold",
+   "color": "#FFFFFF",
+   "accent": "#2FD38A",
+   "outline": 0,
+   "fade_out": 150
+  },
+  {
+   "text": "ШАГ 2",
+   "start": 91.9,
+   "end": 96.50000000000001,
+   "anim": "pop",
+   "pos": [
+    0.66,
+    0.33
+   ],
+   "size": 0.03,
+   "font": "Unbounded Black",
+   "color": "#0B1A2C",
+   "box": "#2FD38A",
+   "fade_out": 150
+  },
+  {
+   "text": "Нажмите *«Войти»*",
+   "start": 92.05000000000001,
+   "end": 96.50000000000001,
+   "anim": "slide_up",
+   "pos": [
+    0.66,
+    0.52
+   ],
+   "size": 0.036,
+   "font": "Montserrat Bold",
+   "color": "#FFFFFF",
+   "accent": "#2FD38A",
+   "outline": 0,
+   "fade_out": 150
+  },
+  {
+   "text": "ШАГ 3",
+   "start": 96.60000000000001,
+   "end": 101.30000000000001,
+   "anim": "pop",
+   "pos": [
+    0.66,
+    0.33
+   ],
+   "size": 0.03,
+   "font": "Unbounded Black",
+   "color": "#0B1A2C",
+   "box": "#2FD38A",
+   "fade_out": 150
+  },
+  {
+   "text": "Введите *номер телефона*\nи код из SMS",
+   "start": 96.75000000000001,
+   "end": 101.30000000000001,
+   "anim": "slide_up",
+   "pos": [
+    0.66,
+    0.52
+   ],
+   "size": 0.036,
+   "font": "Montserrat Bold",
+   "color": "#FFFFFF",
+   "accent": "#2FD38A",
+   "outline": 0,
+   "fade_out": 150
+  },
+  {
+   "text": "ШАГ 4",
+   "start": 101.4,
+   "end": 108.4,
+   "anim": "pop",
+   "pos": [
+    0.66,
+    0.33
+   ],
+   "size": 0.03,
+   "font": "Unbounded Black",
+   "color": "#0B1A2C",
+   "box": "#2FD38A",
+   "fade_out": 150
+  },
+  {
+   "text": "Пройдите *видео-проверку*:\nвключите фронтальную\nкамеру",
+   "start": 101.55000000000001,
+   "end": 108.4,
+   "anim": "slide_up",
+   "pos": [
+    0.66,
+    0.52
+   ],
+   "size": 0.036,
+   "font": "Montserrat Bold",
+   "color": "#FFFFFF",
+   "accent": "#2FD38A",
+   "outline": 0,
+   "fade_out": 150
+  },
+  {
+   "text": "ШАГ 5",
+   "start": 108.5,
+   "end": 110.7,
+   "anim": "pop",
+   "pos": [
+    0.66,
+    0.33
+   ],
+   "size": 0.03,
+   "font": "Unbounded Black",
+   "color": "#0B1A2C",
+   "box": "#2FD38A",
+   "fade_out": 150
+  },
+  {
+   "text": "Разрешите доступ\nк данным — *«Разрешить»*",
+   "start": 108.65,
+   "end": 110.7,
+   "anim": "slide_up",
+   "pos": [
+    0.66,
+    0.52
+   ],
+   "size": 0.036,
+   "font": "Montserrat Bold",
+   "color": "#FFFFFF",
+   "accent": "#2FD38A",
+   "outline": 0,
+   "fade_out": 150
+  },
+  {
+   "text": "ШАГ 6",
+   "start": 110.8,
+   "end": 118.2,
+   "anim": "pop",
+   "pos": [
+    0.66,
+    0.33
+   ],
+   "size": 0.03,
+   "font": "Unbounded Black",
+   "color": "#0B1A2C",
+   "box": "#2FD38A",
+   "fade_out": 150
+  },
+  {
+   "text": "Придумайте *пароль для ЭЦП*\nи нажмите «Продолжить».\nЗапомните его!",
+   "start": 110.95,
+   "end": 118.2,
+   "anim": "slide_up",
+   "pos": [
+    0.66,
+    0.52
+   ],
+   "size": 0.036,
+   "font": "Montserrat Bold",
+   "color": "#FFFFFF",
+   "accent": "#2FD38A",
+   "outline": 0,
+   "fade_out": 150
+  },
+  {
+   "text": "ШАГ 7",
+   "start": 120.44999999999999,
+   "end": 127.65,
+   "anim": "pop",
+   "pos": [
+    0.66,
+    0.33
+   ],
+   "size": 0.03,
+   "font": "Unbounded Black",
+   "color": "#0B1A2C",
+   "box": "#2FD38A",
+   "fade_out": 150
+  },
+  {
+   "text": "Придумайте *код быстрого\nдоступа* из 4 цифр\nи повторите его",
+   "start": 120.6,
+   "end": 127.65,
+   "anim": "slide_up",
+   "pos": [
+    0.66,
+    0.52
+   ],
+   "size": 0.036,
+   "font": "Montserrat Bold",
+   "color": "#FFFFFF",
+   "accent": "#2FD38A",
+   "outline": 0,
+   "fade_out": 150
+  },
+  {
+   "text": "ШАГ 8",
+   "start": 127.75,
+   "end": 134.35,
+   "anim": "pop",
+   "pos": [
+    0.66,
+    0.33
+   ],
+   "size": 0.03,
+   "font": "Unbounded Black",
+   "color": "#0B1A2C",
+   "box": "#2FD38A",
+   "fade_out": 150
+  },
+  {
+   "text": "Откройте вкладку *«Профиль»*\n→ раздел *«Недвижимость»*",
+   "start": 127.9,
+   "end": 134.35,
+   "anim": "slide_up",
+   "pos": [
+    0.66,
+    0.52
+   ],
+   "size": 0.036,
+   "font": "Montserrat Bold",
+   "color": "#FFFFFF",
+   "accent": "#2FD38A",
+   "outline": 0,
+   "fade_out": 150
+  },
+  {
+   "text": "ШАГ 9",
+   "start": 134.45,
+   "end": 143.65,
+   "anim": "pop",
+   "pos": [
+    0.66,
+    0.33
+   ],
+   "size": 0.03,
+   "font": "Unbounded Black",
+   "color": "#0B1A2C",
+   "box": "#2FD38A",
+   "fade_out": 150
+  },
+  {
+   "text": "Здесь видно, кто\n*зарегистрирован*\nпо вашему адресу",
+   "start": 134.6,
+   "end": 143.65,
+   "anim": "slide_up",
+   "pos": [
+    0.66,
+    0.52
+   ],
+   "size": 0.036,
+   "font": "Montserrat Bold",
+   "color": "#FFFFFF",
+   "accent": "#2FD38A",
+   "outline": 0,
+   "fade_out": 150
+  }
+ ],
+ "music": {
+  "src": "input/generated/egov_music.wav",
+  "volume": 0.22,
+  "duck": true,
+  "fade_in": 0.5,
+  "fade_out": 3,
+  "loop": true
+ },
+ "sfx": {
+  "transitions": "swoosh",
+  "volume": 0.3
+ },
+ "loudness": -14
+}
