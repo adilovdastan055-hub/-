@@ -349,7 +349,13 @@ starts[0] = 0;
 const END = P.end || (starts[N - 1] + DEF[N - 1]);
 const durs = starts.map((s, i) => (i < N - 1 ? starts[i + 1] : END) - s);
 // офсеты внутри сцены считаются от момента, когда камера доехала, и растягиваются под фактическую длину сцены
-const sceneT = (i, off) => starts[i] - (i ? TR * .2 : 0) + off * Math.min(1.25, Math.max(.75, durs[i] / DEF[i]));
+// warp: {сцена: [[офсет по проекту, офсет по голосу], ...]} — кусочно-линейная привязка к словам
+const WARP = P.warp || {};
+function wmap(w, x) { if (x <= w[0][0]) return w[0][1] + (x - w[0][0]);
+  for (let k = 1; k < w.length; k++) if (x <= w[k][0]) { const [x0, y0] = w[k - 1], [x1, y1] = w[k]; return y0 + (y1 - y0) * (x - x0) / (x1 - x0); }
+  const [xl, yl] = w[w.length - 1]; return yl + (x - xl); }
+const sceneT = (i, off) => WARP[i] ? starts[i] + wmap(WARP[i], off)
+  : starts[i] - (i ? TR * .2 : 0) + off * Math.min(1.25, Math.max(.75, durs[i] / DEF[i]));
 
 // телефон: состояние по сценам (null — нет телефона); экран по сценам
 const PH = [null, null, null, { x: 540, y: 1100, s: .76 }, { x: 540, y: 1080, s: .78 }, null, null, null, null,
