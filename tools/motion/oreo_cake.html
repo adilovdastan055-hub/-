@@ -1,0 +1,438 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* Торт «Орео» — деконструкция: полноэкранная векторная моушн-графика без съёмки (42 с).
+   Всё (торт, печенье, ингредиенты, миски) нарисовано в SVG и анимируется через window.seek(t). */
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #0b0605; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; overflow: hidden; }
+svg { position: absolute; left: 0; top: 0; overflow: visible; }
+#txt { position: absolute; inset: 0; }
+.tx { position: absolute; left: 0; right: 0; text-align: center; color: #FFF4E4; padding: 0 70px; }
+.kick { font: 800 30px 'Montserrat'; letter-spacing: .18em; text-transform: uppercase; }
+.kick span { background: rgba(245,185,74,.14); border: 2px solid rgba(245,185,74,.55); color: #F5B94A; border-radius: 999px; padding: .45em 1.1em; }
+.h { font: 800 78px/1.08 'Unbounded'; letter-spacing: -.02em; text-shadow: 0 6px 30px rgba(0,0,0,.5); }
+.h b, .sub b { color: #F5B94A; font-weight: inherit; }
+.big { font: 800 150px/1 'Unbounded'; letter-spacing: -.03em; color: #F5B94A; text-shadow: 0 0 60px rgba(245,185,74,.45); }
+.sub { font: 700 44px/1.2 'Montserrat'; color: rgba(255,244,228,.88); }
+.row { position: absolute; left: 40px; right: 40px; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 16px; }
+.chip { font: 800 36px 'Montserrat'; color: #2A160E; background: #FFF4E4; border-radius: 999px; padding: .42em 1em;
+        box-shadow: 0 10px 30px rgba(0,0,0,.4); white-space: nowrap; }
+.chip.acc { background: #F5B94A; }
+.chip.dark { background: rgba(255,244,228,.1); color: #FFF4E4; border: 2px solid rgba(255,244,228,.25); }
+.brand { font: 800 56px 'Unbounded'; color: #2A160E; background: linear-gradient(90deg, #F5B94A, #FFD98A); border-radius: 999px;
+         padding: .38em 1.1em; box-shadow: 0 0 60px rgba(245,185,74,.45); display: inline-block; }
+#field { position: absolute; left: 110px; right: 110px; top: 1400px; height: 118px; border-radius: 60px; background: rgba(255,244,228,.1);
+         border: 3px solid rgba(255,244,228,.3); display: flex; align-items: center; padding: 0 20px 0 26px; gap: 22px; }
+#field .av { width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #F5B94A, #8A4B22); flex: none; }
+#field .in { flex: 1; font: 800 54px 'Unbounded'; color: #FFF4E4; white-space: nowrap; }
+#field .in i { font-style: normal; color: #F5B94A; }
+#field .ph { color: rgba(255,244,228,.4); font: 600 38px 'Montserrat'; }
+#field .send { width: 84px; height: 84px; border-radius: 50%; background: #F5B94A; flex: none; display: flex; align-items: center; justify-content: center; }
+#flash { position: absolute; inset: 0; background: #FFF4E4; opacity: 0; }
+#vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 48%, transparent 55%, rgba(0,0,0,.55) 100%); }
+</style></head><body><div id="stage"><svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><div id="vig"></div><div id="txt"></div><div id="flash"></div></div>
+<script>
+const P = window.PARAMS || {};
+const W = P._w || innerWidth;
+document.getElementById('stage').style.transform = `scale(${W / 1080})`;
+const NS = 'http://www.w3.org/2000/svg', sv = document.getElementById('sv'), txt = document.getElementById('txt');
+const ACC = '#F5B94A';
+
+// ---------- утилиты ----------
+const clamp = x => Math.max(0, Math.min(1, x));
+const lin = (t, a, b) => clamp((t - a) / (b - a));
+const oC = x => 1 - Math.pow(1 - x, 3);
+const iC = x => x * x * x;
+const ioC = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const oB = x => { const c1 = 1.70158, c3 = c1 + 1; return x <= 0 ? 0 : 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const mix = (a, b, k) => a + (b - a) * k;
+let seed = 11; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+function G(parent, html) { const e = document.createElementNS(NS, 'g'); if (html) e.innerHTML = html; (parent || sv).appendChild(e); return e; }
+function tr(e, x, y, s = 1, r = 0, o = 1, sy) {
+  e.setAttribute('transform', `translate(${x},${y}) rotate(${r}) scale(${s},${sy == null ? s : sy})`);
+  e.style.opacity = o; e.style.display = o <= 0.002 ? 'none' : '';
+}
+// падение с гравитацией + маленький отскок: 0 → на месте
+function drop(t, T, H = 1100, d = .42) {
+  if (t < T) return -H;
+  const p = lin(t, T, T + d); if (p < 1) return -H * (1 - p * p);
+  const q = lin(t, T + d, T + d + .2); return -22 * Math.sin(Math.PI * q);
+}
+// точка на квадратичной кривой
+const qb = (p0, p1, p2, k) => (1 - k) * (1 - k) * p0 + 2 * (1 - k) * k * p1 + k * k * p2;
+
+// ---------- градиенты ----------
+G(null, `<defs>
+<radialGradient id="bg" cx="50%" cy="46%" r="72%"><stop offset="0" stop-color="#3d2318"/><stop offset=".55" stop-color="#1a0e0a"/><stop offset="1" stop-color="#070403"/></radialGradient>
+<linearGradient id="spS" x1="0" x2="1"><stop offset="0" stop-color="#1f0f09"/><stop offset=".33" stop-color="#5c3423"/><stop offset=".55" stop-color="#4b2a1c"/><stop offset="1" stop-color="#1a0c07"/></linearGradient>
+<radialGradient id="spT" cx=".45" cy=".4" r=".75"><stop offset="0" stop-color="#6a3e2a"/><stop offset="1" stop-color="#3a1f14"/></radialGradient>
+<linearGradient id="crS" x1="0" x2="1"><stop offset="0" stop-color="#bfb19c"/><stop offset=".38" stop-color="#fffaf0"/><stop offset=".65" stop-color="#f1e8da"/><stop offset="1" stop-color="#ad9f8a"/></linearGradient>
+<radialGradient id="crT" cx=".45" cy=".4" r=".75"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#e9dfcd"/></radialGradient>
+<linearGradient id="ckS" x1="0" x2="1"><stop offset="0" stop-color="#080505"/><stop offset=".38" stop-color="#2f2624"/><stop offset="1" stop-color="#060404"/></linearGradient>
+<radialGradient id="ckT" cx=".45" cy=".4" r=".75"><stop offset="0" stop-color="#2e2523"/><stop offset="1" stop-color="#141010"/></radialGradient>
+<linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#3f454d"/><stop offset=".28" stop-color="#c9cfd7"/><stop offset=".5" stop-color="#7d848e"/><stop offset=".78" stop-color="#e6e9ee"/><stop offset="1" stop-color="#454b53"/></linearGradient>
+<linearGradient id="steelIn" x1="0" x2="1"><stop offset="0" stop-color="#5a6069"/><stop offset=".5" stop-color="#2a2e34"/><stop offset="1" stop-color="#6a7079"/></linearGradient>
+<radialGradient id="ball" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff3c9"/><stop offset=".35" stop-color="#e8b14f"/><stop offset="1" stop-color="#6e4115"/></radialGradient>
+<linearGradient id="glz" x1="0" x2="1"><stop offset="0" stop-color="#0f0806"/><stop offset=".4" stop-color="#3d2620"/><stop offset="1" stop-color="#0b0605"/></linearGradient>
+<radialGradient id="batT" cx=".45" cy=".4" r=".75"><stop offset="0" stop-color="#6b3a24"/><stop offset="1" stop-color="#2e170e"/></radialGradient>
+<radialGradient id="glow" r=".5"><stop offset="0" stop-color="rgba(245,185,74,.38)"/><stop offset="1" stop-color="rgba(245,185,74,0)"/></radialGradient>
+<radialGradient id="egg" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fff8ec"/><stop offset=".6" stop-color="#f0d7b4"/><stop offset="1" stop-color="#b98d5e"/></radialGradient>
+<linearGradient id="plate" x1="0" x2="1"><stop offset="0" stop-color="#9aa0a8"/><stop offset=".4" stop-color="#f4f6f8"/><stop offset="1" stop-color="#8a9098"/></linearGradient>
+<clipPath id="bowlClip"><ellipse rx="250" ry="62"/></clipPath>
+<filter id="sh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#000" flood-opacity=".55"/></filter>
+<filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>`);
+
+// ---------- фигуры ----------
+const cylSide = (rx, ry, h, fill) => `<path d="M${-rx},0 L${-rx},${h} A${rx},${ry} 0 0 0 ${rx},${h} L${rx},0 Z" fill="${fill}"/>`;
+const cyl = (rx, ry, h, side, top) => cylSide(rx, ry, h, `url(#${side})`) + `<ellipse rx="${rx}" ry="${ry}" fill="url(#${top})"/>`;
+const edge = (x, rx, ry) => ry * Math.sqrt(Math.max(0, 1 - (x / rx) * (x / rx)));
+
+// узор печенья: рисуем кругом и сплющиваем в эллипс
+function emboss(r, sy, word = true) {
+  let s = `<g transform="scale(1,${sy})" stroke="rgba(255,255,255,.1)" fill="none" stroke-width="${r * .03}">`;
+  s += `<circle r="${r * .9}"/><circle r="${r * .5}"/>`;
+  for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; s += `<circle cx="${Math.cos(a) * r * .7}" cy="${Math.sin(a) * r * .7}" r="${r * .1}"/>`; }
+  if (word) s += `<text text-anchor="middle" dy="${r * .12}" font-family="Unbounded" font-weight="800" font-size="${r * .32}" fill="rgba(255,255,255,.12)" stroke="none">OREO</text>`;
+  return s + '</g>';
+}
+// поры бисквита и крошки на боковой стенке
+function pores(rx, ry, h, n, col, rmin, rmax) {
+  let s = '';
+  for (let i = 0; i < n; i++) {
+    const x = (rnd() * 2 - 1) * rx * .94, e = edge(x, rx, ry), y = e + 4 + rnd() * (h - 8), r = rmin + rnd() * (rmax - rmin);
+    s += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${r.toFixed(1)}" ry="${(r * .7).toFixed(1)}" fill="${col}"/>`;
+  }
+  return s;
+}
+function chunk(x, y, r, col = '#1a1211') {
+  let s = 'M'; const n = 5 + Math.floor(rnd() * 3);
+  for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, rr = r * (.6 + rnd() * .5); s += `${(x + Math.cos(a) * rr).toFixed(1)},${(y + Math.sin(a) * rr * .8).toFixed(1)} `; }
+  return `<path d="${s}Z" fill="${col}"/>`;
+}
+function dollopSVG() {
+  return `<ellipse cy="6" rx="38" ry="14" fill="rgba(0,0,0,.35)"/>
+  <ellipse rx="36" ry="17" fill="url(#crT)"/><ellipse cy="-14" rx="28" ry="15" fill="url(#crT)" stroke="rgba(120,100,80,.18)" stroke-width="2"/>
+  <ellipse cy="-27" rx="19" ry="12" fill="url(#crT)" stroke="rgba(120,100,80,.18)" stroke-width="2"/>
+  <path d="M-10,-34 Q0,-56 8,-36 Z" fill="#fffdf8"/><path d="M-22,-16 Q0,-6 22,-18" stroke="rgba(120,100,80,.25)" stroke-width="2" fill="none"/>`;
+}
+function halfOreo(r = 30) {
+  const semi = (dx, fill) => `<path d="M${-r + dx},0 A${r},${r} 0 0 1 ${r + dx},0 Z" fill="${fill}"/>`;
+  return semi(8, '#0c0808') + semi(4, '#f4ecdf') + semi(0, 'url(#ckT)') +
+    `<path d="M${-r * .7},0 A${r * .7},${r * .7} 0 0 1 ${r * .7},0" stroke="rgba(255,255,255,.13)" stroke-width="2.5" fill="none" stroke-dasharray="5 5"/>
+     <path d="M${-r * .4},0 A${r * .4},${r * .4} 0 0 1 ${r * .4},0" stroke="rgba(255,255,255,.1)" stroke-width="2" fill="none"/>`;
+}
+function bowlBack() { return `<ellipse rx="252" ry="64" fill="#1a1d22"/><ellipse rx="250" ry="62" fill="url(#steelIn)"/>`; }
+function bowlFront() {
+  return `<path d="M-250,0 C-250,130 -140,175 0,175 C140,175 250,130 250,0 A250,62 0 0 1 -250,0 Z" fill="url(#steel)"/>
+  <path d="M-250,0 A250,62 0 0 0 250,0" stroke="#f4f6f9" stroke-width="5" fill="none" opacity=".8"/>
+  <path d="M-190,40 C-190,110 -120,140 -60,148" stroke="rgba(255,255,255,.35)" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+}
+const spiral = col => { let d = 'M0,0'; for (let a = 0; a < 6 * Math.PI; a += .2) { const r = a * 11; d += ` L${(Math.cos(a) * r).toFixed(1)},${(Math.sin(a) * r).toFixed(1)}`; } return `<path d="${d}" stroke="${col}" stroke-width="7" fill="none" stroke-linecap="round"/>`; };
+
+// ---------- фон ----------
+G(null, `<rect width="1080" height="1920" fill="url(#bg)"/>`);
+const rays = G(null); { let s = ''; for (let i = 0; i < 18; i++) s += `<path d="M0,0 L-60,-1300 L60,-1300 Z" fill="rgba(245,185,74,.06)" transform="rotate(${i * 20})"/>`; rays.innerHTML = s; }
+const glow = G(null, `<circle r="560" fill="url(#glow)"/>`);
+const dust = []; for (let i = 0; i < 46; i++) { const e = G(null, `<circle r="${(1.5 + rnd() * 4).toFixed(1)}" fill="${rnd() > .5 ? '#c98d5a' : '#fff1dc'}"/>`); dust.push({ e, x: rnd() * 1080, y: rnd() * 1920, v: 20 + rnd() * 50, ph: rnd() * 6, o: .12 + rnd() * .3 }); }
+
+// ================= ТОРТ =================
+const RX = 280, RY = 76, HS = 95, HC = 36;
+const cake = G(null);
+const plate = G(cake, `<ellipse cy="14" rx="350" ry="96" fill="rgba(0,0,0,.45)" filter="url(#soft)"/><ellipse cy="6" rx="345" ry="92" fill="#7c828a"/><ellipse rx="345" ry="90" fill="url(#plate)"/><ellipse rx="300" ry="76" fill="none" stroke="rgba(0,0,0,.08)" stroke-width="3"/>`);
+const layerDefs = [['s', -HS], ['c', -HS - HC], ['s', -2 * HS - HC], ['c', -2 * HS - 2 * HC], ['s', -3 * HS - 2 * HC]];
+const parts = layerDefs.map(([k, y0], i) => {
+  const g = G(cake);
+  if (k === 's') g.innerHTML = cyl(RX, RY, HS, 'spS', 'spT') + pores(RX, RY, HS, 70, 'rgba(20,8,4,.45)', 1.5, 4) + pores(RX, RY, HS, 30, 'rgba(255,200,160,.08)', 1, 3);
+  else g.innerHTML = cyl(RX, RY, HC, 'crS', 'crT');
+  const part = { g, y0, k };
+  if (k === 'c') {   // кусочки печенья: в стенке крема + падающие сверху
+    part.side = G(g, Array.from({ length: 22 }, () => { const x = (rnd() * 2 - 1) * RX * .92; return chunk(x, edge(x, RX, RY) + 6 + rnd() * (HC - 12), 5 + rnd() * 7); }).join(''));
+    part.fall = Array.from({ length: 16 }, () => { const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()); const e = G(g, chunk(0, 0, 7 + rnd() * 8)); return { e, x: Math.cos(a) * r * (RX - 30), y: Math.sin(a) * r * (RY - 12), d: rnd() * .3, rot: rnd() * 360 }; });
+  }
+  return part;
+});
+// декор верха (координаты — центр верхней грани)
+const topG = G(cake);
+const drips = G(topG); const dripPath = document.createElementNS(NS, 'path'); dripPath.setAttribute('fill', 'url(#glz)'); drips.appendChild(dripPath);
+const dripList = Array.from({ length: 13 }, (_, i) => ({ c: -RX + 30 + i * (2 * RX - 60) / 12 + (rnd() - .5) * 20, w: 10 + rnd() * 9, L: 18 + rnd() * 60 }));
+function setDrips(k) {
+  let d = '', st = 4;
+  for (let x = -RX; x <= RX; x += st) d += `${d ? 'L' : 'M'}${x},${(edge(x, RX, RY) - 3).toFixed(1)} `;
+  for (let x = RX; x >= -RX; x -= st) {
+    let L = 0; for (const q of dripList) { const u = (x - q.c) / q.w; if (Math.abs(u) < 1) L = Math.max(L, q.L * Math.sqrt(1 - u * u)); }
+    d += `L${x},${(edge(x, RX, RY) + 6 * k + L * k).toFixed(1)} `;
+  }
+  dripPath.setAttribute('d', d + 'Z');
+}
+const drizzle = G(topG); { let pts = [], i = 0; for (let x = -250; x <= 250; x += 36, i++) pts.push([x, (i % 2 ? 1 : -1) * edge(x, RX, RY) * .86]);
+  let d = `M${pts[0][0]},${pts[0][1]}`; for (let j = 1; j < pts.length; j++) { const [x0, y0] = pts[j - 1], [x1, y1] = pts[j]; d += ` Q${(x0 + x1) / 2},${(y0 + y1) / 2 + 10} ${x1},${y1}`; }
+  drizzle.innerHTML = `<path d="${d}" stroke="#1a0f0b" stroke-width="9" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1"/><path d="${d}" stroke="rgba(255,220,190,.35)" stroke-width="2.5" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" transform="translate(-2,-3)"/>`; }
+// шапочки крема + половинки Oreo + шарики, сортировка по глубине
+const decor = [];
+for (let i = 0; i < 8; i++) {
+  const a = (i / 8) * Math.PI * 2 + .2, x = Math.cos(a) * RX * .78, y = Math.sin(a) * RY * .78;
+  decor.push({ type: 'd', x, y, i, half: i % 4 !== 3 ? i : -1 });
+}
+decor.push({ type: 'd', x: 0, y: 0, i: 8, half: 8, big: 1.25 });
+for (let i = 0; i < 26; i++) { const a = rnd() * Math.PI * 2, r = .25 + rnd() * .72; decor.push({ type: 'b', x: Math.cos(a) * r * RX * .95, y: Math.sin(a) * r * RY * .9, i }); }
+decor.sort((p, q) => p.y - q.y);
+let hi = 0;
+decor.forEach(d => {
+  d.g = G(topG);
+  if (d.type === 'd') { d.body = G(d.g, dollopSVG()); if (d.half >= 0) { d.h = G(d.g, halfOreo(d.big ? 36 : 28)); d.hi = hi++; d.hr = (rnd() - .5) * 30; } }
+  else d.body = G(d.g, `<ellipse cy="4" rx="10" ry="4" fill="rgba(0,0,0,.35)"/><circle r="${9 + rnd() * 3}" fill="url(#ball)"/>`);
+});
+// маркеры слоёв
+const marks = [0, 2, 4].map((li, n) => G(cake, `<line x1="-300" y1="0" x2="-360" y2="0" stroke="${ACC}" stroke-width="4"/><circle cx="-392" r="34" fill="${ACC}"/><text x="-392" y="13" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="38" fill="#2A160E">${n + 1}</text>`));
+// подписи в разобранном виде (хук)
+const expl = [['бисквит', 1], ['крем', -1], ['бисквит', 1], ['крем', -1], ['бисквит', 1], ['декор', -1]].map(([w, side]) => {
+  const x = side * 300; const g = G(cake, `<line x1="${x}" y1="0" x2="${x + side * 40}" y2="0" stroke="rgba(255,244,228,.6)" stroke-width="3"/><circle cx="${x}" r="5" fill="#FFF4E4"/><text x="${x + side * 52}" y="11" text-anchor="${side > 0 ? 'start' : 'end'}" font-family="Montserrat" font-weight="800" font-size="32" fill="#FFF4E4">${w}</text>`);
+  return g;
+});
+
+// ================= СЦЕНА 2: КРЕМ =================
+const s2 = G(null);
+const B2 = { x: 540, y: 1040 };
+const bowl2 = G(s2); const b2back = G(bowl2, bowlBack()); const b2in = G(bowl2); b2in.setAttribute('clip-path', 'url(#bowlClip)');
+const b2surf = G(b2in, `<ellipse rx="250" ry="62" fill="url(#crT)"/>`);
+const b2specks = G(b2surf, Array.from({ length: 40 }, () => { const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()); return chunk(Math.cos(a) * r * 220, Math.sin(a) * r * 50, 3 + rnd() * 5); }).join(''));
+const b2swirl = G(b2in, spiral('rgba(190,170,150,.55)'));
+const b2fly = G(bowl2);                 // всё, что падает в миску (за передней стенкой)
+const b2front = G(bowl2, bowlFront());
+const b2dome = G(bowl2, `<path d="M-238,8 C-238,-60 -170,-150 -20,-168 Q0,-200 18,-170 C170,-150 238,-60 238,8 A238,58 0 0 1 -238,8 Z" fill="url(#crT)"/>
+  <path d="M-170,-60 Q0,-20 170,-70 M-120,-120 Q0,-90 120,-125" stroke="rgba(160,140,120,.35)" stroke-width="5" fill="none"/>` +
+  Array.from({ length: 46 }, () => { const x = (rnd() * 2 - 1) * 200, top = -150 * Math.sqrt(Math.max(0, 1 - (x / 230) ** 2)); return chunk(x, top + 8 + rnd() * (-top - 10), 3 + rnd() * 6); }).join(''));
+b2dome.setAttribute('filter', 'url(#sh)');
+// печенье
+const cookie = G(s2);
+const ckBot = G(cookie, `<g transform="translate(0,30)">${cyl(150, 44, 32, 'ckS', 'ckT')}</g>`);
+const ckCream = G(cookie, `<g transform="translate(0,8)">${cyl(142, 42, 22, 'crS', 'crT')}</g>`);
+const ckTop = G(cookie, cyl(150, 44, 34, 'ckS', 'ckT') + emboss(150, 44 / 150));
+// творожный сыр
+const cheese = G(s2, `<g filter="url(#sh)">${cylSide(80, 22, 84, 'url(#crS)')}<path d="M-80,30 L-80,62 A80,22 0 0 0 80,62 L80,30 A80,22 0 0 1 -80,30 Z" fill="#3E7BE6"/>
+  <ellipse rx="80" ry="22" fill="#2f63c4"/><ellipse rx="66" ry="16" fill="#3E7BE6"/></g>
+  <text y="56" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="19" fill="#fff">CREAM CHEESE</text>`);
+const cheeseBlob = G(s2, `<path d="M-60,0 C-60,-40 -20,-55 0,-50 C30,-58 62,-35 58,0 C55,20 -55,22 -60,0 Z" fill="url(#crT)"/>`);
+// сливки
+const carton = G(s2, `<g filter="url(#sh)"><path d="M55,-60 L80,-76 L80,95 L55,110 Z" fill="#c3cad6"/><path d="M55,-60 L80,-76 L25,-118 L0,-105 Z" fill="#aeb6c3"/>
+  <path d="M-55,-60 L55,-60 L55,110 L-55,110 Z" fill="#f4f6fa"/><path d="M-55,-60 L0,-105 L55,-60 Z" fill="#dfe5ee"/><rect x="-6" y="-116" width="12" height="14" fill="#dfe5ee"/>
+  <rect x="-55" y="-8" width="110" height="50" fill="#3E7BE6"/></g>
+  <text y="25" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="21" fill="#fff">СЛИВКИ</text>
+  <text y="84" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="30" fill="#3E7BE6">33%</text>`);
+const stream = G(s2, `<rect x="-9" y="0" width="18" height="1" rx="9" fill="#fffaf2"/>`); const streamR = stream.firstChild;
+const crumbs2 = Array.from({ length: 30 }, () => ({ e: G(s2, chunk(0, 0, 6 + rnd() * 9)), x0: (rnd() - .5) * 120, y0: (rnd() - .5) * 50, x1: (rnd() * 2 - 1) * 200, y1: (rnd() * 2 - 1) * 40, d: rnd() * .4, r: rnd() * 720 }));
+const drops2 = Array.from({ length: 14 }, () => ({ e: G(s2, `<circle r="${4 + rnd() * 6}" fill="#fffaf2"/>`), a: -Math.PI * (.15 + rnd() * .7), v: 80 + rnd() * 140 }));
+
+// ================= СЦЕНА 3: БИСКВИТ =================
+const s3 = G(null);
+const B3 = { x: 540, y: 1100 };
+const bowl3 = G(s3); G(bowl3, bowlBack()); const b3in = G(bowl3); b3in.setAttribute('clip-path', 'url(#bowlClip)');
+const b3surf = G(b3in, `<ellipse rx="250" ry="62" fill="url(#batT)"/><ellipse cx="-60" cy="-14" rx="90" ry="14" fill="rgba(255,220,190,.12)"/>`);
+const b3swirl = G(b3in, spiral('rgba(255,210,170,.35)'));
+const b3fly = G(bowl3); G(bowl3, bowlFront());
+const ING = [
+  { name: 'какао', x: 255, y: 640, svg: `<g filter="url(#sh)">${cylSide(80, 22, 52, 'url(#crS)')}<ellipse rx="80" ry="22" fill="#e9e1d4"/><ellipse rx="70" ry="17" fill="#3a1d10"/></g><path d="M-68,0 Q-30,-62 0,-64 Q34,-62 68,0 Q0,14 -68,0 Z" fill="#5b2e1a"/><path d="M-30,-30 Q0,-52 26,-34" stroke="rgba(255,200,160,.18)" stroke-width="5" fill="none"/>`, puff: '#6b3820' },
+  { name: 'мука', x: 825, y: 640, svg: `<g filter="url(#sh)"><path d="M-62,-70 L62,-70 L72,80 L-72,80 Z" fill="#e8d7b8"/><path d="M-62,-70 L62,-70 L55,-96 L-55,-96 Z" fill="#d6c19c"/><path d="M62,-70 L80,-60 L88,72 L72,80 Z" fill="#c9b18a"/></g>
+     <text y="20" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="28" fill="#7a5a33">МУКА</text><path d="M-40,40 L40,40" stroke="#b79b6e" stroke-width="5"/><path d="M-50,-96 Q0,-140 50,-96 Z" fill="#fffdf6"/>`, puff: '#fffaf0' },
+  { name: 'яйца', x: 215, y: 930, svg: `<g filter="url(#sh)"><path d="M-40,40 C-80,40 -82,-20 -62,-50 C-50,-70 -30,-74 -20,-52 C-8,-28 0,40 -40,40 Z" fill="url(#egg)"/>
+     <path d="M30,46 C-12,46 -14,-18 6,-50 C18,-70 40,-74 52,-50 C68,-20 72,46 30,46 Z" fill="url(#egg)"/></g>`, puff: '#ffe9a8' },
+  { name: 'масло', x: 865, y: 930, svg: `<g filter="url(#sh)"><path d="M-80,-10 L40,-10 L80,-40 L-40,-40 Z" fill="#fff0a8"/><path d="M-80,-10 L40,-10 L40,40 L-80,40 Z" fill="#f6d667"/><path d="M40,-10 L80,-40 L80,10 L40,40 Z" fill="#d9b443"/>
+     <path d="M-80,10 L40,10 L40,40 L-80,40 Z" fill="#e7c25a" opacity=".9"/><path d="M-80,10 L40,10" stroke="#fff6c8" stroke-width="3"/></g>`, puff: '#ffe58a' },
+].map(o => { o.g = G(s3, o.svg); o.lab = G(s3, `<text text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="36" fill="#FFF4E4">${o.name}</text>`);
+  o.puffs = Array.from({ length: 10 }, () => ({ e: G(b3fly, `<circle r="${8 + rnd() * 14}" fill="${o.puff}"/>`), a: -Math.PI * (.1 + rnd() * .8), v: 60 + rnd() * 120 })); return o; });
+// бисквит из духовки: три пласта
+const sponge = G(s3); sponge.setAttribute('filter', 'url(#sh)');
+const slabs = [2, 1, 0].map(i => ({ i, g: G(sponge, `<g transform="translate(0,${i * 52})">${cyl(250, 68, 52, 'spS', 'spT')}${pores(250, 68, 52, 40, 'rgba(20,8,4,.45)', 1.5, 3.5)}</g>`) }));
+const steam = G(s3, [-80, 0, 80].map(x => `<path d="M${x},0 C${x - 25},-40 ${x + 25},-80 ${x},-120 C${x - 25},-160 ${x + 25},-200 ${x},-240" stroke="rgba(255,244,228,.35)" stroke-width="10" fill="none" stroke-linecap="round"/>`).join(''));
+
+// ---------- тексты ----------
+const TX = [];
+function T(html, a, b, y, cls = 'h', mode = 'up') { const e = document.createElement('div'); e.className = 'tx ' + cls; e.innerHTML = html; e.style.top = y + 'px'; txt.appendChild(e); TX.push({ e, a, b, mode }); return e; }
+function ROW(y, items) { const r = document.createElement('div'); r.className = 'row'; r.style.top = y + 'px'; txt.appendChild(r);
+  items.forEach(([h, a, b, c]) => { const e = document.createElement('div'); e.className = 'chip ' + (c || ''); e.innerHTML = h; r.appendChild(e); TX.push({ e, a, b, mode: 'pop' }); }); }
+// 1. хук
+T('ТОРТ <b>«ОРЕО»</b>', .15, 3.9, 300);
+T('разбираем на ингредиенты', .55, 3.9, 410, 'sub');
+// 2. крем
+T('<span>01 · крем</span>', 4.1, 11.8, 250, 'kick');
+T('Крем из <b>Oreo</b>', 4.3, 9.8, 330);
+ROW(1310, [['крем Oreo', 5.7, 9.8], ['+ творожный сыр', 6.6, 9.8], ['+ натуральные сливки', 7.6, 9.8]]);
+T('Нежный<br><b>сливочный крем</b>', 9.95, 11.8, 330);
+ROW(1330, [['с шоколадной крошкой', 10.4, 11.8, 'acc']]);
+// 3. бисквит
+T('<span>02 · бисквит</span>', 12.1, 19.8, 250, 'kick');
+T('Какао, мука,<br>яйца, <b>масло</b>', 12.3, 16.9, 330);
+T('Насыщенный,<br><b>влажный</b>', 17.15, 19.8, 330);
+ROW(1330, [['шоколадный бисквит', 17.6, 19.8, 'acc']]);
+// 4. сборка
+T('<span>03 · сборка</span>', 20.05, 27.9, 250, 'kick');
+T('Бисквит <b>+</b> крем', 20.2, 24.75, 330);
+T('слой за слоем', 20.6, 24.75, 440, 'sub');
+T('<b>3</b> сочных слоя', 24.9, 27.9, 330);
+T('с кусочками печенья внутри', 25.3, 27.9, 440, 'sub');
+// 5. декор
+T('<span>04 · декор</span>', 28.05, 34.75, 250, 'kick');
+T('Украшаем', 28.15, 34.75, 330);
+ROW(1360, [['шапочки крема', 28.4, 34.75], ['половинки Oreo', 29.7, 34.75], ['хрустящие шарики', 30.9, 34.75], ['шоколадная глазурь', 32.0, 34.75, 'acc']]);
+// 6. финал
+T('Легендарный торт', 34.9, 38.4, 262, 'sub');
+T('«ОРЕО»', 35.1, 38.4, 322, 'big');
+T('<span class="brand">от Taral Dämi</span>', 36.05, 38.4, 1440, 'tx', 'pop');
+// 7. CTA
+T('Хочешь <b>точные<br>граммовки?</b>', 38.55, 42.5, 310);
+T('напиши в комментариях', 38.9, 42.5, 1320, 'sub');
+const field = document.createElement('div'); field.id = 'field';
+field.innerHTML = `<div class="av"></div><div class="in"></div><div class="send"><svg width="40" height="40" viewBox="0 0 40 40" style="position:static"><path d="M6,20 L34,20 M22,8 L34,20 L22,32" stroke="#2A160E" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
+txt.appendChild(field); const fin = field.querySelector('.in'), fsend = field.querySelector('.send');
+const flash = document.getElementById('flash');
+
+// ================= SEEK =================
+window.seek = t => {
+  // фон
+  dust.forEach(d => { const y = ((d.y - t * d.v) % 1920 + 1920) % 1920; tr(d.e, d.x + Math.sin(t * .8 + d.ph) * 20, y, 1, 0, d.o); });
+  const glowK = t < 4 ? .7 : t > 34.8 ? 1 : .45;
+  tr(glow, 540, 1000, 1 + .05 * Math.sin(t * 2), 0, glowK);
+  tr(rays, 540, 1020, 1, t * 6, t > 34.8 ? lin(t, 34.8, 35.6) : (t < 4 ? .5 : 0));
+
+  // ----- ТОРТ -----
+  let baseY = 1330, sc = 1, show = 1;
+  if (t < 4) { sc = mix(.6, 1, oB(lin(t, 0, .55))); }
+  else if (t < 20) show = 0;
+  else if (t < 28) { sc = 1 + .05 * ioC(lin(t, 24.9, 26)); baseY = 1310; }
+  else if (t < 34.8) { baseY = mix(1310, 1225, ioC(lin(t, 28, 28.6))); sc = mix(1.05, 1, ioC(lin(t, 28, 28.6))); }
+  else if (t < 38.5) { baseY = mix(1225, 1300, ioC(lin(t, 34.8, 35.3))); }
+  else { baseY = mix(1300, 1190, ioC(lin(t, 38.5, 39.1))); sc = mix(1, .76, ioC(lin(t, 38.5, 39.1))); }
+  tr(cake, 540, baseY + Math.sin(t * 1.6) * 4, sc * (t < 4 ? 1 : 1.12), 0, show);
+  if (show) {
+    const E1 = t < 4 ? ioC(lin(t, .9, 1.7)) : 0;
+    const E2 = ioC(lin(t, 34.9, 35.4)) * (1 - ioC(lin(t, 35.6, 36.0))) * .62;
+    const EX = Math.max(E1, E2), spread = [0, -60, -120, -180, -240, -330];
+    const fly = t < 4 ? iC(lin(t, 3.3, 3.95)) : 0;
+    const TI = [20.3, 21.0, 22.2, 22.9, 24.1];
+    tr(plate, 0, EX * 60, 1, 0, t < 4 ? 1 - fly : oB(lin(t, 20.05, 20.4)));
+    parts.forEach((p, i) => {
+      let dy = p.y0 + spread[i] * EX + EX * 60, dx = 0, o = 1;
+      if (t < 4) { dx = (i % 2 ? 1 : -1) * 1000 * fly; dy -= 300 * fly * (i / 5); o = 1 - fly * .3; }
+      else { dy += drop(t, TI[i]); o = t >= TI[i] ? 1 : 0; }
+      tr(p.g, dx, dy, 1, dx * .02, o);
+      if (p.k === 'c') {
+        const T0 = TI[i] + .45, full = t < 4 || t >= T0 + .7;
+        p.side.style.opacity = full ? 1 : lin(t, T0 + .2, T0 + .7);
+        p.fall.forEach(f => { const k = t < 4 ? 1 : lin(t, T0 + f.d, T0 + f.d + .35); tr(f.e, f.x, f.y - 500 * (1 - k * k), 1, f.rot * (1 - k), (t < 4 || t > T0 + f.d) ? 1 : 0); });
+      }
+    });
+    // верх
+    let tdy = parts[4].y0 + spread[5] * EX + EX * 60, tdx = 0;
+    if (t < 4) { tdx = 1000 * fly; tdy -= 500 * fly; }
+    tr(topG, tdx, tdy, 1, 0, t < 4 ? 1 : (t >= 28.3 ? 1 : 0));
+    const dk = t < 4 ? 1 : ioC(lin(t, 32.35, 33.6));
+    setDrips(dk); drips.style.opacity = t < 4 || t > 32.3 ? 1 : 0;
+    drips.setAttribute('transform', `translate(0,${-spread[5] * EX + spread[4] * EX})`);
+    const dz = t < 4 ? 1 : lin(t, 32.0, 33.0);
+    drizzle.querySelectorAll('path').forEach(p => p.setAttribute('stroke-dashoffset', 1 - dz)); drizzle.style.opacity = dz > 0 ? 1 : 0;
+    decor.forEach(d => {
+      const lift = -40 * E2;  // в финальном взрыве декор поднимается ещё выше
+      if (d.type === 'd') {
+        const T0 = 28.4 + d.i * .12, k = t < 4 ? 1 : oB(lin(t, T0, T0 + .4));
+        tr(d.g, d.x, d.y + lift * 1.6, 1, 0, t < 4 || t > T0 ? 1 : 0); tr(d.body, 0, 0, (d.big || 1) * k, 0, 1);
+        if (d.h) { const T1 = 29.7 + d.hi * .14, kh = t < 4 ? 1 : oC(lin(t, T1, T1 + .35)); tr(d.h, 0, -26 * (d.big || 1) - 140 * (1 - kh) - 90 * E2, 1, d.hr, t < 4 || t > T1 ? 1 : 0); }
+      } else {
+        const T0 = 30.9 + d.i * .045, k = t < 4 ? 1 : lin(t, T0, T0 + .38);
+        const y = k < 1 ? -420 * (1 - k * k) : -10 * Math.sin(Math.PI * lin(t, T0 + .38, T0 + .55));
+        tr(d.g, d.x, d.y + y + lift * 2.4, 1, 0, t < 4 || t > T0 ? 1 : 0);
+      }
+    });
+    marks.forEach((m, n) => { const li = [0, 2, 4][n], T0 = 25.0 + n * .3, k = oB(lin(t, T0, T0 + .4));
+      tr(m, 0, parts[li].y0 + HS / 2 + 30, 1, 0, t < 28 && t > T0 ? 1 - lin(t, 27.6, 27.9) : 0, 1); m.firstChild.nextSibling.setAttribute('r', 34 * k); });
+    expl.forEach((m, i) => { const T0 = 1.5 + i * .12; const y = (i < 5 ? parts[i].y0 + (i % 2 ? HC : HS) / 2 + 20 : parts[4].y0 - 40) + spread[i] * E1 + E1 * 60;
+      tr(m, 0, y, 1, 0, t < 4 ? lin(t, T0, T0 + .3) * (1 - lin(t, 3.2, 3.4)) : 0); });
+  }
+
+  // ----- СЦЕНА 2 -----
+  const s2o = t > 3.9 && t < 12.1; s2.style.display = s2o ? '' : 'none';
+  if (s2o) {
+    const ex = -1150 * iC(lin(t, 11.65, 12.05));
+    s2.setAttribute('transform', `translate(${ex},0) translate(540,960) scale(1.1) translate(-540,-960)`);
+    tr(bowl2, B2.x, B2.y + 500 * (1 - oC(lin(t, 4.0, 4.5))), 1, 0, 1);
+    const L = .25 * oC(lin(t, 6.2, 6.6)) + .3 * oC(lin(t, 7.2, 7.6)) + .3 * lin(t, 8.0, 8.6);
+    tr(b2surf, 0, 80 * (1 - L) + 3 * Math.sin(t * 9) * lin(t, 8.6, 9.0) * (1 - lin(t, 9.7, 9.9)), .6 + .4 * L, 0, L > 0 ? 1 : 0);
+    b2specks.style.opacity = lin(t, 9.0, 9.6);
+    const sw = lin(t, 8.6, 8.9) * (1 - lin(t, 9.6, 9.9));
+    b2swirl.setAttribute('transform', `translate(0,${80 * (1 - L)}) scale(1,.25) rotate(${t * 400})`); b2swirl.style.opacity = sw;
+    tr(b2dome, 0, 0, 1, 0, lin(t, 9.85, 10.1), oB(lin(t, 9.85, 10.4)));
+    // печенье
+    const cIn = oB(lin(t, 4.15, 4.6));
+    tr(cookie, 540, 690, cIn, 0, t > 4.15 ? 1 : 0);
+    const kt = oC(lin(t, 4.8, 5.4));
+    const toBowl = k => ({ k: ioC(k) });
+    // верхняя половинка: в сторону, потом в миску и крошится
+    const kc = lin(t, 8.5, 8.95);
+    let tx = -250 * kt, ty = -60 * kt, tr0 = -24 * kt;
+    if (kc > 0) { tx = qb(tx, -120, 0, kc); ty = qb(ty, -200, 330, kc); }
+    tr(ckTop, tx, ty, 1 - .4 * kc, tr0, t < 8.95 ? 1 : 0);
+    let bx = 0, by = 0; const kc2 = lin(t, 8.6, 9.05);
+    if (kc2 > 0) { bx = qb(0, 120, 0, kc2); by = qb(0, -220, 330, kc2); }
+    tr(ckBot, bx, by, 1 - .4 * kc2, 0, t < 9.05 ? 1 : 0);
+    // крем из печенья
+    const k1 = oC(lin(t, 5.5, 5.85)), k2 = lin(t, 5.9, 6.35);
+    tr(ckCream, 0, -90 * k1 + (k2 > 0 ? qb(0, -60, 380, k2) : 0), 1 - .3 * k2, 0, t < 6.35 ? 1 : 0);
+    // крошки
+    crumbs2.forEach(c => { const k = lin(t, 8.95 + c.d * .5, 9.5 + c.d * .5);
+      tr(c.e, 540 + mix(c.x0, c.x1 * .9, k), 1000 + c.y0 + mix(0, 70 + c.y1, k * k), 1, c.r * k, t > 8.95 && k < 1 ? 1 : 0); });
+    // сыр
+    const kci = oC(lin(t, 6.3, 6.75)), kcf = lin(t, 6.8, 7.25);
+    tr(cheese, mix(-200, 300, kci) + (kcf > 0 ? qb(0, 120, 240, kcf) : 0), mix(780, 860, kci) + (kcf > 0 ? qb(0, -150, 120, kcf) : 0), 1 - .5 * kcf, -10 + 140 * kcf, t > 6.3 && kcf < 1 ? 1 : 0);
+    const kb = lin(t, 7.0, 7.3);
+    tr(cheeseBlob, mix(560, 540, kb), mix(900, 1040, kb * kb), 1, 0, t > 7.0 && kb < 1 ? 1 : 0);
+    const kd = lin(t, 7.25, 7.7);
+    drops2.forEach(d => tr(d.e, 540 + Math.cos(d.a) * d.v * kd, 1020 + Math.sin(d.a) * d.v * kd + 260 * kd * kd, 1 - kd * .5, 0, kd > 0 && kd < 1 ? 1 : 0));
+    // сливки
+    const kin = oC(lin(t, 7.3, 7.7)), krot = ioC(lin(t, 7.7, 8.0)) * (1 - ioC(lin(t, 8.5, 8.75))), kout = iC(lin(t, 8.7, 9.1));
+    tr(carton, mix(1300, 790, kin) + 600 * kout, 820, 1, -70 * krot, t > 7.3 && kout < 1 ? 1 : 0);
+    const ks = lin(t, 7.9, 8.1) * (1 - lin(t, 8.45, 8.6));
+    tr(stream, 691, 784, 1, 0, ks > 0 ? 1 : 0); streamR.setAttribute('height', 290 * lin(t, 7.9, 8.1));
+    if (t > 8.45) { streamR.setAttribute('y', 290 * lin(t, 8.45, 8.6)); } else streamR.setAttribute('y', 0);
+  }
+
+  // ----- СЦЕНА 3 -----
+  const s3o = t > 11.9 && t < 20.2; s3.style.display = s3o ? '' : 'none';
+  if (s3o) {
+    s3.setAttribute('transform', 'translate(540,960) scale(1.1) translate(-540,-960)');
+    tr(bowl3, B3.x + 1150 * (1 - oC(lin(t, 11.95, 12.4))), B3.y + 600 * iC(lin(t, 16.95, 17.5)), 1, 0, 1 - lin(t, 17.2, 17.5));
+    const L = ING.reduce((s, o, i) => s + .22 * oC(lin(t, 15.05 + i * .3, 15.4 + i * .3)), 0);
+    tr(b3surf, 0, 80 * (1 - L) + 3 * Math.sin(t * 9) * lin(t, 16.0, 16.2), .6 + .4 * L, 0, L > 0 ? 1 : 0);
+    b3swirl.setAttribute('transform', `translate(0,${80 * (1 - L)}) scale(1,.25) rotate(${t * 420})`); b3swirl.style.opacity = lin(t, 16.0, 16.2) * (1 - lin(t, 16.8, 17.0));
+    ING.forEach((o, i) => {
+      const T0 = 12.4 + i * .4, k = oB(lin(t, T0, T0 + .45)), T1 = 14.7 + i * .3, kf = lin(t, T1, T1 + .55);
+      const x = kf > 0 ? qb(o.x, (o.x + 540) / 2, 540 + (i - 1.5) * 40, kf) : o.x;
+      const y = kf > 0 ? qb(o.y, Math.min(o.y, 1100) - 260, 1110, kf) : o.y + Math.sin(t * 2 + i) * 6;
+      tr(o.g, x, y, k * (1 - .65 * kf), (i % 2 ? 1 : -1) * 160 * kf * kf, t > T0 && kf < 1 ? 1 : 0);
+      tr(o.lab, o.x, o.y + (i < 2 ? 125 : 105), k, 0, t > T0 ? 1 - lin(t, T1 - .2, T1) : 0);
+      const kp = lin(t, T1 + .5, T1 + 1.1);
+      o.puffs.forEach(p => tr(p.e, (i - 1.5) * 40 + Math.cos(p.a) * p.v * kp, -10 + Math.sin(p.a) * p.v * kp, .5 + kp, 0, kp > 0 && kp < 1 ? .8 * (1 - kp) : 0));
+    });
+    // бисквит
+    const kb = oB(lin(t, 17.15, 17.75)), split = ioC(lin(t, 19.0, 19.35)), up = iC(lin(t, 19.45, 20.0));
+    tr(sponge, 540, mix(1150, 870, oC(lin(t, 17.15, 17.75))), mix(.3, 1, kb), 0, t > 17.15 ? 1 : 0);
+    slabs.forEach(s => tr(s.g, 0, -(2 - s.i) * 0 + (s.i - 1) * 45 * split - 1400 * up * (1 + (2 - s.i) * .15), 1, 0, 1));
+    tr(steam, 540, 820, 1, 0, .9 * lin(t, 17.7, 18.2) * (1 - lin(t, 18.9, 19.2)));
+    steam.querySelectorAll('path').forEach((p, i) => p.setAttribute('transform', `translate(${Math.sin(t * 3 + i) * 10},${-((t * 60 + i * 40) % 80)})`));
+  }
+
+  // ----- тексты -----
+  TX.forEach(({ e, a, b, mode }) => {
+    const ki = oC(lin(t, a, a + .35)), ko = lin(t, b - .25, b), o = ki * (1 - ko);
+    e.style.opacity = o; e.style.visibility = o > 0 ? 'visible' : 'hidden';
+    if (mode === 'pop') e.style.transform = `scale(${oB(lin(t, a, a + .35)) * (1 - .1 * ko)})`;
+    else { e.style.transform = `translateY(${(1 - ki) * 40 - ko * 20}px)`; e.style.filter = `blur(${(1 - ki) * 8 + ko * 6}px)`; }
+  });
+  const fo = oC(lin(t, 39.0, 39.4)); field.style.opacity = fo; field.style.transform = `translateY(${(1 - fo) * 40}px)`;
+  const n = Math.floor(lin(t, 39.5, 40.3) * 4.99);
+  fin.innerHTML = n === 0 && t < 40.3 ? '<span class="ph">Комментарий…</span>' : `<i>${'ОРЕО'.slice(0, Math.max(n, t > 40.3 ? 4 : 0))}</i>` + (t < 40.9 ? `<span style="opacity:${Math.floor(t * 3) % 2 ? 1 : .15}">|</span>` : '');
+  const click = lin(t, 40.6, 40.85); fsend.style.transform = `scale(${1 - .25 * Math.sin(Math.PI * click)})`;
+  field.style.borderColor = t > 40.75 ? ACC : 'rgba(255,244,228,.3)'; field.style.boxShadow = t > 40.75 ? `0 0 ${50 * (1 - lin(t, 40.75, 41.6)) + 20}px rgba(245,185,74,.55)` : 'none';
+  // вспышки на сильных моментах
+  const fl = (a, s = .5) => Math.max(0, 1 - Math.abs(t - a) / .12) * s;
+  flash.style.opacity = Math.max(fl(36.0, .55), fl(.05, .3), fl(17.2, .25));
+};
+window.seek(0);
+</script></body></html>

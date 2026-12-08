@@ -1,0 +1,226 @@
+{
+ "output": {
+  "path": "output/oreo_cake.mp4",
+  "size": "9:16",
+  "fps": 30,
+  "crf": 18
+ },
+ "defaults": {
+  "fit": "cover",
+  "grade": null,
+  "transition": {
+   "type": "cut"
+  }
+ },
+ "clips": [
+  {
+   "src": "input/generated/oreo_cake/bg.mp4",
+   "in": 0,
+   "out": 42.0,
+   "mute": true,
+   "no_captions": true
+  }
+ ],
+ "motion": [
+  {
+   "template": "tools/motion/oreo_cake.html",
+   "start": 0,
+   "duration": 42.0,
+   "params": {}
+  }
+ ],
+ "music": {
+  "src": "input/generated/oreo_cake/music.wav",
+  "volume": 0.6,
+  "duck": false,
+  "fade_in": 0.2,
+  "fade_out": 2.0
+ },
+ "sfx": {
+  "volume": 0.5,
+  "extra": [
+   {
+    "src": "pop",
+    "at": 0.1,
+    "volume": 0.5
+   },
+   {
+    "src": "swoosh",
+    "at": 0.95,
+    "volume": 0.45
+   },
+   {
+    "src": "whoosh",
+    "at": 3.3,
+    "volume": 0.5
+   },
+   {
+    "src": "pop",
+    "at": 4.15,
+    "volume": 0.45
+   },
+   {
+    "src": "swoosh",
+    "at": 4.8,
+    "volume": 0.35
+   },
+   {
+    "src": "pop",
+    "at": 5.5,
+    "volume": 0.35
+   },
+   {
+    "src": "pop",
+    "at": 6.3,
+    "volume": 0.35
+   },
+   {
+    "src": "pop",
+    "at": 7.3,
+    "volume": 0.35
+   },
+   {
+    "src": "swoosh",
+    "at": 8.5,
+    "volume": 0.35
+   },
+   {
+    "src": "ding",
+    "at": 9.9,
+    "volume": 0.35
+   },
+   {
+    "src": "whoosh",
+    "at": 11.65,
+    "volume": 0.45
+   },
+   {
+    "src": "pop",
+    "at": 12.4,
+    "volume": 0.35
+   },
+   {
+    "src": "pop",
+    "at": 12.8,
+    "volume": 0.35
+   },
+   {
+    "src": "pop",
+    "at": 13.2,
+    "volume": 0.35
+   },
+   {
+    "src": "pop",
+    "at": 13.6,
+    "volume": 0.35
+   },
+   {
+    "src": "swoosh",
+    "at": 14.7,
+    "volume": 0.4
+   },
+   {
+    "src": "ding",
+    "at": 17.2,
+    "volume": 0.35
+   },
+   {
+    "src": "whoosh",
+    "at": 19.45,
+    "volume": 0.45
+   },
+   {
+    "src": "impact",
+    "at": 20.72,
+    "volume": 0.45
+   },
+   {
+    "src": "impact",
+    "at": 21.42,
+    "volume": 0.35
+   },
+   {
+    "src": "impact",
+    "at": 22.62,
+    "volume": 0.45
+   },
+   {
+    "src": "impact",
+    "at": 23.32,
+    "volume": 0.35
+   },
+   {
+    "src": "impact",
+    "at": 24.52,
+    "volume": 0.55
+   },
+   {
+    "src": "click",
+    "at": 25.0,
+    "volume": 0.4
+   },
+   {
+    "src": "click",
+    "at": 25.3,
+    "volume": 0.4
+   },
+   {
+    "src": "click",
+    "at": 25.6,
+    "volume": 0.4
+   },
+   {
+    "src": "pop",
+    "at": 28.4,
+    "volume": 0.4
+   },
+   {
+    "src": "pop",
+    "at": 29.7,
+    "volume": 0.4
+   },
+   {
+    "src": "swoosh",
+    "at": 30.9,
+    "volume": 0.3
+   },
+   {
+    "src": "swoosh",
+    "at": 32.0,
+    "volume": 0.35
+   },
+   {
+    "src": "whoosh",
+    "at": 34.9,
+    "volume": 0.5
+   },
+   {
+    "src": "impact",
+    "at": 36.0,
+    "volume": 0.8
+   },
+   {
+    "src": "ding",
+    "at": 36.05,
+    "volume": 0.4
+   },
+   {
+    "src": "pop",
+    "at": 39.0,
+    "volume": 0.35
+   },
+   {
+    "src": "click",
+    "at": 40.6,
+    "volume": 0.55
+   },
+   {
+    "src": "ding",
+    "at": 40.75,
+    "volume": 0.45
+   }
+  ]
+ },
+ "grain": 3,
+ "loudness": -14
+}
