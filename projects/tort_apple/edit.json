@@ -1,0 +1,18 @@
+{
+  "output": {"path": "output/tort_apple.mp4", "size": "9:16", "fps": 30, "crf": 18},
+  "defaults": {"fit": "cover", "grade": null},
+  "clips": [{"src": "input/generated/black_7s.mp4", "in": 0, "out": 7.0}],
+  "motion": [{"template": "apple_gift", "start": 0, "duration": 7.0, "params": {}}],
+  "music": {"src": "input/generated/music_apple.wav", "volume": 0.8, "duck": false, "fade_in": 0.05, "fade_out": 1.2, "loop": false},
+  "sfx": {"volume": 0.4, "extra": [
+    {"src": "swoosh", "at": 0.15, "volume": 0.5},
+    {"src": "whoosh", "at": 2.2, "volume": 0.35},
+    {"src": "click", "at": 2.9, "volume": 0.35}, {"src": "click", "at": 3.02, "volume": 0.35},
+    {"src": "click", "at": 3.14, "volume": 0.35}, {"src": "click", "at": 3.26, "volume": 0.35},
+    {"src": "pop", "at": 3.5, "volume": 0.6},
+    {"src": "ding", "at": 4.0, "volume": 0.45},
+    {"src": "impact", "at": 4.55, "volume": 0.7},
+    {"src": "pop", "at": 5.0, "volume": 0.4}
+  ]},
+  "loudness": -14
+}
