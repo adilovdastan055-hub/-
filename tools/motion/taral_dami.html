@@ -1,0 +1,289 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"><style>
+/* Taral Dämi — промо дегустации: инфографика + разные макеты телефона. Полноэкранный шаблон, все времена — по ролику.
+   params: logo (абсолютный путь к круглому PNG логотипа). */
+:root { --or: #DD8642; --or2: #F2A65A; --cream: #FFF4E6; --choc: #3B2418; --font: 'Montserrat'; }
+#wrap { animation: none; }
+#bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 38%, #3A2A20 0%, #22170F 55%, #120C08 100%); overflow: hidden; }
+.bok { position: absolute; border-radius: 50%; filter: blur(calc(var(--u) * 3)); }
+.scene { position: absolute; inset: 0; visibility: hidden; }
+.abs { position: absolute; }
+.cx { transform: translateX(-50%); }
+.kick { font-family: var(--font); font-weight: 800; font-size: calc(var(--u) * 4); letter-spacing: .24em; text-transform: uppercase; color: var(--or2);
+        white-space: nowrap; text-align: center; }
+.big { font-family: 'Unbounded'; font-weight: 900; font-size: calc(var(--u) * 10.5); line-height: 1.02; color: var(--cream); text-transform: uppercase;
+       letter-spacing: -.02em; white-space: nowrap; text-align: center; text-shadow: 0 .06em .25em rgba(0,0,0,.45); }
+.mid { font-family: 'Unbounded'; font-weight: 800; font-size: calc(var(--u) * 6.6); line-height: 1.08; color: var(--cream); text-transform: uppercase;
+       white-space: nowrap; text-align: center; text-shadow: 0 .06em .25em rgba(0,0,0,.45); }
+.acc { color: var(--or2); }
+.pill { font-family: var(--font); font-weight: 900; font-size: calc(var(--u) * 4.6); color: #fff; background: var(--or); border-radius: 999px;
+        padding: .45em 1.1em; white-space: nowrap; text-transform: uppercase; box-shadow: 0 0 calc(var(--u) * 6) rgba(221,134,66,.55); display: inline-block; }
+.pill.cr { background: var(--cream); color: var(--choc); box-shadow: 0 0 calc(var(--u) * 5) rgba(255,244,230,.3); }
+.step { font-family: 'Unbounded'; font-weight: 800; font-size: calc(var(--u) * 3.4); color: var(--choc); background: var(--cream); border-radius: 999px;
+        padding: .5em 1.2em; letter-spacing: .12em; white-space: nowrap; }
+.chip { font-family: var(--font); font-weight: 800; font-size: calc(var(--u) * 3.6); color: var(--choc); background: var(--cream); border-radius: calc(var(--u) * 3);
+        padding: .55em .9em; white-space: nowrap; box-shadow: 0 calc(var(--u) * 1.5) calc(var(--u) * 4) rgba(0,0,0,.4); }
+.glass { background: linear-gradient(180deg, rgba(255,244,230,.14), rgba(255,244,230,.05)); border: calc(var(--u) * .25) solid rgba(255,244,230,.18);
+         border-radius: calc(var(--u) * 4); box-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 6) rgba(0,0,0,.4); }
+
+/* телефон */
+.ph { position: absolute; border-radius: calc(var(--pw) * .17); padding: calc(var(--pw) * .032); width: var(--pw); height: calc(var(--pw) * 2.05);
+      box-shadow: 0 calc(var(--u) * 5) calc(var(--u) * 10) rgba(0,0,0,.55), inset 0 0 0 calc(var(--pw) * .006) rgba(255,255,255,.35); }
+.ph::before, .ph::after { content: ''; position: absolute; width: calc(var(--pw) * .016); background: inherit; border-radius: 4px; filter: brightness(.8); }
+.ph::before { left: calc(var(--pw) * -.012); top: 22%; height: 9%; }
+.ph::after { right: calc(var(--pw) * -.012); top: 28%; height: 14%; }
+.scr { position: absolute; inset: calc(var(--pw) * .032); border-radius: calc(var(--pw) * .14); overflow: hidden; background: #FFF9F1;
+       font-family: 'Rubik'; color: #2A1A12; font-size: calc(var(--pw) * .052); }
+.isl { position: absolute; left: 50%; top: calc(var(--pw) * .055); width: 30%; height: calc(var(--pw) * .085); margin-left: -15%; background: #000; border-radius: 99px; z-index: 5; }
+.glare { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 6;
+         background: linear-gradient(115deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 70%, rgba(255,255,255,.08) 100%); }
+.sb { display: flex; justify-content: space-between; align-items: center; padding: calc(var(--pw) * .06) calc(var(--pw) * .1) 0; font-weight: 600; height: calc(var(--pw) * .17); }
+.sb i { display: inline-block; width: calc(var(--pw) * .07); height: calc(var(--pw) * .035); border-radius: 2px; border: 2px solid currentColor; margin-left: 4px; }
+.av { border-radius: 50%; background-size: cover; background-position: center; flex: none; }
+.row { display: flex; align-items: center; }
+.muted { color: #8B7A6E; }
+.cm { display: flex; gap: .55em; align-items: flex-start; padding: .45em .9em; }
+.cm .av { width: 1.9em; height: 1.9em; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: .95em; }
+.cm b { font-weight: 600; margin-right: .35em; }
+.cm.me { background: linear-gradient(90deg, rgba(221,134,66,.22), rgba(221,134,66,.05)); border-left: .25em solid var(--or); }
+.seat { position: absolute; border-radius: 28% 28% 18% 18%; background: #E7DCCF; }
+.tkt { position: absolute; display: flex; border-radius: calc(var(--u) * 3.2); overflow: hidden; box-shadow: 0 calc(var(--u) * 4) calc(var(--u) * 10) rgba(0,0,0,.55); }
+
+@keyframes up { from { opacity: 0; transform: translateY(40%); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes pop { 0% { opacity: 0; transform: scale(.3); } 65% { opacity: 1; transform: scale(1.1); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes slam { 0% { opacity: 0; transform: scale(2.2); filter: blur(12px); } 70% { opacity: 1; transform: scale(.95); filter: none; } 100% { opacity: 1; transform: scale(1); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes phIn { from { opacity: 0; transform: translateY(45%) rotate(var(--r0, 0deg)) scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes ring { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: scale(1.9); } }
+@keyframes drop { from { opacity: 0; transform: translateY(-130%); } to { opacity: 1; transform: none; } }
+@keyframes slideL { from { opacity: 0; transform: translateX(-30%); } to { opacity: 1; transform: none; } }
+@keyframes slideR { from { opacity: 0; transform: translateX(30%); } to { opacity: 1; transform: none; } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes beat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+</style></head><body><div id="bg"></div><div id="wrap"></div>
+<script src="_base.js"></script><script>
+const u = W / 100; document.documentElement.style.setProperty('--u', u + 'px');
+const END = P.duration || 24, LOGO = P.logo ? 'file://' + P.logo : '';
+const wrap = document.getElementById('wrap');
+const S = [], HOOKS = [];
+const $ = (tag, cls, parent, html) => { const e = document.createElement(tag); if (cls) e.className = cls;
+  if (html != null) e.innerHTML = html; parent.appendChild(e); return e; };
+const A = (e, name, t, dur = .55, ez = 'cubic-bezier(.2,.9,.25,1.05)') => { e.style.animation = `${name} ${dur}s ${ez} ${t}s both`; return e; };
+const clamp = x => Math.max(0, Math.min(1, x));
+const eo = x => 1 - Math.pow(1 - clamp(x), 3);
+const back = x => { x = clamp(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const at = (e, o) => { Object.entries(o).forEach(([k, v]) => e.style[k] = typeof v === 'number' ? v + 'px' : v); return e; };
+// текст по центру кадра на высоте y (доля H)
+const ctext = (s, cls, html, y, t, anim = 'up', dur = .55) => { const h = at($('div', 'abs', s), { left: 0, width: W, top: y * H, display: 'flex', justifyContent: 'center' });
+  const e = A($('div', cls, h, html), anim, t, dur); fit(e, W * .9); return e; };
+function fit(e, max) { requestAnimationFrame(() => {}); const w = e.scrollWidth; if (w > max) { const fs = parseFloat(getComputedStyle(e).fontSize); e.style.fontSize = fs * max / w + 'px'; } }
+function scene(a, b) { const s = $('div', 'scene', wrap); S.push({ el: s, a, b }); return s; }
+
+// телефон: holder (вход CSS) → float (качание в seek) → tilt (статичный 3D-наклон) → .ph
+function phone(s, { x, y, w, bezel, tilt = '', t0, float = 1, r0 = '0deg' }) {
+  const hold = at($('div', 'abs', s), { left: x - w / 2, top: y, width: w, height: w * 2.05, perspective: '2200px' });
+  hold.style.setProperty('--r0', r0); A(hold, 'phIn', t0, .75, 'cubic-bezier(.16,1,.3,1)');
+  const fl = at($('div', 'abs', hold), { inset: 0 });
+  const tl = at($('div', 'abs', fl), { inset: 0, transform: tilt, transformStyle: 'preserve-3d' });
+  const ph = $('div', 'ph', tl); ph.style.setProperty('--pw', w + 'px'); ph.style.background = bezel;
+  const scr = $('div', 'scr', ph); $('div', 'isl', ph); $('div', 'glare', ph);
+  HOOKS.push(t => { const k = (t - t0) * float; fl.style.transform = `translateY(${Math.sin(k * 1.6) * u * .8}px) rotate(${Math.sin(k * 1.1) * .8}deg)`; });
+  return { hold, ph, scr, w };
+}
+function statusBar(scr, color = '#2A1A12', time = '9:41') { const b = $('div', 'sb', scr, `<span>${time}</span><span>▂▄▆ <i></i></span>`); b.style.color = color; return b; }
+
+// спираль-рулет из логотипа (SVG, рисуется штрихом)
+function roll(size, t, color = '#DD8642') {
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 200 160'); svg.setAttribute('width', size); svg.setAttribute('height', size * .8);
+  let d = ''; for (let i = 0; i <= 300; i++) { const a = i / 300 * Math.PI * 2 * 2.6, r = 6 + i / 300 * 58; d += (i ? 'L' : 'M') + (80 + Math.cos(a + 2.4) * r).toFixed(1) + ' ' + (82 + Math.sin(a + 2.4) * r * .92).toFixed(1); }
+  const body = document.createElementNS(NS, 'path'); body.setAttribute('d', 'M80 18 C130 14 182 30 188 84 C192 130 160 146 80 146 C30 146 14 116 16 82 C18 40 48 20 80 18 Z');
+  body.setAttribute('fill', color); body.setAttribute('opacity', '.25'); svg.appendChild(body);
+  const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', color);
+  p.setAttribute('stroke-width', '13'); p.setAttribute('stroke-linecap', 'round'); p.style.strokeDasharray = 1400; p.style.strokeDashoffset = 1400;
+  p.style.animation = `draw 1.4s cubic-bezier(.4,0,.2,1) ${t}s both`; svg.appendChild(p); return svg;
+}
+// конфетти
+function confetti(s, t0, cx, cy, n = 60) {
+  const ps = []; for (let i = 0; i < n; i++) { const e = at($('div', 'abs', s), { width: u * (1 + rnd() * 1.4), height: u * (1.6 + rnd() * 1.6), borderRadius: '2px',
+      background: ['#DD8642', '#FFF4E6', '#F2A65A', '#FFD27A', '#C95F2A'][i % 5], left: cx, top: cy, opacity: 0 });
+    const a = rnd() * Math.PI * 2, v = (30 + rnd() * 55) * u; ps.push({ e, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40 * u, sp: rnd() * 900 - 450 }); }
+  HOOKS.push(t => { const d = t - t0; ps.forEach(p => { if (d < 0 || d > 2.6) { p.e.style.opacity = 0; return; }
+    p.e.style.opacity = d > 1.9 ? 1 - (d - 1.9) / .7 : 1;
+    p.e.style.transform = `translate(${p.vx * d * .9}px, ${p.vy * d + 70 * u * d * d}px) rotate(${p.sp * d}deg)`; }); });
+}
+// всплывающие эмодзи-выпечка
+function floaties(s, t0, items) { items.forEach(([em, x, y, sz, d], i) => { const e = at($('div', 'abs', s, em), { left: x * W, top: y * H, fontSize: sz * u });
+  A(e, 'pop', t0 + d, .5); const inner = e; HOOKS.push(t => { inner.style.translate = `0 ${Math.sin(t * 1.3 + i) * u * 1.2}px`; }); }); }
+
+window.setup = () => {
+  // фон: тёплое боке
+  const bg = document.getElementById('bg'), BOK = [];
+  for (let i = 0; i < 10; i++) { const sz = (14 + rnd() * 30) * u; const e = at($('div', 'bok', bg), { width: sz, height: sz,
+      background: i % 3 ? 'rgba(221,134,66,.22)' : 'rgba(255,230,200,.12)' }); BOK.push({ e, x: rnd() * W, y: rnd() * H, sp: .2 + rnd() * .5, ph: rnd() * 6, sz }); }
+  HOOKS.push(t => BOK.forEach(b => { b.e.style.left = b.x + Math.sin(t * b.sp + b.ph) * 6 * u - b.sz / 2 + 'px'; b.e.style.top = b.y + Math.cos(t * b.sp * .8 + b.ph) * 8 * u - b.sz / 2 + 'px'; }));
+
+  // ── 1. ХУК: логотип + «приглашаем на дегустацию» (0–4) ──────────────
+  let s = scene(0, 4.05);
+  const L = 62 * u, lx = W / 2 - L / 2, ly = .17 * H;
+  [0.15, 0.45].forEach(d => at(A($('div', 'abs', s), 'ring', d, 1.3, 'ease-out'), { left: lx, top: ly, width: L, height: L, borderRadius: '50%', border: `${u * .7}px solid #DD8642` }));
+  const lg = at($('div', 'abs', s), { left: lx, top: ly, width: L, height: L });
+  const lgi = at($('div', 'av', lg), { width: '100%', height: '100%', backgroundImage: `url("${LOGO}")`, boxShadow: `0 0 ${10 * u}px rgba(221,134,66,.45)` });
+  HOOKS.push(t => { const k = back((t - .1) / .7); lg.style.opacity = clamp((t - .1) / .2); lg.style.transform = `scale(${.2 + .8 * k + Math.max(0, t - 1) * .012}) rotate(${(1 - eo((t - .1) / .8)) * -25}deg)`; });
+  floaties(s, .5, [['🥐', .06, .12, 11, 0], ['🍰', .78, .14, 10, .12], ['🧁', .04, .5, 9, .24], ['🍩', .82, .47, 10, .36], ['🥖', .1, .78, 9, .5], ['☕', .78, .8, 9, .62]]);
+  ctext(s, 'kick', 'приглашаем на', .55, 1.0);
+  ctext(s, 'big', 'дегустацию', .6, 1.35, 'slam', .6);
+  ctext(s, 'pill cr', 'в Taral Dämi', .7, 2.0, 'pop', .5);
+
+  // ── 2. Телефон-пост (кремовый, 3D-наклон) + подписи-инфографика (4–8) ──
+  s = scene(4, 8.05);
+  ctext(s, 'kick', 'кондитерлік & наубайхана', .1, 4.1);
+  const pA = phone(s, { x: W / 2, y: .16 * H, w: 52 * u, bezel: 'linear-gradient(160deg,#F7EBDC,#D9C3A8)', tilt: 'rotateY(-16deg) rotateX(5deg)', t0: 4.1 });
+  { const sc = pA.scr; sc.style.fontSize = 52 * u * .05 + 'px'; statusBar(sc);
+    const hd = $('div', 'row', sc); at(hd, { gap: '.6em', padding: '.4em .9em .6em' });
+    at($('div', 'av', hd), { width: '2.4em', height: '2.4em', backgroundImage: `url("${LOGO}")`, border: '2px solid #DD8642' });
+    $('div', '', hd, '<div style="font-weight:700">Taral Dämi</div><div class="muted" style="font-size:.78em">кондитерлік & наубайхана</div>');
+    const img = at($('div', '', sc), { position: 'relative', height: 52 * u * .94 + 'px', background: 'radial-gradient(90% 80% at 50% 45%, #FFE2BE, #F0B57A 70%, #D98A4A)', overflow: 'hidden' });
+    const rl = roll(34 * u, 4.6, '#7A3F17'); at(rl, { position: 'absolute', left: 9 * u + 'px', top: 6 * u + 'px' }); img.appendChild(rl);
+    const sw = at($('div', 'abs', img), { left: 0, right: 0, bottom: '9%', display: 'flex', justifyContent: 'center' });
+    const stamp = at($('div', '', sw, 'ДЕГУСТАЦИЯ'), { fontFamily: 'Unbounded', fontWeight: 900, fontSize: 4.4 * u + 'px', color: '#fff',
+      background: '#3B2418', padding: '.35em .7em', borderRadius: '.4em' });
+    sw.style.transform = 'rotate(-5deg)'; A(stamp, 'slam', 5.4, .5);
+    const acts = $('div', 'row', sc, '<span class="hrt" style="font-size:1.5em;display:inline-block">♡</span><span style="font-size:1.3em">💬</span><span style="font-size:1.3em">➤</span>');
+    at(acts, { gap: '.9em', padding: '.5em .9em .2em' });
+    const hrt = acts.querySelector('.hrt');
+    HOOKS.push(t => { const on = t > 6.2; hrt.textContent = on ? '♥' : '♡'; hrt.style.color = on ? '#E0483A' : '#2A1A12'; const k = clamp((t - 6.2) / .35); hrt.style.transform = `scale(${1 + Math.sin(k * Math.PI) * .6})`; });
+    $('div', '', sc, '<b>Taral Dämi</b> Приглашаем на дегустацию! Количество мест ограничено — пиши «Дегустация» в комментариях 👇').style.cssText = 'padding:.3em .9em;line-height:1.35;font-size:.92em';
+  }
+  // выноски
+  [['🥐 выпечка', .03, .3, 'slideL', 5.0], ['🍰 десерты', .63, .42, 'slideR', 5.3], ['🧁 сладости', .04, .58, 'slideL', 5.6]].forEach(([txt, x, y, an, t]) => {
+    const c = at($('div', 'chip abs', s, txt), { left: x * W, top: y * H }); A(c, an, t, .5); });
+  ctext(s, 'mid', 'попробуй <span class="acc">вкус</span>', .79, 6.0);
+
+  // ── 3. Карта мест (графитовый телефон) — «мест ограничено» (8–12) ──
+  s = scene(8, 12.05);
+  ctext(s, 'mid', 'количество мест', .095, 8.1);
+  ctext(s, 'pill', 'ограничено', .15, 8.4, 'slam', .5);
+  const pB = phone(s, { x: W * .42, y: .25 * H, w: 48 * u, bezel: 'linear-gradient(160deg,#4A4A50,#1C1C20)', tilt: 'rotate(-4deg)', t0: 8.15, r0: '-10deg' });
+  { const sc = pB.scr, pw = 48 * u; sc.style.background = '#FFF9F1'; statusBar(sc);
+    $('div', '', sc, '<div style="font-weight:700;font-size:1.25em">Выбор места</div><div class="muted" style="font-size:.85em">Дегустация · Taral Dämi</div>').style.padding = '.2em 1em .5em';
+    const stage = at($('div', '', sc, 'СТОЛ ДЕГУСТАЦИИ'), { margin: '.3em auto .6em', width: '70%', textAlign: 'center', background: '#DD8642', color: '#fff', fontWeight: 700,
+      fontSize: '.8em', padding: '.55em 0', borderRadius: '.6em', letterSpacing: '.08em' });
+    const grid = at($('div', '', sc), { position: 'relative', height: pw * 1.05 + 'px', margin: '0 auto', width: pw * .78 + 'px' });
+    const cols = 5, rows = 6, cw = pw * .78 / cols, seats = [];
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) seats.push(at($('div', 'seat', grid), { left: c * cw + cw * .14, top: r * cw * 1.08, width: cw * .72, height: cw * .72 }));
+    const order = seats.map((e, i) => ({ e, k: rnd() })).sort((a, b) => a.k - b.k); const free = 3;
+    HOOKS.push(t => { const n = Math.floor(clamp((t - 8.7) / 2.2) * (seats.length - free));
+      order.forEach((o, i) => { const on = i < n; o.e.style.background = on ? '#DD8642' : (i >= seats.length - free && t > 10.9 ? '#3FBF7F' : '#E7DCCF');
+        const k = clamp((t - (8.7 + i / (seats.length - free) * 2.2)) / .18); o.e.style.transform = on ? `scale(${1 + Math.sin(k * Math.PI) * .25})` : (i >= seats.length - free && t > 10.9 ? `scale(${1 + Math.sin(t * 9) * .08})` : ''); }); });
+    const leg = $('div', 'row', sc, '<span style="width:.9em;height:.9em;border-radius:3px;background:#DD8642;display:inline-block"></span>&nbsp;занято&nbsp;&nbsp;&nbsp;<span style="width:.9em;height:.9em;border-radius:3px;background:#3FBF7F;display:inline-block"></span>&nbsp;свободно');
+    at(leg, { justifyContent: 'center', fontSize: '.82em', marginTop: '.4em' });
+    const warn = at($('div', '', sc, '⏳ Места заканчиваются!'), { position: 'absolute', left: '6%', right: '6%', bottom: '4%', textAlign: 'center', background: '#3B2418', color: '#FFF4E6',
+      fontWeight: 700, padding: '.7em 0', borderRadius: '.8em' }); A(warn, 'up', 10.9, .45);
+  }
+  // кольцевой индикатор сбоку
+  { const card = at($('div', 'glass abs', s), { left: W * .64, top: .55 * H, width: 32 * u, padding: 2.6 * u, textAlign: 'center' }); A(card, 'slideR', 8.9, .5);
+    const R = 11 * u, C = 2 * Math.PI * R;
+    card.innerHTML = `<svg width="${R * 2.4}" height="${R * 2.4}" style="display:block;margin:0 auto"><circle cx="${R * 1.2}" cy="${R * 1.2}" r="${R}" fill="none" stroke="rgba(255,244,230,.15)" stroke-width="${u * 2.2}"/>
+      <circle class="arc" cx="${R * 1.2}" cy="${R * 1.2}" r="${R}" fill="none" stroke="#DD8642" stroke-width="${u * 2.2}" stroke-linecap="round" transform="rotate(-90 ${R * 1.2} ${R * 1.2})" stroke-dasharray="${C}" stroke-dashoffset="${C}"/>
+      <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-size="${u * 7}" >🪑</text></svg>
+      <div style="font-family:Montserrat;font-weight:800;color:#FFF4E6;font-size:${u * 3.2}px;margin-top:${u}px;text-transform:uppercase;line-height:1.15">места<br>разбирают</div>`;
+    const arc = card.querySelector('.arc'); HOOKS.push(t => arc.setAttribute('stroke-dashoffset', C * (1 - .9 * eo((t - 8.9) / 2.3)))); }
+
+  // ── 4. Комментарии (оранжевый телефон) — шаг 1 (12–16) ──────────────
+  s = scene(12, 16.05);
+  ctext(s, 'step', 'ШАГ 1', .085, 12.1, 'pop', .45);
+  ctext(s, 'mid', 'напиши в <span class="acc">комментариях</span>', .135, 12.3);
+  const pC = phone(s, { x: W / 2, y: .19 * H, w: 50 * u, bezel: 'linear-gradient(160deg,#F2A65A,#C9692C)', tilt: 'rotate(3deg)', t0: 12.15, r0: '8deg' });
+  { const sc = pC.scr, pw = 50 * u; sc.style.fontSize = pw * .05 + 'px'; statusBar(sc);
+    at($('div', '', sc, 'Комментарии'), { textAlign: 'center', fontWeight: 700, fontSize: '1.15em', padding: '.1em 0 .6em', borderBottom: '1px solid #EADFD2' });
+    const list = at($('div', '', sc), { position: 'relative', paddingTop: '.4em' });
+    const users = [['aru.sweet', '#E07A5F', 'Дегустация 🙌'], ['dana_kz', '#81B29A', 'Дегустация!'], ['m.serik', '#6D597A', 'Дегустация 🍰'], ['aigerim.a', '#3D5A80', 'Дегустация ✨']];
+    const mine = at($('div', 'cm me', list, `<div class="av" style="background:#DD8642">Я</div><div><b>вы</b>Дегустация<div class="muted" style="font-size:.75em">только что</div></div>`), {});
+    users.forEach(([n, c, txt], i) => A($('div', 'cm', list, `<div class="av" style="background:${c}">${n[0].toUpperCase()}</div><div><b>${n}</b>${txt}<div class="muted" style="font-size:.75em">${i + 1} мин</div></div>`), 'slideL', 12.6 + i * .3, .4));
+    HOOKS.push(t => { const k = eo((t - 15.05) / .35); mine.style.display = t < 15.05 ? 'none' : 'flex'; mine.style.opacity = k; mine.style.transform = `scale(${.9 + .1 * k})`; });
+    const bar = at($('div', 'row', sc), { position: 'absolute', left: '4%', right: '4%', bottom: '4%', gap: '.5em' });
+    at($('div', 'av', bar), { width: '2.2em', height: '2.2em', background: '#DD8642' });
+    const inp = at($('div', '', bar), { flex: 1, border: '1.5px solid #D9CBBB', borderRadius: '99px', padding: '.6em 1em', minHeight: '1.2em', whiteSpace: 'nowrap' });
+    const send = at($('div', '', bar, '➤'), { width: '2.4em', height: '2.4em', borderRadius: '50%', background: '#DD8642', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' });
+    const WORD = 'Дегустация';
+    HOOKS.push(t => { let txt; if (t < 13.7) txt = ''; else if (t < 15.0) txt = WORD.slice(0, Math.min(WORD.length, Math.floor((t - 13.7) / .095) + 1)); else txt = '';
+      const cur = (Math.floor(t * 2.5) % 2 === 0 && t > 13.3 && t < 15) ? '<span style="color:#DD8642">|</span>' : '';
+      inp.innerHTML = txt ? txt + cur : `<span class="muted">Добавьте комментарий…</span>${cur}`;
+      const pk = clamp((t - 14.85) / .25); send.style.transform = `scale(${1 - Math.sin(pk * Math.PI) * .25})`; });
+    // палец
+    const fg = at($('div', 'abs', pC.ph, '👆'), { fontSize: 13 * u + 'px', left: pw * .77, top: pw * 1.84, zIndex: 9 });
+    HOOKS.push(t => { const k = eo((t - 14.2) / .55), press = Math.sin(clamp((t - 14.85) / .25) * Math.PI);
+      fg.style.opacity = clamp((t - 14.2) / .2) * (1 - clamp((t - 15.6) / .3));
+      fg.style.transform = `translate(${(1 - k) * 18 * u}px, ${(1 - k) * 22 * u}px) scale(${1 - press * .12})`; });
+    const rip = at($('div', 'abs', pC.ph), { left: pw * .86 - 6 * u, top: pw * 1.92 - 6 * u, width: 12 * u, height: 12 * u, borderRadius: '50%', border: `${u * .6}px solid #DD8642`, opacity: 0, zIndex: 8 });
+    HOOKS.push(t => { const k = clamp((t - 14.95) / .5); rip.style.opacity = t > 14.95 ? 1 - k : 0; rip.style.transform = `scale(${.4 + k * 1.6})`; });
+  }
+  ctext(s, 'pill', '«ДЕГУСТАЦИЯ»', .8, 13.6, 'slam', .5);
+
+  // ── 5. Уведомление + билет-приглашение (белый телефон) — шаг 2 (16–20) ─
+  s = scene(16, 20.05);
+  ctext(s, 'step', 'ШАГ 2', .085, 16.1, 'pop', .45);
+  ctext(s, 'mid', 'получи своё <span class="acc">приглашение</span>', .135, 16.3);
+  const pD = phone(s, { x: W / 2, y: .22 * H, w: 50 * u, bezel: 'linear-gradient(160deg,#FFFFFF,#C9CDD3)', tilt: 'rotateY(18deg) rotateX(8deg)', t0: 16.1 });
+  { const sc = pD.scr, pw = 50 * u; sc.style.background = 'linear-gradient(170deg,#F7C891,#DD8642 55%,#7A3F17)'; sc.style.color = '#fff'; statusBar(sc, '#fff', '');
+    $('div', '', sc, '<div style="font-size:.9em;opacity:.9">понедельник</div><div style="font-family:Unbounded;font-weight:700;font-size:3.4em;line-height:1">12:00</div>').style.cssText = 'text-align:center;padding-top:.6em';
+    const nt = at($('div', 'row', sc), { position: 'absolute', left: '5%', right: '5%', top: '32%', gap: '.6em', background: 'rgba(255,249,241,.93)', color: '#2A1A12', borderRadius: '1em', padding: '.7em .8em',
+      boxShadow: '0 .5em 1.4em rgba(0,0,0,.25)' });
+    at($('div', 'av', nt), { width: '2.4em', height: '2.4em', backgroundImage: `url("${LOGO}")` });
+    $('div', '', nt, '<div style="font-weight:700">Taral Dämi <span class="muted" style="font-weight:400;font-size:.8em">· сейчас</span></div><div style="font-size:.92em">Ваше приглашение готово 🎟</div>');
+    A(nt, 'drop', 16.6, .55, 'cubic-bezier(.16,1,.3,1)');
+  }
+  // билет вылетает из телефона
+  { const tw = 78 * u, th = 34 * u, tk = at($('div', 'tkt', s), { left: W / 2 - tw / 2, top: .38 * H, width: tw, height: th });
+    const stub = at($('div', '', tk), { width: '28%', background: '#DD8642', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative',
+      borderRight: `${u * .6}px dashed rgba(255,244,230,.8)` });
+    at($('div', 'av', stub), { width: 17 * u, height: 17 * u, backgroundImage: `url("${LOGO}")`, boxShadow: '0 0 0 ' + u * .6 + 'px #fff' });
+    const body = at($('div', '', tk), { flex: 1, background: 'linear-gradient(135deg,#FFF9F1,#FCE9D2)', padding: `${3 * u}px ${4 * u}px`, display: 'flex', flexDirection: 'column', justifyContent: 'center' });
+    body.innerHTML = `<div style="font-family:Montserrat;font-weight:800;font-size:${2.6 * u}px;letter-spacing:.3em;color:#DD8642">ПРИГЛАШЕНИЕ</div>
+      <div style="font-family:Unbounded;font-weight:900;font-size:${5.4 * u}px;color:#3B2418;line-height:1.05;margin:${u}px 0">НА ДЕГУСТАЦИЮ</div>
+      <div style="font-family:Rubik;font-weight:600;font-size:${3.2 * u}px;color:#3B2418">Taral Dämi</div>
+      <div style="font-family:Montserrat;font-weight:700;font-size:${2.2 * u}px;letter-spacing:.14em;color:#8B7A6E">КОНДИТЕРЛІК & НАУБАЙХАНА</div>`;
+    HOOKS.push(t => { const k = back((t - 17.3) / .75); tk.style.opacity = clamp((t - 17.3) / .15);
+      tk.style.transform = `translateY(${(1 - k) * 26 * u}px) scale(${.35 + .65 * k}) rotate(${-7 * k + Math.sin(t * 1.6) * .8}deg)`; });
+    confetti(s, 17.75, W / 2, .45 * H, 70);
+    const sh = at($('div', 'abs', s), { left: W / 2 - tw / 2, top: .38 * H, width: tw, height: th, borderRadius: 3.2 * u + 'px', overflow: 'hidden', pointerEvents: 'none' });
+    const shine = at($('div', 'abs', sh), { top: 0, bottom: 0, width: 20 * u, background: 'linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent)', transform: 'skewX(-20deg)' });
+    HOOKS.push(t => { sh.style.transform = tk.style.transform; sh.style.opacity = tk.style.opacity; shine.style.left = (-25 + clamp((t - 18.3) / .8) * 130) * u + 'px'; });
+  }
+  ctext(s, 'kick', 'персонально для тебя', .82, 18.4);
+
+  // ── 6. ФИНАЛ: веер из трёх телефонов + призыв (20–END) ─────────────
+  s = scene(20, END + 1);
+  const mw = 30 * u, fan = [[-.25, -14, 'linear-gradient(160deg,#F2A65A,#C9692C)', 20.25], [0, 0, 'linear-gradient(160deg,#4A4A50,#1C1C20)', 20.1], [.25, 14, 'linear-gradient(160deg,#F7EBDC,#D9C3A8)', 20.4]];
+  const minis = fan.map(([dx, r, bz, t0]) => phone(s, { x: W / 2 + dx * W, y: .13 * H + Math.abs(r) * u * .5, w: mw, bezel: bz, tilt: `rotate(${r}deg)`, t0, r0: r * 2 + 'deg' }));
+  { // левый: комментарий
+    const sc = minis[0].scr; sc.style.fontSize = mw * .07 + 'px'; statusBar(sc); sc.style.textAlign = 'center';
+    $('div', '', sc, '<div style="font-size:3em;margin-top:.6em">💬</div><div style="margin-top:.5em;font-weight:700">«Дегустация»</div><div class="muted" style="font-size:.8em;margin-top:.3em">в комментариях</div>');
+    // центр: логотип
+    const c = minis[1].scr; c.style.background = '#FFF9F1'; statusBar(c);
+    at($('div', 'av', c), { width: mw * .78, height: mw * .78, margin: `${mw * .25}px auto 0`, backgroundImage: `url("${LOGO}")`, boxShadow: '0 .4em 1.2em rgba(221,134,66,.35)' });
+    at($('div', '', c, 'ДЕГУСТАЦИЯ'), { textAlign: 'center', fontFamily: 'Unbounded', fontWeight: 900, color: '#DD8642', fontSize: mw * .085 + 'px', marginTop: '.8em' });
+    // правый: билет
+    const r = minis[2].scr; r.style.fontSize = mw * .07 + 'px'; statusBar(r); r.style.textAlign = 'center';
+    $('div', '', r, '<div style="font-size:3em;margin-top:.6em">🎟</div><div style="margin-top:.5em;font-weight:700">Приглашение</div><div class="muted" style="font-size:.8em;margin-top:.3em">получено ✓</div>');
+    minis[1].hold.style.zIndex = 2;
+  }
+  ctext(s, 'kick', 'количество мест ограничено', .54, 20.7);
+  ctext(s, 'mid', 'оставь заявку —<br>напиши в комментариях', .58, 20.95);
+  const cta = ctext(s, 'pill', '«ДЕГУСТАЦИЯ» 👇', .7, 21.5, 'slam', .55); cta.style.fontSize = 7 * u + 'px'; fit(cta, W * .9);
+  HOOKS.push(t => { cta.parentElement.style.transform = t > 22.1 ? `scale(${1 + Math.sin((t - 22.1) * 6) * .035})` : ''; });
+  ctext(s, 'kick', 'и получи своё приглашение', .79, 22.0);
+
+  window.seek(0);
+};
+
+window.seek = t => {
+  S.forEach(({ el, a, b }) => {
+    const kin = clamp((t - a) / .25), kout = clamp((t - (b - .25)) / .25), k = kin * (1 - kout);
+    el.style.opacity = k; el.style.visibility = k > 0 ? 'visible' : 'hidden';
+    el.style.transform = `scale(${1.03 - .03 * kin + kout * .06})`; el.style.filter = kout > 0 ? `blur(${kout * 10}px)` : '';
+  });
+  HOOKS.forEach(h => h(t));
+};
+</script></body></html>
