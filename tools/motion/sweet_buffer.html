@@ -1,0 +1,509 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"><style>
+/* «Дофаминовый буфер» — белый фон, жёлтая линия через все кадры, макет iPhone, инфографика.
+   Сцены лежат друг под другом (1080×1920), камера «прокручивает» мир вниз, линия тянется из кадра в кадр.
+   params: starts — начала сцен по таймлайну ролика, end — конец ролика (иначе — по DEF). */
+:root { --y: #FFC400; --y2: #FF9F0A; --ink: #111113; --gray: #6E6E73; --soft: #F2F2F5; }
+#wrap { animation: none; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; overflow: hidden;
+         background: #fff; font-family: 'Inter'; color: var(--ink); }
+.glow { position: absolute; border-radius: 50%; filter: blur(90px); }
+#world, #front { position: absolute; left: 0; top: 0; width: 1080px; }
+.sc, .fr { position: absolute; left: 0; width: 1080px; height: 1920px; }
+#route { position: absolute; left: 0; top: 0; width: 1080px; overflow: visible; }
+#route path { fill: none; stroke: var(--y); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+#route .halo { stroke: rgba(255,196,0,.18); stroke-width: 18; }
+#dot { fill: #fff; stroke: var(--y); stroke-width: 6; }
+#dotglow { fill: rgba(255,196,0,.25); }
+
+.abs { position: absolute; }
+.h1 { position: absolute; left: 40px; right: 40px; text-align: center; font-family: 'Inter Display'; font-weight: 900;
+      font-size: 96px; line-height: 1.04; letter-spacing: -.045em; }
+.h1 > div { display: block; }
+.acc { background: linear-gradient(95deg, #FFC400 0%, #FF9F0A 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sub { position: absolute; left: 60px; right: 60px; text-align: center; font-weight: 500; font-size: 38px; color: var(--gray); letter-spacing: -.01em; }
+.pill { display: inline-block; padding: 14px 30px; border-radius: 100px; border: 3px solid var(--y); font-weight: 700; color: var(--ink);
+        background: #fff; font-size: 36px; }
+.card { position: absolute; background: #fff; border-radius: 40px; box-shadow: 0 30px 80px rgba(20,20,40,.09), 0 4px 14px rgba(20,20,40,.05); }
+.chip { position: absolute; display: flex; align-items: center; gap: 18px; padding: 16px 30px 16px 16px; background: #fff; border-radius: 30px;
+        box-shadow: 0 24px 60px rgba(20,20,40,.13), 0 3px 10px rgba(20,20,40,.06); white-space: nowrap; }
+.chip .ic { width: 76px; height: 76px; border-radius: 50%; background: #FFF8E1; display: grid; place-items: center; flex: none; }
+.chip .ic svg { width: 54px; height: 54px; }
+.chip b { display: block; font-size: 32px; font-weight: 800; letter-spacing: -.02em; }
+.chip span { display: block; font-size: 24px; color: var(--gray); font-weight: 500; margin-top: 2px; }
+.plate { position: absolute; border-radius: 50%; background: #fff; display: grid; place-items: center;
+         box-shadow: 0 30px 70px rgba(255,170,0,.16), 0 6px 18px rgba(20,20,40,.07); }
+.plate svg { width: 64%; height: 64%; }
+.la { fill: none; stroke: var(--y); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.la.thin { stroke-width: 5; }
+.la.dark { stroke: var(--ink); }
+.num { font-family: 'Inter Display'; font-weight: 900; letter-spacing: -.05em; }
+
+/* iPhone */
+#phone { position: absolute; left: 0; top: 0; width: 500px; height: 1084px; margin: -542px 0 0 -250px; border-radius: 86px;
+         background: #1C1C1E; padding: 14px; box-shadow: 0 0 0 3px #D9D9DE, 0 60px 120px rgba(20,20,40,.22), 0 12px 30px rgba(20,20,40,.12);
+         transform-origin: 50% 50%; }
+#screen { position: relative; width: 472px; height: 1056px; border-radius: 72px; overflow: hidden; background: #fff; }
+#island { position: absolute; left: 50%; top: 18px; width: 150px; height: 44px; margin-left: -75px; border-radius: 30px; background: #000; z-index: 50; }
+.sb { position: absolute; left: 0; right: 0; top: 0; height: 80px; z-index: 40; font-weight: 700; font-size: 25px; }
+.sb .tm { position: absolute; left: 52px; top: 26px; }
+.sb .ic { position: absolute; right: 44px; top: 30px; display: flex; gap: 8px; align-items: flex-end; }
+.sb .ic i { display: block; width: 6px; background: #111; border-radius: 2px; }
+.sb .ic u { display: block; width: 40px; height: 20px; border: 2.5px solid #111; border-radius: 6px; margin-left: 6px; position: relative; }
+.sb .ic u:after { content: ''; position: absolute; left: 2px; top: 2px; bottom: 2px; width: 70%; background: #111; border-radius: 2px; }
+.scr { position: absolute; inset: 0; padding: 96px 30px 30px; }
+.cap { font-size: 20px; font-weight: 700; letter-spacing: .08em; color: var(--gray); text-transform: uppercase; }
+.ttl { font-family: 'Inter Display'; font-weight: 800; font-size: 54px; letter-spacing: -.04em; margin-top: 4px; }
+.row { position: relative; display: flex; align-items: center; gap: 18px; padding: 20px 22px; border-radius: 26px; background: var(--soft); margin-top: 14px; }
+.row .rk { font-family: 'Inter Display'; font-weight: 900; font-size: 36px; width: 30px; }
+.row b { display: block; font-size: 25px; letter-spacing: -.02em; }
+.row span { display: block; font-size: 19px; color: var(--gray); margin-top: 2px; }
+.row .rt { margin-left: auto; text-align: right; font-weight: 800; font-size: 20px; }
+.row.hot { background: #FFF6D6; box-shadow: inset 0 0 0 3px var(--y); }
+.note { position: absolute; left: 18px; right: 18px; display: flex; gap: 16px; padding: 20px; border-radius: 30px;
+        background: rgba(255,255,255,.92); box-shadow: 0 18px 40px rgba(20,20,40,.14); z-index: 30; }
+.note .ap { width: 62px; height: 62px; border-radius: 16px; background: var(--y); display: grid; place-items: center; font-size: 34px; flex: none; }
+.note small { display: block; font-size: 17px; font-weight: 700; color: var(--gray); letter-spacing: .04em; text-transform: uppercase; }
+.note b { display: block; font-size: 25px; letter-spacing: -.02em; margin-top: 2px; }
+.note span { display: block; font-size: 21px; color: #333; margin-top: 2px; }
+.chk { display: flex; align-items: center; gap: 18px; margin-top: 22px; font-size: 26px; font-weight: 650; letter-spacing: -.02em; }
+.chk svg { width: 46px; height: 46px; flex: none; }
+.cm { display: flex; gap: 16px; margin-top: 26px; align-items: flex-start; }
+.cm .av { width: 58px; height: 58px; border-radius: 50%; flex: none; display: grid; place-items: center; font-weight: 800; color: #fff; font-size: 24px; }
+.cm small { display: block; font-size: 19px; font-weight: 700; color: var(--gray); }
+.cm b { display: block; font-size: 27px; font-weight: 600; margin-top: 2px; }
+</style></head><body><div id="wrap"><div id="stage">
+<div class="glow" id="g1" style="width:760px;height:760px;background:rgba(255,205,40,.10)"></div>
+<div class="glow" id="g2" style="width:640px;height:640px;background:rgba(255,170,20,.06)"></div>
+
+<div id="world">
+<svg id="route"><path class="halo" id="rhalo"/><path id="rpath"/><circle id="dotglow" r="26"/><circle id="dot" r="13"/></svg>
+
+<!-- 0 · хук -->
+<div class="sc" data-s="0">
+  <div class="h1" style="top:600px;font-size:124px">
+    <div data-in=".05" data-fx="blur">Сладкое</div>
+    <div data-in=".3" data-fx="blur">помогает</div>
+    <div data-in=".6" data-fx="blur"><span class="acc">похудеть.</span></div>
+  </div>
+  <div class="sub" style="top:1040px" data-in="1.4" data-fx="up">если использовать метод</div>
+  <div class="abs" style="left:0;right:0;top:1110px;text-align:center" data-in="1.9" data-fx="pop"><span class="pill">«дофаминового буфера»</span></div>
+</div>
+<div class="fr" data-s="0">
+  <div class="bob" data-ph="0"><div class="plate" style="left:70px;top:230px;width:250px;height:250px" data-in="0" data-fx="pop"><svg viewBox="0 0 200 200"><use href="#i-cake"/></svg></div></div>
+  <div class="bob" data-ph="1.3"><div class="plate" style="left:780px;top:250px;width:210px;height:210px" data-in=".15" data-fx="pop"><svg viewBox="0 0 200 200"><use href="#i-donut"/></svg></div></div>
+  <div class="bob" data-ph="2.1"><div class="plate" style="left:90px;top:1380px;width:220px;height:220px" data-in=".3" data-fx="pop"><svg viewBox="0 0 200 200"><use href="#i-ice"/></svg></div></div>
+  <div class="bob" data-ph="3.4"><div class="plate" style="left:740px;top:1330px;width:260px;height:260px" data-in=".45" data-fx="pop"><svg viewBox="0 0 200 200"><use href="#i-choc"/></svg></div></div>
+</div>
+
+<!-- 1 · жёсткие диеты -->
+<div class="sc" data-s="1">
+  <div class="h1" style="top:250px">
+    <div data-in=".1" data-fx="blur">Жёсткие диеты</div>
+    <div data-in=".45" data-fx="blur"><span class="acc">не работают.</span></div>
+  </div>
+  <div class="card" style="left:70px;top:560px;width:920px;height:780px" data-in=".3" data-fx="up">
+    <div class="abs cap" style="left:50px;top:44px">Вес на жёсткой диете</div>
+    <svg class="abs" style="left:0;top:0" width="920" height="780" viewBox="0 0 920 780">
+      <g stroke="#ECECF0" stroke-width="2"><line x1="50" y1="220" x2="870" y2="220"/><line x1="50" y1="380" x2="870" y2="380"/><line x1="50" y1="540" x2="870" y2="540"/><line x1="50" y1="700" x2="870" y2="700"/></g>
+      <line x1="50" y1="300" x2="870" y2="300" stroke="#C7C7CC" stroke-width="3" stroke-dasharray="10 12"/>
+      <path class="la" d="M60 300 C170 300 220 470 330 560 C380 600 420 610 450 600" data-in=".7" data-dur="1.1" data-fx="draw"/>
+      <path class="la" style="stroke-width:9" d="M450 600 C520 560 540 240 640 190 C700 160 780 170 860 160" data-in="2.0" data-dur=".8" data-fx="draw"/>
+      <circle cx="450" cy="600" r="13" fill="#fff" class="la" data-in="1.7" data-fx="pop"/>
+      <circle cx="860" cy="160" r="13" fill="#fff" class="la" data-in="2.75" data-fx="pop"/>
+    </svg>
+    <div class="abs num" style="left:300px;top:630px;font-size:44px;color:var(--gray)" data-in="1.7" data-fx="up">−5 кг</div>
+    <div class="abs num" style="left:740px;top:70px;font-size:56px" data-in="2.85" data-fx="pop"><span class="acc">+7 кг</span></div>
+  </div>
+  <div class="sub" style="top:1400px;font-size:36px" data-in="3.4" data-fx="up">ограничения → срыв → полхолодильника за ночь</div>
+</div>
+<div class="fr" data-s="1">
+  <div class="chip" style="left:120px;top:830px" data-in="1.0" data-fx="left"><div class="ic"><svg viewBox="0 0 200 200"><use href="#i-ban"/></svg></div><div><b>Запреты</b><span>минус калории</span></div></div>
+  <div class="chip" style="left:440px;top:920px" data-in="2.6" data-fx="right"><div class="ic"><svg viewBox="0 0 200 200"><use href="#i-fridge"/></svg></div><div><b>Срыв</b><span>ночной холодильник</span></div></div>
+</div>
+
+<!-- 2 · стресс -->
+<div class="sc" data-s="2">
+  <div class="h1" style="top:300px">
+    <div data-in=".1" data-fx="blur">Запреты — это</div>
+    <div data-in=".35" data-fx="blur"><span class="acc">стресс</span> для мозга</div>
+  </div>
+  <svg class="abs" style="left:0;top:0" width="1080" height="1920">
+    <path d="M220 1150 A320 320 0 0 1 860 1150" fill="none" stroke="#F0F0F3" stroke-width="54" stroke-linecap="round"/>
+    <path id="gArc" d="M220 1150 A320 320 0 0 1 860 1150" fill="none" stroke="url(#gy)" stroke-width="54" stroke-linecap="round"/>
+    <g id="needle"><line x1="540" y1="1150" x2="540" y2="900" stroke="#111" stroke-width="12" stroke-linecap="round"/><circle cx="540" cy="1150" r="30" fill="#111"/><circle cx="540" cy="1150" r="11" fill="#fff"/></g>
+  </svg>
+  <div class="abs" style="left:170px;top:1200px;font-size:30px;color:var(--gray);font-weight:600" data-in=".3" data-fx="fade">спокойно</div>
+  <div class="abs" style="left:790px;top:1200px;font-size:30px;color:var(--gray);font-weight:600" data-in=".3" data-fx="fade">стресс</div>
+  <div class="abs num" style="left:0;right:0;top:1260px;text-align:center;font-size:150px" data-in=".4" data-fx="up"><span data-count="12|94|0" data-in=".5" data-dur="1.3"></span>%</div>
+  <div class="sub" style="top:1440px" data-in=".9" data-fx="up">уровень стресса при запретах</div>
+</div>
+<div class="fr" data-s="2"></div>
+
+<!-- 3 · тренд -->
+<div class="sc" data-s="3">
+  <div class="h1" style="top:225px;font-size:88px">
+    <div data-in=".1" data-fx="blur">Главный тренд —</div>
+    <div data-in=".4" data-fx="blur"><span class="acc">легализация</span></div>
+    <div data-in=".65" data-fx="blur">сладкого</div>
+  </div>
+</div>
+<div class="fr" data-s="3">
+  <div class="chip" style="left:40px;top:930px" data-in="1.5" data-fx="left"><div class="ic"><svg viewBox="0 0 200 200"><use href="#i-up"/></svg></div><div><b>Тренд №1</b><span>нутрициология 2026</span></div></div>
+  <div class="chip" style="left:600px;top:1250px" data-in="2.2" data-fx="right"><div class="ic"><svg viewBox="0 0 200 200"><use href="#i-cake"/></svg></div><div><b>+340%</b><span>интерес к теме</span></div></div>
+</div>
+
+<!-- 4 · кортизол -->
+<div class="sc" data-s="4">
+  <div class="h1" style="top:225px;font-size:88px" data-out="3.0">
+    <div data-in=".1" data-fx="blur">Мозг знает:</div>
+    <div data-in=".4" data-fx="blur">десерт <span class="acc">законный</span></div>
+  </div>
+  <div class="h1" style="top:225px;font-size:88px">
+    <div data-in="3.25" data-fx="blur">Кортизол</div>
+    <div data-in="3.5" data-fx="blur"><span class="acc">падает ↓</span></div>
+  </div>
+</div>
+<div class="fr" data-s="4">
+  <div class="chip" style="left:40px;top:1280px" data-in="4.6" data-fx="left"><div class="ic"><svg viewBox="0 0 200 200"><use href="#i-leaf"/></svg></div><div><b>Гормон стресса</b><span>копит жир даже из салата</span></div></div>
+</div>
+
+<!-- 5 · худеете быстрее -->
+<div class="sc" data-s="5">
+  <div class="h1" style="top:250px">
+    <div data-in=".1" data-fx="blur">Психика</div>
+    <div data-in=".35" data-fx="blur">в <span class="acc">безопасности</span></div>
+  </div>
+  <div class="plate" style="left:380px;top:560px;width:320px;height:320px" data-in=".2" data-fx="pop"><svg viewBox="0 0 200 200"><path class="la" d="M100 25 L160 50 V100 C160 140 132 165 100 178 C68 165 40 140 40 100 V50 Z" data-in=".3" data-dur=".8" data-fx="draw"/><path class="la" d="M72 102 L93 123 L132 82" data-in=".9" data-dur=".4" data-fx="draw"/></svg></div>
+  <div class="abs num" style="left:0;right:0;top:960px;text-align:center;font-size:190px;line-height:1" data-in=".6" data-fx="up"><span data-count="78.0|74.6|1" data-in=".8" data-dur="1.6"></span><span style="font-size:90px"> кг</span></div>
+  <div class="sub" style="top:1200px;font-size:44px;color:var(--ink);font-weight:700" data-in="1.2" data-fx="up">и вы худеете <span class="acc">быстрее</span></div>
+</div>
+<div class="fr" data-s="5"></div>
+
+<!-- 6 · цифры -->
+<div class="sc" data-s="6">
+  <div class="h1" style="top:225px">
+    <div data-in=".1" data-fx="blur">Цифры это</div>
+    <div data-in=".35" data-fx="blur"><span class="acc">подтверждают</span></div>
+  </div>
+  <svg class="abs" style="left:0;top:0" width="1080" height="1920">
+    <circle cx="330" cy="790" r="180" fill="none" stroke="#F0F0F3" stroke-width="60"/>
+    <circle id="donut" cx="330" cy="790" r="180" fill="none" stroke="url(#gy)" stroke-width="60" transform="rotate(-90 330 790)"/>
+  </svg>
+  <div class="abs num" style="left:180px;width:300px;top:735px;text-align:center;font-size:96px;line-height:1"><span data-count="0|15|0" data-in=".6" data-dur="1.2"></span>%</div>
+  <div class="abs" style="left:590px;top:690px;width:440px" data-in="1.0" data-fx="up">
+    <div style="font-size:48px;font-weight:800;letter-spacing:-.03em;line-height:1.1">калорий —</div>
+    <div style="font-size:36px;color:var(--gray);font-weight:500;margin-top:8px;line-height:1.25">на любимые сладости каждый день</div>
+  </div>
+  <div class="card" style="left:70px;top:1060px;width:940px;height:440px" data-in="4.0" data-fx="up">
+    <div class="abs cap" style="left:50px;top:44px">Удерживают вес</div>
+    <div class="abs" style="left:50px;top:110px;font-size:30px;font-weight:600;color:var(--gray)">Строгое ПП</div>
+    <div class="abs" style="left:50px;top:160px;height:56px;width:250px;border-radius:28px;background:#E5E5EA;transform-origin:0 50%" data-in="4.3" data-fx="grow"></div>
+    <div class="abs num" style="left:320px;top:158px;font-size:52px;color:var(--gray)" data-in="4.6" data-fx="fade">1×</div>
+    <div class="abs" style="left:50px;top:250px;font-size:30px;font-weight:700">С «буфером» сладкого</div>
+    <div class="abs" style="left:50px;top:300px;height:76px;width:690px;border-radius:38px;background:linear-gradient(90deg,#FFC400,#FF9F0A);transform-origin:0 50%" data-in="4.6" data-fx="grow" data-dur="1.0"></div>
+    <div class="abs num" style="left:760px;top:292px;font-size:84px;line-height:1" data-in="5.4" data-fx="pop"><span class="acc">3×</span></div>
+  </div>
+</div>
+<div class="fr" data-s="6"></div>
+
+<!-- 7 · условие -->
+<div class="sc" data-s="7">
+  <div class="h1" style="top:760px;font-size:128px">
+    <div data-in=".05" data-fx="blur">Но есть</div>
+    <div data-in=".3" data-fx="blur"><span class="acc">одно условие</span></div>
+  </div>
+</div>
+<div class="fr" data-s="7"></div>
+
+<!-- 8 · время дня -->
+<div class="sc" data-s="8">
+  <div class="h1" style="top:225px;font-size:88px">
+    <div data-in=".1" data-fx="blur">Не то время —</div>
+    <div data-in=".4" data-fx="blur">торт уйдёт <span class="acc">в бока</span></div>
+  </div>
+  <div class="plate" style="left:300px;top:520px;width:480px;height:480px" data-in=".2" data-fx="pop">
+    <svg viewBox="0 0 200 200" style="width:86%;height:86%">
+      <circle class="la thin" cx="100" cy="100" r="88" data-in=".3" data-dur=".8" data-fx="draw"/>
+      <path id="sector" d="" fill="rgba(255,196,0,.22)"/>
+      <g id="ticks"></g>
+      <line id="hh" x1="100" y1="100" x2="100" y2="58" stroke="#111" stroke-width="7" stroke-linecap="round"/>
+      <line id="mh" x1="100" y1="100" x2="100" y2="34" stroke="#111" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="100" cy="100" r="7" fill="var(--y)"/>
+    </svg>
+  </div>
+  <div class="card" style="left:70px;top:1100px;width:450px;height:300px" data-in="1.6" data-fx="up">
+    <svg class="abs" style="left:40px;top:40px;width:70px;height:70px" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#F0F0F3"/><path d="M34 34 L66 66 M66 34 L34 66" stroke="#8E8E93" stroke-width="9" stroke-linecap="round"/></svg>
+    <div class="abs" style="left:40px;top:140px;font-size:38px;font-weight:800;letter-spacing:-.03em">Не вовремя</div>
+    <div class="abs" style="left:40px;top:195px;font-size:30px;color:var(--gray)">→ в бока</div>
+  </div>
+  <div class="card" style="left:560px;top:1100px;width:450px;height:300px;box-shadow:inset 0 0 0 4px var(--y),0 30px 80px rgba(255,170,0,.18)" data-in="2.6" data-fx="up">
+    <svg class="abs" style="left:40px;top:40px;width:70px;height:70px" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="var(--y)"/><path d="M56 18 L32 56 H50 L44 84 L70 44 H52 Z" fill="#fff"/></svg>
+    <div class="abs" style="left:40px;top:140px;font-size:38px;font-weight:800;letter-spacing:-.03em">В своё время</div>
+    <div class="abs" style="left:40px;top:195px;font-size:30px;color:var(--gray)">→ в <span class="acc" style="font-weight:800">энергию</span></div>
+  </div>
+</div>
+<div class="fr" data-s="8"></div>
+
+<!-- 9 · инструкция -->
+<div class="sc" data-s="9">
+  <div class="h1" style="top:225px;font-size:88px">
+    <div data-in=".1" data-fx="blur">Я расписал</div>
+    <div data-in=".4" data-fx="blur">точную <span class="acc">инструкцию</span></div>
+  </div>
+</div>
+<div class="fr" data-s="9">
+  <div class="chip" style="left:640px;top:1300px" data-in="3.0" data-fx="right"><div class="ic"><svg viewBox="0 0 200 200"><use href="#i-down"/></svg></div><div><b>Вес падает</b><span>без срывов</span></div></div>
+</div>
+
+<!-- 10 · CTA -->
+<div class="sc" data-s="10">
+  <div class="h1" style="top:225px;font-size:88px">
+    <div data-in=".1" data-fx="blur">Пиши <span class="acc">ТОРТ</span></div>
+    <div data-in=".4" data-fx="blur">в комментариях</div>
+  </div>
+  <div class="sub" style="top:1500px;font-size:40px;color:var(--ink);font-weight:700" data-in="2.8" data-fx="up">и я лично скину гайд <span class="acc">в директ</span></div>
+</div>
+<div class="fr" data-s="10"></div>
+</div>
+
+<!-- iPhone -->
+<div id="phone"><div id="screen"><div id="island"></div>
+  <div class="sb"><span class="tm">9:41</span><span class="ic"><i style="height:9px"></i><i style="height:13px"></i><i style="height:17px"></i><i style="height:21px"></i><u></u></span></div>
+
+  <div class="scr" data-scr="trends" data-s="3">
+    <div class="cap" data-in=".2" data-fx="fade">Поиск · 2026</div>
+    <div class="ttl" data-in=".25" data-fx="up">Тренды</div>
+    <div class="row hot" data-in=".6" data-fx="up"><div class="rk">1</div><div><b>Легализация сладкого</b><span>нутрициология</span></div>
+      <div class="rt"><svg width="84" height="40" viewBox="0 0 84 40"><path class="la thin" d="M4 34 L22 28 L38 30 L54 16 L80 6" data-in="1.0" data-dur=".7" data-fx="draw"/></svg><div style="color:#E8A000">▲ 340%</div></div></div>
+    <div class="row" data-in=".85" data-fx="up"><div class="rk">2</div><div><b>Белковые завтраки</b><span>питание</span></div><div class="rt" style="color:var(--gray)">▲ 85%</div></div>
+    <div class="row" data-in="1.05" data-fx="up"><div class="rk">3</div><div><b>10 000 шагов</b><span>активность</span></div><div class="rt" style="color:var(--gray)">▲ 40%</div></div>
+    <div class="row" data-in="1.25" data-fx="up" style="opacity:.6"><div class="rk">4</div><div><b>Жёсткие диеты</b><span>уходит</span></div><div class="rt" style="color:var(--gray)">▼ 62%</div></div>
+  </div>
+
+  <div class="scr" data-scr="notify" data-s="4" style="background:linear-gradient(180deg,#FFF1C2 0%,#FFFFFF 60%)">
+    <div style="text-align:center;font-size:26px;font-weight:600;color:#555;margin-top:20px">Вторник, 8 декабря</div>
+    <div style="text-align:center;font-family:'Inter Display';font-weight:700;font-size:150px;letter-spacing:-.04em;line-height:1">15:59</div>
+    <div class="note" style="top:330px" data-in=".5" data-fx="down"><div class="ap">🍰</div><div><small>Напоминание · сейчас</small><b>Законный десерт в 16:00</b><span>Мозг спокоен — срыва не будет</span></div></div>
+    <div class="note" style="top:520px;display:block;padding:26px" data-in="2.6" data-fx="up">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:28px">Кортизол</b><span class="num" style="font-size:44px;color:#E8A000;white-space:nowrap"><span data-count="0|-32|0" data-in="2.9" data-dur="1.4" data-s="4"></span>%</span></div>
+      <svg width="390" height="190" viewBox="0 0 390 190" style="margin-top:8px">
+        <line x1="0" y1="180" x2="390" y2="180" stroke="#EEE" stroke-width="2"/>
+        <path d="M6 30 C80 34 120 60 170 90 C230 126 280 150 384 160 L384 180 L6 180 Z" fill="rgba(255,196,0,.16)" data-in="3.4" data-fx="fade"/>
+        <path class="la" d="M6 30 C80 34 120 60 170 90 C230 126 280 150 384 160" data-in="2.9" data-dur="1.4" data-fx="draw"/>
+      </svg>
+      <div style="display:flex;justify-content:space-between;font-size:19px;color:var(--gray)"><span>до десерта</span><span>после</span></div>
+    </div>
+  </div>
+
+  <div class="scr" data-scr="guide" data-s="9">
+    <span data-in=".2" data-fx="pop" style="display:inline-block;padding:8px 18px;border-radius:30px;background:var(--y);font-weight:800;font-size:20px;letter-spacing:.06em">ГАЙД · PDF</span>
+    <div class="ttl" style="font-size:48px;line-height:1.05;margin-top:16px" data-in=".35" data-fx="up">Сладкое<br>без вреда</div>
+    <div style="font-size:22px;color:var(--gray);margin-top:10px" data-in=".5" data-fx="up">когда и как есть десерт, чтобы вес падал</div>
+    <div class="chk" data-in=".9" data-fx="up"><svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="21" fill="none" stroke="var(--y)" stroke-width="4"/><path class="la" style="stroke-width:5" d="M15 26 L22 33 L35 18" data-in="1.1" data-dur=".3" data-fx="draw"/></svg>Лучшее время для десерта</div>
+    <div class="chk" data-in="1.4" data-fx="up"><svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="21" fill="none" stroke="var(--y)" stroke-width="4"/><path class="la" style="stroke-width:5" d="M15 26 L22 33 L35 18" data-in="1.6" data-dur=".3" data-fx="draw"/></svg>Сколько — без вреда</div>
+    <div class="chk" data-in="1.9" data-fx="up"><svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="21" fill="none" stroke="var(--y)" stroke-width="4"/><path class="la" style="stroke-width:5" d="M15 26 L22 33 L35 18" data-in="2.1" data-dur=".3" data-fx="draw"/></svg>С чем сочетать сладкое</div>
+    <div class="chk" data-in="2.4" data-fx="up"><svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="21" fill="none" stroke="var(--y)" stroke-width="4"/><path class="la" style="stroke-width:5" d="M15 26 L22 33 L35 18" data-in="2.6" data-dur=".3" data-fx="draw"/></svg>Чего избегать вечером</div>
+    <div style="margin-top:34px;padding:24px;border-radius:28px;background:var(--soft)" data-in="2.9" data-fx="up">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:26px">Вес</b><span class="num" style="font-size:40px;color:#E8A000;white-space:nowrap"><span data-count="0|-4.8|1" data-in="3.1" data-dur="1.2" data-s="9"></span> кг</span></div>
+      <svg width="380" height="110" viewBox="0 0 380 110"><path class="la" d="M6 16 C70 20 100 44 150 52 C210 62 250 84 374 96" data-in="3.1" data-dur="1.2" data-fx="draw"/></svg>
+    </div>
+  </div>
+
+  <div class="scr" data-scr="comments" data-s="10" style="padding-top:90px">
+    <div style="text-align:center;font-size:28px;font-weight:800;padding-bottom:18px;border-bottom:2px solid #EEE">Комментарии</div>
+    <div class="cm" data-in=".3" data-fx="up"><div class="av" style="background:#FFB23F">А</div><div><small>anya.fit</small><b>ТОРТ 🙏</b></div></div>
+    <div class="cm" data-in=".55" data-fx="up"><div class="av" style="background:#C7C7CC">Д</div><div><small>dinara_k</small><b>ТОРТ</b></div></div>
+    <div class="cm" data-in=".8" data-fx="up"><div class="av" style="background:#FFD54F">М</div><div><small>marat.pro</small><b>Хочу гайд! ТОРТ</b></div></div>
+    <div class="cm" data-in="2.15" data-fx="pop"><div class="av" style="background:var(--y)">Я</div><div><small>вы · сейчас</small><b>ТОРТ</b></div></div>
+    <div class="abs" style="left:24px;right:24px;bottom:40px;display:flex;gap:14px;align-items:center">
+      <div style="flex:1;height:72px;border-radius:36px;background:var(--soft);display:flex;align-items:center;padding:0 26px;font-size:26px;font-weight:600">
+        <span id="ph" style="color:#9A9AA0;white-space:nowrap">Добавьте комментарий…</span><span id="typed"></span><span id="caret" style="width:3px;height:34px;background:var(--y2);margin-left:2px"></span></div>
+      <div id="send" style="width:72px;height:72px;border-radius:50%;background:var(--y);display:grid;place-items:center"><svg width="34" height="34" viewBox="0 0 34 34"><path d="M17 28 V7 M8 15 L17 6 L26 15" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+    <div class="note" style="top:62px" data-in="3.0" data-fx="down"><div class="ap">✉️</div><div><small>Директ · сейчас</small><b>Дастан: лови гайд! 🎁</b><span>Сладкое_без_вреда.pdf</span></div></div>
+  </div>
+</div></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="gy" x1="0" x2="1"><stop offset="0" stop-color="#FFC400"/><stop offset="1" stop-color="#FF9F0A"/></linearGradient>
+  <g id="i-cake" class="la"><ellipse cx="100" cy="170" rx="82" ry="13"/><path d="M40 95 V158 Q100 176 160 158 V95"/><ellipse cx="100" cy="95" rx="60" ry="16"/>
+    <path d="M40 102 q8 24 17 4 q8 26 17 6 q9 22 18 6 q9 24 18 4 q9 22 18 2 q8 18 12 -6"/><rect x="94" y="46" width="12" height="34" rx="4"/><path d="M100 18 C91 31 94 40 100 42 C106 40 109 31 100 18 Z"/></g>
+  <g id="i-donut" class="la"><circle cx="100" cy="100" r="72"/><circle cx="100" cy="100" r="24"/><path d="M52 70 q20 -36 60 -34 q42 4 54 46 q6 30 -14 50 q-18 -10 -30 4 q-26 14 -50 -6 q-26 -18 -20 -60"/>
+    <path d="M78 60 l10 6 M120 54 l8 -8 M140 92 l10 2 M66 118 l-8 8 M118 136 l6 10"/></g>
+  <g id="i-ice" class="la"><path d="M64 98 L100 182 L136 98"/><path d="M78 112 L118 150 M122 112 L86 150"/><path d="M56 98 a44 40 0 0 1 88 0 Z"/><path d="M72 64 a28 28 0 0 1 56 0"/><circle cx="100" cy="28" r="8"/></g>
+  <g id="i-choc" class="la"><rect x="48" y="36" width="104" height="132" rx="12"/><path d="M100 36 V168 M48 80 H152 M48 124 H152"/><path d="M130 36 l22 22"/></g>
+  <g id="i-fridge" class="la"><rect x="55" y="20" width="90" height="165" rx="14"/><path d="M55 80 H145 M72 42 V62 M72 98 V130"/></g>
+  <g id="i-ban" class="la"><circle cx="100" cy="100" r="70"/><path d="M52 52 L148 148"/></g>
+  <g id="i-up" class="la"><path d="M30 150 L80 100 L110 125 L170 60"/><path d="M130 60 H170 V100"/></g>
+  <g id="i-down" class="la"><path d="M30 60 L80 110 L110 88 L170 150"/><path d="M130 150 H170 V110"/></g>
+  <g id="i-leaf" class="la"><path d="M40 160 C40 80 100 40 165 40 C165 110 120 160 40 160 Z"/><path d="M40 160 L130 75"/></g>
+</defs></svg>
+</div></div>
+<script src="_base.js"></script><script>
+const SH = 1920, TR = 0.8;
+const DEF = [3.6, 6.3, 2.4, 3.6, 8.2, 2.7, 7.4, 1.6, 4.6, 4.4, 6.4];   // проектные длительности сцен
+const N = DEF.length;
+let starts = P.starts || DEF.reduce((a, d, i) => (a.push(i ? a[i - 1] + DEF[i - 1] : (P.off || 0)), a), []);
+starts[0] = 0;
+const END = P.end || (starts[N - 1] + DEF[N - 1]);
+const durs = starts.map((s, i) => (i < N - 1 ? starts[i + 1] : END) - s);
+// офсеты внутри сцены считаются от момента, когда камера доехала, и растягиваются под фактическую длину сцены
+const sceneT = (i, off) => starts[i] - (i ? TR * .2 : 0) + off * Math.min(1.25, Math.max(.75, durs[i] / DEF[i]));
+
+// телефон: состояние по сценам (null — нет телефона); экран по сценам
+const PH = [null, null, null, { x: 540, y: 1100, s: .76 }, { x: 540, y: 1080, s: .78 }, null, null, null, null,
+            { x: 540, y: 1100, s: .76 }, { x: 540, y: 1060, s: .76 }];
+const SCR = [null, null, null, 'trends', 'notify', null, null, null, null, 'guide', 'comments'];
+
+// маршрут линии: точки в координатах сцены; h — точка, где «голова» стоит, пока идёт сцена
+const ROUTE = [
+  { pts: [[-60, 1250], [200, 1250], [880, 1250], [1030, 1360], [1035, 1800], [1000, 1960]], h: 2 },
+  { pts: [[1035, 200], [1035, 1380], [1000, 1480], [880, 1500], [180, 1500], [45, 1600], [40, 1960]], h: 4 },
+  { pts: [[40, 200], [40, 1450], [150, 1580], [930, 1580], [1040, 1700], [1040, 1960]], h: 3 },
+  { pts: [[1040, 200], [1040, 1560], [920, 1660], [170, 1660], [40, 1760], [40, 1960]], h: 3 },
+  { pts: [[40, 200], [40, 1180], [130, 1660], [950, 1660], [1040, 1760], [1040, 1960]], h: 3 },
+  { pts: [[1040, 200], [1040, 1430], [920, 1560], [170, 1560], [40, 1680], [40, 1960]], h: 3 },
+  { pts: [[40, 200], [30, 1000], [40, 1540], [170, 1610], [920, 1610], [1040, 1720], [1040, 1960]], h: 4 },
+  { pts: [[1040, 200], [1040, 1060], [930, 1130], [170, 1130], [40, 1260], [40, 1960]], h: 3 },
+  { pts: [[40, 200], [40, 1440], [170, 1540], [920, 1540], [1040, 1640], [1040, 1960]], h: 3 },
+  { pts: [[1040, 200], [1040, 1560], [920, 1660], [170, 1660], [40, 1760], [40, 1960]], h: 3 },
+  { pts: [[40, 200], [40, 1640], [180, 1720], [900, 1720], [1040, 1620], [1040, 1300]], h: 5 },
+];
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const io = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const oc = ease.outCubic, back = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const stage = document.getElementById('stage');
+stage.style.transform = `scale(${W / 1080})`;
+const world = document.getElementById('world');
+const front = document.createElement('div'); front.id = 'front'; stage.insertBefore(front, null);
+document.querySelectorAll('.fr').forEach(f => front.appendChild(f));
+document.querySelectorAll('.sc, .fr').forEach(s => s.style.top = (+s.dataset.s * SH) + 'px');
+// phone поверх мира, front поверх телефона
+stage.appendChild(document.getElementById('phone')); stage.appendChild(front);
+
+// ---- маршрут: Catmull-Rom → кубические Безье
+const PTS = [], KEY = [];
+ROUTE.forEach((r, i) => r.pts.forEach(([x, y], k) => { PTS.push([x, y + i * SH]); if (k === r.h) KEY.push(PTS.length - 1); }));
+function seg(i) { const p0 = PTS[Math.max(i - 1, 0)], p1 = PTS[i], p2 = PTS[i + 1], p3 = PTS[Math.min(i + 2, PTS.length - 1)], k = .5 / 3 * 1.0;
+  return `C${p1[0] + (p2[0] - p0[0]) * k} ${p1[1] + (p2[1] - p0[1]) * k} ${p2[0] - (p3[0] - p1[0]) * k} ${p2[1] - (p3[1] - p1[1]) * k} ${p2[0]} ${p2[1]}`; }
+let d = `M${PTS[0][0]} ${PTS[0][1]}`; const lens = [0];
+const tmp = document.createElementNS('http://www.w3.org/2000/svg', 'path'); document.getElementById('route').appendChild(tmp);
+for (let i = 0; i < PTS.length - 1; i++) { d += ' ' + seg(i); tmp.setAttribute('d', d); lens.push(tmp.getTotalLength()); }
+tmp.remove();
+const rp = document.getElementById('rpath'), rh = document.getElementById('rhalo');
+rp.setAttribute('d', d); rh.setAttribute('d', d);
+const RL = rp.getTotalLength();
+[rp, rh].forEach(p => p.style.strokeDasharray = `${RL} ${RL}`);
+document.getElementById('route').setAttribute('height', N * SH);
+const KL = KEY.map(k => lens[k]);
+function routeLen(t) {
+  for (let i = N - 1; i >= 0; i--) {
+    const a = starts[i] - (i ? TR / 2 : 0); if (t < a) continue;
+    const from = i ? KL[i - 1] : 0, b = a + Math.min(i ? 1.9 : 1.2, durs[i] * .6);
+    return from + (KL[i] - from) * oc(clamp((t - a) / (b - a)));
+  }
+  return 0;
+}
+
+// ---- элементы с появлением
+function sceneOf(e) { const s = e.closest('[data-s]'); return s ? +s.dataset.s : 0; }
+const FX = [...document.querySelectorAll('[data-in]')].filter(e => !e.dataset.count).map(e => {
+  const o = { e, fx: e.dataset.fx || 'up', a: sceneT(sceneOf(e), +e.dataset.in), dur: +(e.dataset.dur || (e.dataset.fx === 'draw' ? .8 : .6)),
+              out: e.dataset.out != null ? sceneT(sceneOf(e), +e.dataset.out) : null };
+  if (o.fx === 'draw') { o.L = e.getTotalLength(); e.style.strokeDasharray = `${o.L} ${o.L}`; }
+  if (e instanceof SVGElement && o.fx !== 'draw') { e.style.transformBox = 'fill-box'; e.style.transformOrigin = 'center'; }
+  return o; });
+document.querySelectorAll('[data-out]:not([data-in])').forEach(e =>
+  FX.push({ e, fx: 'none', a: -1, dur: .1, out: sceneT(sceneOf(e), +e.dataset.out) }));
+const CNT = [...document.querySelectorAll('[data-count]')].map(e => { const [f, to, dec] = e.dataset.count.split('|').map(Number);
+  return { e, f, to, dec, a: sceneT(sceneOf(e), +e.dataset.in), dur: +(e.dataset.dur || 1) }; });
+const fmt = (v, dec) => { let s = Math.abs(v).toFixed(dec).replace('.', ','); return (v < -1e-9 ? '−' : '') + s; };
+const BOB = [...document.querySelectorAll('.bob')];
+
+// часы
+const ticks = document.getElementById('ticks');
+for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6, r1 = k % 3 ? 76 : 70;
+  ticks.insertAdjacentHTML('beforeend', `<line x1="${100 + Math.sin(a) * r1}" y1="${100 - Math.cos(a) * r1}" x2="${100 + Math.sin(a) * 82}" y2="${100 - Math.cos(a) * 82}" stroke="${k % 3 ? '#C7C7CC' : '#111'}" stroke-width="${k % 3 ? 3 : 5}" stroke-linecap="round"/>`); }
+function arc(a0, a1, r) { const p = a => [100 + Math.sin(a) * r, 100 - Math.cos(a) * r], [x0, y0] = p(a0), [x1, y1] = p(a1);
+  return `M100 100 L${x0} ${y0} A${r} ${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${x1} ${y1} Z`; }
+
+const gArc = document.getElementById('gArc'), GL = gArc.getTotalLength(); gArc.style.strokeDasharray = `${GL} ${GL}`;
+const donut = document.getElementById('donut'), DL = 2 * Math.PI * 180; donut.style.strokeDasharray = `0 ${DL}`;
+const phone = document.getElementById('phone'), SCRS = [...document.querySelectorAll('.scr')];
+
+function stateAt(t) {   // текущая сцена и прогресс перехода в неё
+  for (let i = N - 1; i >= 1; i--) if (t >= starts[i] - TR / 2) return { i, p: io(clamp((t - starts[i] + TR / 2) / TR)) };
+  return { i: 0, p: 1 };
+}
+
+window.seek = t => {
+  const { i, p } = stateAt(t);
+  const cam = (i - 1 + p) * SH * (i ? 1 : 0);
+  world.style.transform = front.style.transform = `translateY(${-cam}px)`;
+  document.getElementById('g1').style.transform = `translate(${-140 + Math.sin(t * .35) * 120}px, ${-160 + Math.cos(t * .3) * 140}px)`;
+  document.getElementById('g2').style.transform = `translate(${560 + Math.cos(t * .4) * 120}px, ${1380 + Math.sin(t * .33) * 150}px)`;
+
+  // линия
+  const L = routeLen(t), pt = rp.getPointAtLength(L);
+  [rp, rh].forEach(e => e.style.strokeDashoffset = RL - L);
+  ['dot', 'dotglow'].forEach(id => { const c = document.getElementById(id); c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); });
+  document.getElementById('dotglow').setAttribute('r', 22 + Math.sin(t * 5) * 6);
+
+  // появления
+  FX.forEach(o => {
+    const k = clamp((t - o.a) / o.dur), e = oc(k), s = o.e.style;
+    let op = 1, tr = '', filt = '';
+    switch (o.fx) {
+      case 'up': op = e; tr = `translateY(${(1 - e) * 50}px)`; break;
+      case 'down': op = e; tr = `translateY(${(e - 1) * 120}px)`; break;
+      case 'left': op = e; tr = `translateX(${(e - 1) * 90}px)`; break;
+      case 'right': op = e; tr = `translateX(${(1 - e) * 90}px)`; break;
+      case 'fade': op = e; break;
+      case 'pop': op = clamp(k * 3); tr = `scale(${k <= 0 ? 0 : back(k)})`; break;
+      case 'grow': tr = `scaleX(${oc(k)})`; break;
+      case 'blur': op = e; tr = `translateY(${(1 - e) * 30}px)`; filt = `blur(${(1 - e) * 18}px)`; break;
+      case 'draw': o.e.style.strokeDashoffset = o.L * (1 - io(k)); op = k > 0 ? 1 : 0; break;
+    }
+    if (o.out != null) op *= 1 - clamp((t - o.out) / .3);
+    s.opacity = op; if (o.fx !== 'draw' && o.fx !== 'none') s.transform = tr; if (filt || o.fx === 'blur') s.filter = filt;
+  });
+  CNT.forEach(c => { c.e.textContent = fmt(c.f + (c.to - c.f) * oc(clamp((t - c.a) / c.dur)), c.dec); });
+  BOB.forEach(b => b.style.transform = `translateY(${Math.sin(t * 1.4 + +b.dataset.ph) * 10}px)`);
+
+  // стресс-датчик
+  const gk = oc(clamp((t - sceneT(2, .5)) / 1.3));
+  gArc.style.strokeDashoffset = GL * (1 - .94 * gk);
+  document.getElementById('needle').setAttribute('transform', `rotate(${-90 + 180 * .94 * gk} 540 1150)`);
+  // пончик 15%
+  const dk = oc(clamp((t - sceneT(6, .6)) / 1.2)); donut.style.strokeDasharray = `${DL * .15 * dk} ${DL}`;
+  // часы: стрелки бегут к вечеру, сектор «своё время»
+  const ck = io(clamp((t - sceneT(8, .3)) / 3.2)), hr = 9 + ck * 12;   // 9:00 → 21:00
+  document.getElementById('hh').setAttribute('transform', `rotate(${hr * 30} 100 100)`);
+  document.getElementById('mh').setAttribute('transform', `rotate(${hr * 360} 100 100)`);
+  const sk = oc(clamp((t - sceneT(8, 2.6)) / .8));
+  document.getElementById('sector').setAttribute('d', sk > 0 ? arc(Math.PI / 6 * 0, Math.PI / 6 * 0 + Math.PI / 6 * 4 * sk, 80) : '');
+
+  // телефон
+  const a = i ? PH[i - 1] : null, b = PH[i];
+  let ps = null;
+  if (a && b) ps = { x: a.x + (b.x - a.x) * p, y: a.y + (b.y - a.y) * p, s: a.s + (b.s - a.s) * p };
+  else if (b) ps = { ...b, y: b.y + (1 - p) * SH };
+  else if (a && p < 1) ps = { ...a, y: a.y - p * SH };
+  phone.style.display = ps ? 'block' : 'none';
+  if (ps) phone.style.transform = `translate(${ps.x}px, ${ps.y}px) scale(${ps.s})`;
+  const sa = i ? SCR[i - 1] : null, sb = SCR[i];
+  SCRS.forEach(s => { const id = s.dataset.scr; let op = 0, tx = 0;
+    if (id === sb) { op = sa && sa !== sb && a ? p : 1; tx = sa && sa !== sb && a ? (1 - p) * 60 : 0; }
+    else if (id === sa && p < 1) op = b ? 1 - p : 1;
+    s.style.opacity = op; s.style.transform = `translateX(${tx}px)`; s.style.visibility = op > 0 ? 'visible' : 'hidden'; });
+
+  // ввод комментария «ТОРТ»
+  const ty = sceneT(10, 1.2), n = clamp(Math.floor((t - ty) / .16) + 1, 0, 4), sent = t >= sceneT(10, 2.0);
+  document.getElementById('typed').textContent = sent ? '' : 'ТОРТ'.slice(0, n);
+  document.getElementById('ph').style.display = n > 0 && !sent ? 'none' : '';
+  document.getElementById('caret').style.opacity = (Math.floor(t * 2.5) % 2 && !sent) || (n > 0 && n < 4) ? 1 : 0;
+  const pk = clamp((t - sceneT(10, 1.9)) / .25);
+  document.getElementById('send').style.transform = `scale(${1 - Math.sin(pk * Math.PI) * .18})`;
+};
+</script></body></html>
