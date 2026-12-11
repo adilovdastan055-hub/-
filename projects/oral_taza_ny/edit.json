@@ -1,17 +1,131 @@
 {
-  "output": {"path": "output/ny_rolik/oral_taza_novyi_god.mp4", "size": "9:16", "fps": 30, "crf": 18},
-  "defaults": {"fit": "cover", "grade": "none", "transition": {"type": "fade", "duration": 0.3}},
-  "clips": [
-    {"src": "input/clips/s1.mp4", "in": 0.0, "out": 3.2, "transition": {"type": "fade", "duration": 0.3}},
-    {"src": "input/clips/s2.mp4", "in": 0.0, "out": 5.0, "sfx_in": "riser", "transition": {"type": "flash", "duration": 0.4}, "sfx": "whoosh"},
-    {"src": "input/clips/s3.mp4", "in": 0.0, "out": 3.2, "transition": {"type": "fade", "duration": 0.3}},
-    {"src": "input/clips/s4.mp4", "in": 0.0, "out": 5.0, "sfx_in": "riser", "transition": {"type": "flash", "duration": 0.4}, "sfx": "whoosh"},
-    {"src": "input/clips/s5.mp4", "in": 0.0, "out": 3.2, "transition": {"type": "fade", "duration": 0.3}},
-    {"src": "input/clips/s6.mp4", "in": 0.0, "out": 5.0, "sfx_in": "riser", "transition": {"type": "flash", "duration": 0.4}, "sfx": "whoosh"},
-    {"src": "input/clips/s7.mp4", "in": 0.0, "out": 5.0, "transition": {"type": "fade", "duration": 0.6}},
-    {"src": "input/generated/final_card.png", "duration": 4.0, "zoom": "in"}
-  ],
-  "music": {"src": "input/generated/music_ny.wav", "volume": 0.8, "duck": false, "fade_in": 0.2, "fade_out": 1.5},
-  "sfx": {"transitions": null, "volume": 0.45, "extra": []},
-  "loudness": -14
+ "output": {
+  "path": "output/ny_rolik/oral_taza_novyi_god.mp4",
+  "size": "9:16",
+  "fps": 30,
+  "crf": 18
+ },
+ "defaults": {
+  "fit": "cover",
+  "grade": "none",
+  "transition": {
+   "type": "fade",
+   "duration": 0.3
+  }
+ },
+ "clips": [
+  {
+   "src": "input/clips/s1.mp4",
+   "in": 0.0,
+   "out": 3.2,
+   "transition": {
+    "type": "fade",
+    "duration": 0.3
+   }
+  },
+  {
+   "src": "input/clips/s2.mp4",
+   "in": 0.0,
+   "out": 5.0,
+   "sfx_in": "riser",
+   "transition": {
+    "type": "flash",
+    "duration": 0.4
+   },
+   "sfx": "whoosh"
+  },
+  {
+   "src": "input/clips/s3.mp4",
+   "in": 0.0,
+   "out": 3.2,
+   "transition": {
+    "type": "fade",
+    "duration": 0.3
+   }
+  },
+  {
+   "src": "input/clips/s4.mp4",
+   "in": 0.0,
+   "out": 5.0,
+   "sfx_in": "riser",
+   "transition": {
+    "type": "flash",
+    "duration": 0.4
+   },
+   "sfx": "whoosh"
+  },
+  {
+   "src": "input/clips/s5.mp4",
+   "in": 0.0,
+   "out": 3.2,
+   "transition": {
+    "type": "fade",
+    "duration": 0.3
+   }
+  },
+  {
+   "src": "input/clips/s6.mp4",
+   "in": 0.0,
+   "out": 5.0,
+   "sfx_in": "riser",
+   "transition": {
+    "type": "flash",
+    "duration": 0.4
+   },
+   "sfx": "whoosh"
+  },
+  {
+   "src": "input/clips/s7.mp4",
+   "in": 0.0,
+   "out": 5.0,
+   "transition": {
+    "type": "fade",
+    "duration": 0.6
+   }
+  },
+  {
+   "src": "input/generated/final_card.png",
+   "duration": 4.0,
+   "zoom": "in"
+  }
+ ],
+ "music": {
+  "src": "input/generated/music_ny.wav",
+  "volume": 0.8,
+  "duck": false,
+  "fade_in": 0.2,
+  "fade_out": 1.5
+ },
+ "sfx": {
+  "transitions": null,
+  "volume": 0.45,
+  "extra": [
+   {
+    "src": "ding",
+    "at": 4.8,
+    "volume": 0.7
+   },
+   {
+    "src": "ding",
+    "at": 13.0,
+    "volume": 0.7
+   },
+   {
+    "src": "ding",
+    "at": 19.9,
+    "volume": 0.7
+   },
+   {
+    "src": "impact",
+    "at": 27.0,
+    "volume": 0.5
+   },
+   {
+    "src": "ding",
+    "at": 27.1,
+    "volume": 0.6
+   }
+  ]
+ },
+ "loudness": -14
 }
