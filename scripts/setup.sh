@@ -22,5 +22,13 @@ if [ ! -f "$FONTS/.done" ]; then
   fc-cache -f "$FONTS" >/dev/null && touch "$FONTS/.done"
 fi
 
+# Маска человека (эффект «текст за человеком»): MediaPipe + EGL для него
+python3 -c "import mediapipe" 2>/dev/null || pip install -q --break-system-packages mediapipe >/dev/null 2>&1 || echo "! нет mediapipe"
+ldconfig -p | grep -q libEGL.so.1 || apt-get install -y -q libegl1 libgles2 >/dev/null 2>&1 || true
+
+# Узкий гротеск с кириллицей для крупных слов (Oswald Bold)
+[ -f "$FONTS/Oswald_700Bold.ttf" ] || { U=$(curl -fsS "https://fonts.googleapis.com/css2?family=Oswald:wght@700" | grep -o 'https://fonts.gstatic.com[^)]*' | head -1) \
+  && curl -fsSL "$U" -o "$FONTS/Oswald_700Bold.ttf" && fc-cache -f "$FONTS" >/dev/null; } || true
+
 mkdir -p "$ROOT/input" "$ROOT/output" "$ROOT/work"
 echo "vedit: окружение готово"

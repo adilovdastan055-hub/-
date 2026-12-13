@@ -1,0 +1,173 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"><style>
+/* Передний слой стиля «оранжевые хуки» (референс: эксперт + оранжевая моушн-графика).
+   Всё по времени одного таймлайна (duration = длина ролика):
+   intro (растровые точки + жёлтая волна), shirt (слова на одежде), inserts (полноэкранные оранжевые
+   вставки со стеклянными плитками, курсором и морфингом цифра→иконка), orbit (финал: центр + эмодзи на орбитах,
+   текст по дуге), glitch (пиксельные блоки на стыках), streak (анаморфный блик на наезде). */
+#wrap { animation: none; }
+.L { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+/* --- живой оранжевый фон --- */
+.bg { position: absolute; inset: -20%; background: linear-gradient(160deg, #FF8A00 0%, #FF6A00 45%, #F24E00 100%); }
+.bg.gold { background: linear-gradient(170deg, #FFC21A 0%, #FFA000 50%, #FF7A00 100%); }
+.blob { position: absolute; border-radius: 50%; filter: blur(calc(var(--u) * 9)); }
+.b1 { width: 70%; height: 45%; left: 30%; top: 5%; background: #FFB43A; animation: drift1 7s ease-in-out infinite alternate; }
+.b2 { width: 80%; height: 40%; left: -10%; top: 45%; background: #FFCB55; opacity: .8; animation: drift2 6s ease-in-out infinite alternate; }
+.b3 { width: 60%; height: 50%; left: 45%; top: 55%; background: #D94400; opacity: .7; animation: drift3 8s ease-in-out infinite alternate; }
+.wave { position: absolute; left: 10%; top: 20%; width: 120%; height: 30%; border-radius: 50%;
+        border-top: calc(var(--u) * 6) solid rgba(255,236,170,.55); filter: blur(calc(var(--u) * 3.5));
+        transform: rotate(-28deg); animation: wv 6s ease-in-out infinite alternate; }
+@keyframes drift1 { to { transform: translate(-18%, 12%) scale(1.15); } }
+@keyframes drift2 { to { transform: translate(15%, -10%) scale(.9); } }
+@keyframes drift3 { to { transform: translate(-20%, -8%) scale(1.2); } }
+@keyframes wv { to { transform: rotate(-12deg) translate(-8%, 18%); } }
+/* --- стеклянная плитка --- */
+.tile { position: absolute; left: 50%; top: 44%; width: var(--ts); height: var(--ts); margin: calc(var(--ts) / -2) 0 0 calc(var(--ts) / -2);
+        border-radius: 24%; opacity: 0;
+        background: linear-gradient(145deg, rgba(255,255,255,.42), rgba(255,255,255,.10) 55%, rgba(255,255,255,.22));
+        border: calc(var(--u) * .35) solid rgba(255,255,255,.55);
+        box-shadow: inset 0 calc(var(--u) * .6) calc(var(--u) * 1.5) rgba(255,255,255,.55), 0 calc(var(--u) * 3) calc(var(--u) * 7) rgba(140,40,0,.35);
+        backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; }
+.num { position: absolute; font-family: 'Inter'; font-weight: 300; font-size: calc(var(--ts) * .62); line-height: 1;
+       background: linear-gradient(180deg, #FFFFFF 10%, #D8D8D8 55%, #9A9A9A 100%); -webkit-background-clip: text; color: transparent;
+       filter: drop-shadow(0 2px 3px rgba(120,40,0,.35)); }
+.ico { position: absolute; font-size: calc(var(--ts) * .5); line-height: 1; opacity: 0; filter: drop-shadow(0 4px 8px rgba(120,40,0,.35)); }
+.frame { position: absolute; inset: -14%; border-radius: 28%; border: calc(var(--u) * .3) solid rgba(255,255,255,.6); opacity: 0; }
+.lbl { position: absolute; left: 0; right: 0; top: calc(44% + var(--ts) * .66); text-align: center; font-family: 'Inter'; font-weight: 500;
+       color: #fff; font-size: calc(var(--u) * 5.6); letter-spacing: .04em; text-shadow: 0 2px 10px rgba(150,50,0,.4); }
+.lbl span { display: inline-block; opacity: 0; }
+.cur { position: absolute; width: calc(var(--u) * 13); left: 50%; top: 44%; opacity: 0; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+.ring { position: absolute; left: 50%; top: 44%; width: calc(var(--ts) * 1.2); height: calc(var(--ts) * 1.2);
+        margin: calc(var(--ts) * -.6) 0 0 calc(var(--ts) * -.6); border-radius: 50%; opacity: 0;
+        background: radial-gradient(circle, rgba(255,255,255,.95) 28%, transparent 32%) 0 0 / calc(var(--u) * 1.6) calc(var(--u) * 1.6);
+        -webkit-mask: radial-gradient(circle, transparent 38%, #000 46%, #000 62%, transparent 72%); }
+@keyframes tileIn { 0% { opacity: 0; transform: translateY(45%) rotate(-16deg) scale(.7); filter: blur(8px); }
+                    100% { opacity: 1; transform: none; filter: none; } }
+@keyframes tileOut { to { opacity: 0; transform: scale(.75); filter: blur(10px); } }
+@keyframes press { 0%, 100% { transform: scale(1); } 45% { transform: scale(.9); } }
+@keyframes numOut { to { opacity: 0; transform: scale(.4) rotate(-20deg); filter: blur(6px); } }
+@keyframes icoIn { 0% { opacity: 0; transform: scale(.2) rotate(25deg); } 65% { opacity: 1; transform: scale(1.15); } 100% { opacity: 1; transform: none; } }
+@keyframes ringGo { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: scale(2.1); } }
+@keyframes curGo { 0% { opacity: 0; transform: translate(170%, 260%); } 25% { opacity: 1; }
+                   70% { transform: translate(10%, 35%); } 80% { transform: translate(10%, 35%) scale(.82); }
+                   90% { transform: translate(10%, 35%) scale(1); opacity: 1; } 100% { opacity: 0; transform: translate(60%, 120%); } }
+@keyframes chIn { from { opacity: 0; transform: translateY(50%); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes frameIn { from { opacity: 0; transform: scale(1.25); } to { opacity: 1; transform: none; } }
+@keyframes Lin { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
+@keyframes show { from { opacity: 1; } to { opacity: 1; } }
+/* --- интро --- */
+.dots { position: absolute; inset: 0;
+        background: radial-gradient(circle, #FF9A1A 30%, transparent 36%) 0 0 / calc(var(--u) * 2.4) calc(var(--u) * 2.4);
+        -webkit-mask: radial-gradient(ellipse 60% 45% at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 12%)); }
+.ywave { position: absolute; left: -30%; width: 160%; height: 22%; bottom: -6%; border-radius: 50%;
+         background: radial-gradient(ellipse at 50% 30%, #FFE14D, #FFA800 55%, transparent 70%); filter: blur(calc(var(--u) * 2)); }
+@keyframes introDots { 0% { --hole: 0%; opacity: 1; } 100% { --hole: 75%; opacity: 0; } }
+@property --hole { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+@keyframes ywGo { 0% { transform: translate(-40%, 0) scaleY(.6); opacity: 1; } 100% { transform: translate(40%, 30%) scaleY(1.2); opacity: 0; } }
+/* --- слова на одежде --- */
+.shirt { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; }
+.shirt .s { font-family: 'Inter'; font-weight: 600; color: #111; font-size: calc(var(--u) * 3.6); display: block; margin-bottom: -.2em; }
+.shirt .b { font-family: 'Montserrat'; font-weight: 900; font-style: italic; color: #0d0d0d; font-size: calc(var(--u) * 10);
+            letter-spacing: -.02em; line-height: 1; display: inline-block; }
+@keyframes shIn { 0% { opacity: 0; transform: scale(.6); filter: blur(6px); } 70% { opacity: 1; transform: scale(1.06); } 100% { opacity: 1; transform: none; filter: none; } }
+@keyframes shOut { to { opacity: 0; transform: scale(.9); filter: blur(5px); } }
+/* --- орбита --- */
+.core { position: absolute; left: 50%; top: 42%; width: calc(var(--u) * 30); height: calc(var(--u) * 30); margin: calc(var(--u) * -15) 0 0 calc(var(--u) * -15);
+        border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.55), rgba(255,255,255,.12) 60%);
+        border: calc(var(--u) * .35) solid rgba(255,255,255,.6); display: flex; align-items: center; justify-content: center;
+        font-size: calc(var(--u) * 15); box-shadow: 0 0 calc(var(--u) * 10) rgba(255,230,150,.6); opacity: 0; }
+.orb { position: absolute; left: 50%; top: 42%; border-radius: 50%; border: calc(var(--u) * .28) solid rgba(255,255,255,.55); opacity: 0; }
+.spin { position: absolute; left: 50%; top: 42%; width: 0; height: 0; }
+.sat { position: absolute; width: calc(var(--u) * 11); height: calc(var(--u) * 11); margin: calc(var(--u) * -5.5) 0 0 calc(var(--u) * -5.5);
+       border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; font-size: calc(var(--u) * 6.6);
+       box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 3) rgba(150,60,0,.35); }
+.beam { position: absolute; left: 50%; top: 42%; width: calc(var(--u) * 26); height: calc(var(--u) * 40); margin-left: calc(var(--u) * -13);
+        background: linear-gradient(180deg, rgba(255,255,255,.55), transparent); clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%); opacity: 0; filter: blur(3px); }
+.arc { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; }
+.arc text { font-family: 'Inter'; font-weight: 500; fill: #fff; letter-spacing: .06em; }
+@keyframes orbIn { from { opacity: 0; transform: translate(-50%, -50%) scale(.5); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+@keyframes rot { from { transform: rotate(var(--r0)); } to { transform: rotate(calc(var(--r0) + 360deg)); } }
+@keyframes unrot { from { transform: rotate(calc(-1 * var(--r0))); } to { transform: rotate(calc(-1 * var(--r0) - 360deg)); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+/* --- глитч, блик, инверсия --- */
+.gb { position: absolute; opacity: 0; }
+@keyframes gl { 0%, 100% { opacity: 0; } 1%, 99% { opacity: 1; } }
+.streak { position: absolute; left: -10%; width: 120%; height: calc(var(--u) * .5); opacity: 0;
+          background: linear-gradient(90deg, transparent, #FFE3B0 35%, #fff 50%, #FFE3B0 65%, transparent);
+          box-shadow: 0 0 calc(var(--u) * 3) #FFB040; }
+@keyframes stGo { 0% { opacity: 0; transform: scaleX(.2); } 30% { opacity: 1; } 100% { opacity: 0; transform: scaleX(1.2) translateX(10%); } }
+</style></head><body><div id="wrap"></div><script src="_base.js"></script><script>
+css('--u', U + 'px'); css('--ts', (W * 0.34) + 'px');
+const A = (e, name, t, dur = .5, ease = 'cubic-bezier(.2,.9,.25,1)', extra = '') => {
+  e.style.animation = (e.style.animation ? e.style.animation + ', ' : '') + `${name} ${dur}s ${ease} ${t}s ${extra || 'both'}`; return e; };
+const CURSOR = `<svg viewBox="0 0 32 40" xmlns="http://www.w3.org/2000/svg"><path d="M11 3.5c1.7 0 3 1.3 3 3v10.2l1.3-.3c1.2-.2 2.3.4 2.8 1.4l.3.6 1-.2c1.3-.2 2.5.5 3 1.7l.2.5.9-.1c1.6-.1 3 1.1 3 2.7v6.6c0 5-4 9.1-9 9.1h-2.4c-3 0-5.7-1.5-7.4-4L2.4 27c-.9-1.4-.6-3.2.8-4.1 1.2-.8 2.8-.6 3.8.4l1 1V6.5c0-1.7 1.3-3 3-3z" fill="#fff" stroke="#1b1b1b" stroke-width="1.6"/></svg>`;
+const bgLayer = (parent, gold) => { const bg = el('div', 'bg' + (gold ? ' gold' : ''), parent);
+  ['b1', 'b2', 'b3', 'wave'].forEach(c => el('div', c === 'wave' ? 'wave' : 'blob ' + c, bg)); return bg; };
+
+window.setup = () => {
+  const root = document.getElementById('wrap');
+  // интро
+  if (P.intro) { const L = el('div', 'L', root); A(L, 'show', P.intro[0], P.intro[1] - P.intro[0], 'linear', 'forwards');
+    L.style.animation += `, fade .01s linear ${P.intro[1]}s reverse forwards`;
+    A(el('div', 'dots', L), 'introDots', P.intro[0], P.intro[1] - P.intro[0], 'ease-out');
+    A(el('div', 'ywave', L), 'ywGo', P.intro[0], P.intro[1] - P.intro[0] + .1, 'ease-out'); }
+  // слова на одежде
+  for (const s of (P.shirt || [])) {
+    const d = el('div', 'shirt', root); d.style.top = (s.y ?? 0.72) * H + 'px'; d.style.marginLeft = ((s.x ?? 0) * W) + 'px';
+    if (s.small) el('span', 's', d, s.small);
+    const b = el('span', 'b', d, s.big);
+    A(d, 'shIn', s.big_at ?? s.a, .4); A(d, 'shOut', s.b - .2, .2, 'ease-in');
+  }
+  // вставки с плитками
+  for (const ins of (P.inserts || [])) {
+    const L = el('div', 'L', root);
+    A(L, 'Lin', ins.a, .14); L.style.animation += `, fade .01s linear ${ins.b}s reverse forwards`;
+    bgLayer(L, ins.gold);
+    ins.tiles.forEach((t, i) => {
+      const end = i < ins.tiles.length - 1 ? ins.tiles[i + 1].a : ins.b + 1;
+      const tile = el('div', 'tile', L);
+      A(tile, 'tileIn', t.a, .45, 'cubic-bezier(.2,1.1,.3,1)');
+      const click = t.a + (t.click ?? .62);
+      A(tile, 'press', click, .22, 'ease-in-out', 'none');
+      if (i < ins.tiles.length - 1) A(tile, 'tileOut', end - .18, .18, 'ease-in');
+      if (t.frame) A(el('div', 'frame', tile), 'frameIn', t.a + .25, .35);
+      const n = el('div', 'num', tile, t.num ?? String(i + 1)); A(n, 'numOut', click + .05, .2, 'ease-in');
+      A(el('div', 'ico', tile, t.icon), 'icoIn', click + .12, .45, 'cubic-bezier(.2,1.2,.3,1)');
+      const c = el('div', 'cur', L); c.innerHTML = CURSOR; A(c, 'curGo', click - .45, .95, 'cubic-bezier(.3,.8,.3,1)');
+      const r = el('div', 'ring', L); A(r, 'ringGo', click + .08, .6, 'ease-out');
+      if (t.label) { const lb = el('div', 'lbl', L);
+        [...t.label].forEach((ch, k) => A(el('span', '', lb, ch === ' ' ? ' ' : ch), 'chIn', click + .18 + k * .025, .3));
+        if (i < ins.tiles.length - 1) A(lb, 'tileOut', end - .18, .18, 'ease-in'); }
+    });
+  }
+  // финал-орбита
+  if (P.orbit) { const o = P.orbit, L = el('div', 'L', root);
+    A(L, 'Lin', o.a, .14); L.style.animation += `, fade .01s linear ${o.b}s reverse forwards`;
+    bgLayer(L, true);
+    A(el('div', 'beam', L), 'fade', o.a + .3, .5);
+    [34, 48, 62].forEach((d, k) => { const r = el('div', 'orb', L); r.style.width = r.style.height = (U * d * 1.25) + 'px';
+      A(r, 'orbIn', o.a + .1 + k * .12, .6); });
+    A(el('div', 'core', L, o.center), 'icoIn', o.a + .05, .55);
+    (o.items || []).forEach((em, k) => { const R = [34, 48, 62][k % 3] * 1.25 * U / 2;
+      const sp = el('div', 'spin', L); sp.style.setProperty('--r0', (k * 360 / o.items.length + 20) + 'deg');
+      A(sp, 'rot', o.a, 9 + k, 'linear', 'both');
+      const arm = el('div', '', sp); arm.style.position = 'absolute'; arm.style.left = R + 'px'; arm.style.top = '0px';
+      const un = el('div', '', arm); un.style.setProperty('--r0', (k * 360 / o.items.length + 20) + 'deg');
+      A(un, 'unrot', o.a, 9 + k, 'linear', 'both');
+      A(el('div', 'sat', un, em), 'icoIn', o.a + .35 + k * .18, .45, 'cubic-bezier(.2,1.2,.3,1)'); });
+    if (o.text) { const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('class', 'arc'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      const R = 62 * 1.25 * U / 2 + U * 6, cx = W / 2, cy = H * .42;
+      svg.innerHTML = `<defs><path id="ap" d="M ${cx - R} ${cy} A ${R} ${R} 0 0 0 ${cx + R} ${cy}"/></defs>
+        <text font-size="${U * 4.6}"><textPath href="#ap" startOffset="50%" text-anchor="middle">${o.text}</textPath></text>`;
+      L.appendChild(svg); A(svg, 'fade', o.a + .5, .5); } }
+  // глитч-блоки
+  (P.glitch || []).forEach((t, g) => { for (let k = 0; k < 14; k++) {
+      const b = el('div', 'gb', root); const rnd = x => (Math.sin((k + 1) * 12.9898 * (g + 1) + x * 78.233) * 43758.5453) % 1;
+      const r1 = Math.abs(rnd(1)), r2 = Math.abs(rnd(2)), r3 = Math.abs(rnd(3)), r4 = Math.abs(rnd(4));
+      b.style.left = (r1 * 90) + '%'; b.style.top = (r2 * 95) + '%'; b.style.width = (6 + r3 * 30) + '%'; b.style.height = (1 + r4 * 6) + '%';
+      b.style.background = ['#FF7A00', '#FFFFFF', '#FFB000', '#1a0d05'][k % 4];
+      A(b, 'gl', t + (k % 3) * .033, .07 + (k % 2) * .034, 'linear'); } });
+  // анаморфные блики
+  (P.streak || []).forEach(([t, y]) => { const s = el('div', 'streak', root); s.style.top = (y * 100) + '%'; A(s, 'stGo', t, .45, 'ease-out'); });
+};
+</script></body></html>

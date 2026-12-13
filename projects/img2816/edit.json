@@ -1,0 +1,57 @@
+{
+ "output": {"path": "output/img2816_orange.mp4", "size": "9:16", "fps": 30, "crf": 18},
+ "defaults": {"fit": "cover", "grade": "warm", "transition": {"type": "cut"}},
+ "clips": [
+  {"src": "input/img2816/IMG_2816.mp4", "in": 0.0, "out": 8.05},
+  {"src": "input/img2816/IMG_2816.mp4", "in": 8.33, "out": 12.05, "zoom": {"from": 1.38, "to": 1.42}},
+  {"src": "input/img2816/IMG_2816.mp4", "in": 12.05, "out": 17.95},
+  {"src": "input/img2816/IMG_2816.mp4", "in": 18.42, "out": 19.55},
+  {"src": "input/img2816/IMG_2816.mp4", "in": 19.55, "out": 22.1, "zoom": {"from": 1.34, "to": 1.38}},
+  {"src": "input/img2816/IMG_2816.mp4", "in": 0.0, "out": 0.33, "mute": true, "filters": "negate"}
+ ],
+ "behind": [
+  {"template": "behind_words", "start": 0, "duration": 21.7, "params": {"items": [
+   {"a": 0.1, "b": 0.98, "kicker": "а в целом", "big": "КТО Я?", "big_at": 0.3, "y": 0.32},
+   {"a": 1.0, "b": 3.85, "kicker": "меня зовут", "pill": "Адилов", "pill_at": 1.35, "big": "ДАСТАН", "big_at": 1.75, "y": 0.32, "squares": true},
+   {"a": 5.98, "b": 8.05, "kicker": "снимаю", "big": "РОЛИКИ", "big_at": 6.35, "y": 0.32, "squares": true},
+   {"a": 8.05, "b": 11.77, "kicker": "снимаю", "kicker_at": 8.12, "roll": [[9.22, "СВЕРХУ"], [10.12, "СНИЗУ"], [10.7, "СБОКУ"]], "y": 0.262},
+   {"a": 17.67, "b": 18.8, "kicker": "создаю", "big": "ВИЗУАЛ", "big_at": 18.08, "y": 0.32},
+   {"a": 18.8, "b": 19.81, "kicker": "и даже", "big": "3D ВИЗУАЛ", "big_at": 18.86, "y": 0.262, "squares": true}
+  ]}}
+ ],
+ "motion": [
+  {"template": "orange_hooks", "start": 0, "duration": 21.7, "params": {
+   "intro": [0, 0.5],
+   "shirt": [{"a": 2.45, "b": 3.85, "big_at": 2.95, "small": "я занимаюсь", "big": "контентом", "y": 0.7, "x": -0.08}],
+   "inserts": [
+    {"a": 3.85, "b": 5.98, "tiles": [{"a": 3.85, "num": "", "icon": "🎬", "label": "контент-криэйтор", "click": 0.45}]},
+    {"a": 11.77, "b": 17.67, "tiles": [
+     {"a": 11.77, "icon": "🚁", "label": "съёмка с дрона", "click": 1.2},
+     {"a": 14.0, "icon": "🤖", "label": "искусственный интеллект", "click": 0.9},
+     {"a": 16.66, "icon": "💻", "label": "пишу программы", "click": 0.45, "frame": true}]}
+   ],
+   "orbit": {"a": 19.81, "b": 21.37, "center": "🎬", "items": ["🚁", "🤖", "💻", "🎨"], "text": "всё, что связано с контентом"},
+   "glitch": [11.68, 17.6],
+   "streak": [[8.05, 0.3], [18.8, 0.28]]
+  }}
+ ],
+ "music": {"src": "input/img2816/music.wav", "volume": 0.22, "duck": true, "fade_in": 0.2, "fade_out": 0.6},
+ "sfx": {"volume": 0.4, "extra": [
+  {"src": "whoosh", "at": 0.05, "volume": 0.35},
+  {"src": "pop", "at": 0.3, "volume": 0.35}, {"src": "pop", "at": 1.75, "volume": 0.35},
+  {"src": "pop", "at": 2.95, "volume": 0.3},
+  {"src": "whoosh", "at": 3.85, "volume": 0.35}, {"src": "click", "at": 4.3, "volume": 0.5},
+  {"src": "pop", "at": 6.35, "volume": 0.35},
+  {"src": "impact", "at": 8.05, "volume": 0.35},
+  {"src": "swoosh", "at": 9.22, "volume": 0.25}, {"src": "swoosh", "at": 10.12, "volume": 0.25}, {"src": "swoosh", "at": 10.7, "volume": 0.25},
+  {"src": "whoosh", "at": 11.7, "volume": 0.4},
+  {"src": "click", "at": 12.97, "volume": 0.5}, {"src": "click", "at": 14.9, "volume": 0.5}, {"src": "click", "at": 17.11, "volume": 0.5},
+  {"src": "whoosh", "at": 17.62, "volume": 0.35},
+  {"src": "pop", "at": 18.08, "volume": 0.35},
+  {"src": "impact", "at": 18.8, "volume": 0.35},
+  {"src": "whoosh", "at": 19.81, "volume": 0.35}, {"src": "ding", "at": 20.1, "volume": 0.3},
+  {"src": "swoosh", "at": 21.37, "volume": 0.4}
+ ]},
+ "vignette": 0.2,
+ "loudness": -14
+}

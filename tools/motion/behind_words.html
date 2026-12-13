@@ -1,0 +1,80 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"><style>
+/* Крупные слова для слоя plan["behind"] (рендерятся ЗА человеком): узкий жирный гротеск,
+   градиент жёлтый→оранжевый, свечение, буквы проявляются с блоком-вспышкой; маленький «кикер»
+   слева сверху, жёлтая таблетка-бейдж справа сверху; слово может «прокручиваться» (roll) как счётчик. */
+#wrap { animation: none; }
+.item { position: absolute; left: 0; right: 0; display: flex; justify-content: center; opacity: 0; }
+.box { position: relative; display: inline-block; }
+.big { font-family: 'Oswald'; font-weight: 700; text-transform: uppercase; line-height: .92; white-space: nowrap;
+       letter-spacing: -.01em; position: relative; height: .95em; }
+.w { position: absolute; left: 50%; top: 0; transform: translateX(-50%); opacity: 0; white-space: nowrap; }
+.w.static { position: relative; left: auto; transform: none; opacity: 1; }
+.l { display: inline-block; background: linear-gradient(180deg, #FFF2B0 0%, #FFD23A 30%, #FF9A12 62%, #FF5A00 100%);
+     -webkit-background-clip: text; background-clip: text; color: transparent;
+     padding: .12em .02em .22em; margin: -.12em -.02em -.22em;
+     filter: drop-shadow(0 0 .06em rgba(255,150,20,.85)) drop-shadow(0 0 .22em rgba(255,110,0,.45)); }
+.kick { position: absolute; left: .2em; top: -1.5em; font-family: 'Inter'; font-weight: 600; color: #fff;
+        font-size: var(--ks); white-space: nowrap; text-shadow: 0 1px 6px rgba(0,0,0,.45); }
+.pill { position: absolute; right: .3em; top: -1.9em; font-family: 'Inter'; font-weight: 700; color: #1a1205;
+        font-size: var(--ks); background: linear-gradient(180deg, #FFE45C, #FFB800); border-radius: 999px;
+        padding: .25em .8em; box-shadow: 0 0 .9em rgba(255,190,0,.65); white-space: nowrap; }
+.flash { position: absolute; top: .05em; height: .85em; width: .38em; background: #FFE98A; mix-blend-mode: screen;
+         filter: blur(6px); opacity: 0; box-shadow: 0 0 .4em #FFB000; }
+.sq { position: absolute; width: var(--sq); height: var(--sq); background: #fff; opacity: 0; }
+@keyframes itemIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes itemOut { to { opacity: 0; filter: blur(8px); transform: scale(1.04); } }
+@keyframes lIn { 0% { opacity: 0; transform: translateY(18%) scaleY(1.25); filter: blur(10px); }
+                 100% { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes flashGo { 0% { opacity: 0; } 15% { opacity: .75; } 100% { opacity: 0; transform: translateX(var(--fx)); } }
+@keyframes kIn { from { opacity: 0; transform: translateY(40%); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes pIn { 0% { opacity: 0; transform: scale(.3); } 70% { opacity: 1; transform: scale(1.1); } 100% { opacity: 1; transform: none; } }
+@keyframes rIn { from { opacity: 0; transform: translate(-50%, 55%); filter: blur(12px); } to { opacity: 1; transform: translate(-50%, 0); filter: none; } }
+@keyframes rOut { from { opacity: 1; transform: translate(-50%, 0); } to { opacity: 0; transform: translate(-50%, -55%); filter: blur(12px); } }
+@keyframes blink { 0%, 100% { opacity: 0; } 20%, 60% { opacity: .9; } 40% { opacity: .2; } }
+</style></head><body><div id="wrap"></div><script src="_base.js"></script><script>
+// params.items: [{a, b, big | roll:[[t, слово], …], kicker, kicker_at, pill, pill_at, big_at, y (доля кадра, центр слова),
+//                 size (доля ширины), squares: true}]
+const A = (e, name, t, dur = .5, ease = 'cubic-bezier(.2,.9,.25,1)') => {
+  e.style.animation = (e.style.animation ? e.style.animation + ', ' : '') + `${name} ${dur}s ${ease} ${t}s both`; return e; };
+function letters(parent, word, t0, step) {
+  [...word].forEach((ch, i) => { const s = el('span', 'l', parent, ch === ' ' ? ' ' : ch); A(s, 'lIn', t0 + i * step, .42); });
+}
+window.setup = () => {
+  css('--ks', (W * 0.034) + 'px'); css('--sq', (W * 0.012) + 'px');
+  for (const it of (P.items || [])) {
+    const a = it.a, b = it.b;
+    const item = el('div', 'item');
+    item.style.top = ((it.y ?? 0.3) * H) + 'px';
+    item.style.transform = 'translateY(-50%)';
+    A(item, 'itemIn', a, .12, 'linear'); A(item, 'itemOut', b - .25, .25, 'ease-in');
+    const box = el('div', 'box', item);
+    const big = el('div', 'big', box);
+    const words = it.roll || [[it.big_at ?? a + .05, it.big]];
+    // кегль: по самому длинному слову, не шире 92 % кадра
+    const longest = words.reduce((m, w) => w[1].length > m.length ? w[1] : m, '');
+    let fs = (it.size || 0.26) * W;
+    big.style.fontSize = fs + 'px';
+    const probe = el('span', 'w static', big, longest); probe.style.visibility = 'hidden';
+    if (probe.offsetWidth > W * 0.92) { fs *= W * 0.92 / probe.offsetWidth; big.style.fontSize = fs + 'px'; }
+    big.style.width = probe.offsetWidth + 'px'; probe.remove();
+    words.forEach(([t, word], i) => {
+      const w = el('span', 'w', big);
+      if (!it.roll) { w.style.opacity = 1; letters(w, word, t, .045);
+        const f = el('div', 'flash', big); f.style.left = '0'; css('--fx', '0px');
+        f.style.setProperty('--fx', (big.offsetWidth * 0.95) + 'px'); A(f, 'flashGo', t, .45, 'linear');
+      } else {
+        letters(w, word, t, .02); A(w, 'rIn', t, .28);
+        if (i < words.length - 1) A(w, 'rOut', words[i + 1][0] - .02, .24, 'ease-in');
+      }
+    });
+    if (it.kicker) A(el('div', 'kick', box, it.kicker), 'kIn', it.kicker_at ?? a, .4);
+    if (it.pill) A(el('div', 'pill', box, it.pill), 'pIn', it.pill_at ?? a + .3, .4);
+    if (it.squares) {
+      [[-0.06, -0.15], [1.02, 0.1], [0.9, 1.05], [-0.03, 0.95], [0.55, -0.32]].forEach(([x, y], j) => {
+        const s = el('div', 'sq', box); s.style.left = (x * 100) + '%'; s.style.top = (y * 100) + '%';
+        A(s, 'blink', a + .1 + j * .17, .9, 'steps(6)');
+      });
+    }
+  }
+};
+</script></body></html>

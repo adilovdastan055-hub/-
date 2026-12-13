@@ -313,6 +313,35 @@ def render(spec_path, preview=False):
 
     n_in = len(segs)
     from .motion import render_motion
+
+    # --- «текст за человеком»: моушн-слои plan["behind"] кладутся между фоном и человеком ---
+    behind = spec.get("behind", [])
+    if behind:
+        from .matte import person_matte
+        base = rdir / "base.mkv"
+        log("behind: черновой проход для маски человека")
+        ffmpeg([*inputs, "-filter_complex", ";".join(fc + [f"{vchain}format=yuv420p[vb]", f"{cur_a}anullsink"]), "-map", "[vb]",
+                "-t", f"{total:.3f}", "-r", str(FPS), "-c:v", "libx264", "-preset", "ultrafast", "-crf", "12", base])
+        matte = person_matte(base, rdir / "matte.mkv")
+        inputs += ["-i", matte]
+        mi = n_in
+        n_in += 1
+        fc.append(f"{vchain}split=2[bk0][bp]")
+        cur = "[bk0]"
+        for k, m in enumerate(behind):
+            mov = render_motion(m, W, H, FPS, rdir / f"behind_{k}")
+            inputs += ["-i", mov]
+            st = float(m.get("start", 0))
+            fc.append(f"[{n_in}:v]setpts=PTS-STARTPTS+{st}/TB[bh{k}]")
+            fc.append(f"{cur}[bh{k}]overlay=0:0:eof_action=pass:format=auto[bk{k + 1}]")
+            cur = f"[bk{k + 1}]"
+            n_in += 1
+        fc.append(f"{cur}format=gbrp[bx]")
+        fc.append("[bp]format=gbrp[by]")
+        fc.append(f"[{mi}:v]format=gray,format=gbrp[bm]")
+        fc.append("[bx][by][bm]maskedmerge[vbehind]")
+        vchain = "[vbehind]"
+
     for k, m in enumerate(spec.get("motion", [])):
         mov = render_motion(m, W, H, FPS, rdir / f"motion_{k}")
         inputs += ["-i", mov]
