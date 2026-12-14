@@ -24,6 +24,7 @@ from mathutils import Vector, Euler
 
 FPS = 24
 FRAMES = 192
+T0 = 0  # сдвиг сцены по таймлайну (full_film.py ставит 288 = 0:12)
 ORANGE = (1.0, 0.35, 0.04)
 random.seed(14)
 
@@ -310,6 +311,7 @@ def map_range(ng, value, a, b):
 
 
 def holo_contour(body_obj, mat, coll, f_in=(1, 34), f_out=(150, 172)):
+    f_in, f_out = (f_in[0] + T0, f_in[1] + T0), (f_out[0] + T0, f_out[1] + T0)
     """Оранжевые точки-«чертёж» по поверхности кузова: проявляются f_in, гаснут f_out."""
     ng, gi, go = gn_group("HoloContour")
     L = ng.links
@@ -353,7 +355,7 @@ def sparks_system(mat, coll):
     a_start = me.attributes.new("start", "FLOAT", "POINT")
     a_cnt = me.attributes.new("count", "FLOAT", "POINT")
     for i, (p, f, n) in enumerate(BURSTS):
-        a_start.data[i].value = f
+        a_start.data[i].value = f + T0
         a_cnt.data[i].value = n
     o = link(bpy.data.objects.new("FX_sparks", me), coll)
 
@@ -687,7 +689,7 @@ def build():
     C_CAR, C_FX, C_ENV, C_CAM = (new_coll(n) for n in ("CAR_parts", "FX", "ENV", "CAMS"))
     mats = {
         "paint": material("M_paint_matte_graphite", (0.018, 0.019, 0.021), rough=0.42, coat=0.25),
-        "glass": material("M_glass_tint", (0.01, 0.012, 0.014), rough=0.03, transmission=0.0, ior=1.5),
+        "glass": material("M_glass_tint", (0.25, 0.3, 0.33), rough=0.02, transmission=1.0, ior=1.5),
         "rubber": material("M_rubber", (0.012, 0.012, 0.012), rough=0.85),
         "rim": material("M_rim_black", (0.02, 0.02, 0.022), rough=0.25, metal=1.0),
         "rim_dark": material("M_rim_gloss", (0.03, 0.03, 0.035), rough=0.18, metal=1.0),
