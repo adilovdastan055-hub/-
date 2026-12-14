@@ -60,7 +60,7 @@ def cmd_music(a):
 def cmd_list(a):
     from .motion import TEMPLATES
     from .render import GRADES, TRANSITION_ALIASES
-    from .sfx import RECIPES
+    from .sfx import LIBRARY, RECIPES
     from .subs import ANIMS, CAPTION_STYLES
     xf = ("fade wipeleft wiperight wipeup wipedown slideleft slideright slideup slidedown circlecrop rectcrop "
           "distance fadeblack fadewhite radial smoothleft smoothright smoothup smoothdown circleopen circleclose "
@@ -72,7 +72,8 @@ def cmd_list(a):
     print("стили субтитров:", ", ".join(CAPTION_STYLES))
     print("анимации титров:", ", ".join(ANIMS))
     print("моушн-шаблоны:", ", ".join(TEMPLATES))
-    print("звуки:", ", ".join(RECIPES))
+    print("звуки (синтез):", ", ".join(RECIPES))
+    print("звуки (библиотека CC0, tools/sfx):", ", ".join(LIBRARY))
     print("зум:", "in, out, punch, pulse, {from,to}; pan: left/right/up/down")
 
 
