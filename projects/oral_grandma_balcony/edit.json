@@ -1,0 +1,97 @@
+{
+  "output": {
+    "path": "output/oral_grandma_balcony.mp4",
+    "size": "9:16",
+    "fps": 30,
+    "crf": 18
+  },
+  "defaults": {
+    "fit": "cover",
+    "grade": null,
+    "transition": {
+      "type": "fade",
+      "duration": 0.35
+    }
+  },
+  "clips": [
+    {
+      "src": "input/oral_grandma_balcony/c1.mp4",
+      "in": 0,
+      "out": 4.8,
+      "transition": "cut"
+    },
+    {
+      "src": "input/oral_grandma_balcony/c2.mp4",
+      "in": 0,
+      "out": 4.6,
+      "transition": {
+        "type": "fade",
+        "duration": 0.35
+      }
+    },
+    {
+      "src": "input/oral_grandma_balcony/c3.mp4",
+      "in": 0,
+      "out": 4.6,
+      "transition": "cut"
+    },
+    {
+      "src": "input/oral_grandma_balcony/c4.mp4",
+      "in": 0,
+      "out": 4.6,
+      "transition": "cut"
+    },
+    {
+      "src": "input/oral_grandma_balcony/c5.mp4",
+      "in": 0,
+      "out": 4.8,
+      "transition": {
+        "type": "fade",
+        "duration": 0.5
+      }
+    },
+    {
+      "src": "input/oral_grandma_balcony/c6.mp4",
+      "in": 0,
+      "out": 5.0,
+      "freeze_end": 1.0,
+      "transition": "cut"
+    }
+  ],
+  "overlays": [
+    {
+      "text": "Таза Орал",
+      "start": 25.55,
+      "end": 28.55,
+      "anim": "pop",
+      "pos": [
+        0.5,
+        0.16
+      ],
+      "size": 0.13,
+      "font": "Unbounded Black",
+      "color": "#1F9D48",
+      "box": "#FFFFFF"
+    }
+  ],
+  "motion": [],
+  "music": {
+    "src": "input/oral_grandma_balcony/music.wav",
+    "volume": 0.18,
+    "duck": false,
+    "fade_in": 0.5,
+    "fade_out": 1.5
+  },
+  "sfx": {
+    "transitions": null,
+    "volume": 0.4,
+    "extra": [
+      {
+        "src": "ding",
+        "at": 25.55,
+        "volume": 0.5
+      }
+    ]
+  },
+  "loudness": -14
+}

@@ -1,0 +1,132 @@
+{
+  "output": {
+    "path": "output/oral_one_bag.mp4",
+    "size": "9:16",
+    "fps": 30,
+    "crf": 18
+  },
+  "defaults": {
+    "fit": "cover",
+    "grade": null,
+    "transition": {
+      "type": "fade",
+      "duration": 0.35
+    }
+  },
+  "clips": [
+    {
+      "src": "input/oral_one_bag/c1.mp4",
+      "in": 0,
+      "out": 4.0,
+      "transition": "cut"
+    },
+    {
+      "src": "input/oral_one_bag/c2.mp4",
+      "in": 0,
+      "out": 4.6,
+      "transition": "cut"
+    },
+    {
+      "src": "input/oral_one_bag/c2.mp4",
+      "in": 0.6,
+      "out": 4.6,
+      "reverse": true,
+      "speed": 2.5,
+      "filters": "eq=saturation=0.5:contrast=1.15,noise=alls=28:allf=t,rgbashift=rh=4:bh=-4",
+      "transition": {
+        "type": "flash",
+        "duration": 0.2
+      }
+    },
+    {
+      "src": "input/oral_one_bag/c3.mp4",
+      "in": 0,
+      "out": 4.4,
+      "transition": "cut"
+    },
+    {
+      "src": "input/oral_one_bag/c4.mp4",
+      "in": 0,
+      "out": 4.4,
+      "transition": {
+        "type": "fade",
+        "duration": 0.35
+      }
+    },
+    {
+      "src": "input/oral_one_bag/c5.mp4",
+      "in": 0,
+      "out": 5.0,
+      "freeze_end": 1.0,
+      "transition": "cut"
+    }
+  ],
+  "overlays": [
+    {
+      "text": "◄◄ REW",
+      "start": 8.6,
+      "end": 10.0,
+      "anim": "fade",
+      "pos": [
+        0.25,
+        0.1
+      ],
+      "size": 0.07,
+      "font": "Montserrat Bold",
+      "color": "#FFFFFF"
+    },
+    {
+      "text": "ДУБЛЬ 2",
+      "start": 10.1,
+      "end": 11.4,
+      "anim": "pop",
+      "pos": [
+        0.5,
+        0.12
+      ],
+      "size": 0.08,
+      "font": "Unbounded Black",
+      "color": "#FFFFFF",
+      "box": "#1F9D48"
+    },
+    {
+      "text": "Орал Таза Сервис",
+      "start": 21.249999999999996,
+      "end": 24.449999999999996,
+      "anim": "pop",
+      "pos": [
+        0.5,
+        0.15
+      ],
+      "size": 0.1,
+      "font": "Unbounded Black",
+      "color": "#1F9D48",
+      "box": "#FFFFFF"
+    }
+  ],
+  "motion": [],
+  "music": {
+    "src": "input/oral_one_bag/music.wav",
+    "volume": 0.2,
+    "duck": false,
+    "fade_in": 0.5,
+    "fade_out": 1.5
+  },
+  "sfx": {
+    "transitions": null,
+    "volume": 0.4,
+    "extra": [
+      {
+        "src": "riser",
+        "at": 8.6,
+        "volume": 0.4
+      },
+      {
+        "src": "ding",
+        "at": 21.249999999999996,
+        "volume": 0.5
+      }
+    ]
+  },
+  "loudness": -14
+}

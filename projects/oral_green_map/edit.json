@@ -1,0 +1,103 @@
+{
+  "output": {
+    "path": "output/oral_green_map.mp4",
+    "size": "9:16",
+    "fps": 30,
+    "crf": 18
+  },
+  "defaults": {
+    "fit": "cover",
+    "grade": null,
+    "transition": {
+      "type": "fade",
+      "duration": 0.35
+    }
+  },
+  "clips": [
+    {
+      "src": "input/oral_green_map/c1.mp4",
+      "in": 0,
+      "out": 4.4,
+      "transition": {
+        "type": "fade",
+        "duration": 0.35
+      }
+    },
+    {
+      "src": "input/oral_green_map/c2.mp4",
+      "in": 0,
+      "out": 4.6,
+      "transition": {
+        "type": "zoomin",
+        "duration": 0.4
+      }
+    },
+    {
+      "src": "input/oral_green_map/c3.mp4",
+      "in": 0,
+      "out": 4.2,
+      "transition": "cut"
+    },
+    {
+      "src": "input/oral_green_map/c4.mp4",
+      "in": 0,
+      "out": 4.2,
+      "transition": {
+        "type": "zoomin",
+        "duration": 0.4
+      }
+    },
+    {
+      "src": "input/oral_green_map/c5.mp4",
+      "in": 0,
+      "out": 4.6,
+      "transition": {
+        "type": "fade",
+        "duration": 0.35
+      }
+    },
+    {
+      "src": "input/oral_green_map/c6.mp4",
+      "in": 0,
+      "out": 5.0,
+      "freeze_end": 1.2,
+      "transition": "cut"
+    }
+  ],
+  "overlays": [
+    {
+      "text": "Таза Орал",
+      "start": 23.5,
+      "end": 26.700000000000003,
+      "anim": "pop",
+      "pos": [
+        0.5,
+        0.4
+      ],
+      "size": 0.13,
+      "font": "Unbounded Black",
+      "color": "#1F9D48",
+      "box": "#FFFFFF"
+    }
+  ],
+  "motion": [],
+  "music": {
+    "src": "input/oral_green_map/music.wav",
+    "volume": 0.24,
+    "duck": false,
+    "fade_in": 0.5,
+    "fade_out": 1.5
+  },
+  "sfx": {
+    "transitions": null,
+    "volume": 0.4,
+    "extra": [
+      {
+        "src": "ding",
+        "at": 23.5,
+        "volume": 0.5
+      }
+    ]
+  },
+  "loudness": -14
+}
