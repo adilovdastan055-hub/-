@@ -30,7 +30,7 @@
     {"text": "23:59", "start": 27.3, "end": 30.0, "anim": "pop", "pos": "top", "size": 0.07, "font": "Montserrat Black", "color": "#FFE08A"},
 
     {"text": "Три! Два! Один!", "start": 31.4, "end": 33.4, "anim": "pop", "pos": "bottom", "size": 0.05, "font": "Montserrat Black", "color": "#FFFFFF"},
-    {"text": "С Новым годом!", "start": 33.4, "end": 35.9, "anim": "pop", "pos": "upper", "size": 0.09, "font": "Montserrat Black", "color": "#FFE08A"},
+    {"text": "С Новым годом!", "start": 33.4, "end": 35.9, "anim": "pop", "pos": "bottom", "size": 0.08, "font": "Montserrat Black", "color": "#FFE08A"},
 
     {"text": "Для вас это просто вечер. Для него — весь мир.", "start": 36.2, "end": 39.6, "anim": "fade", "pos": "bottom", "size": 0.045, "font": "Montserrat SemiBold", "color": "#FFFFFF"}
   ],
