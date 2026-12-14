@@ -1,0 +1,180 @@
+{
+  "output": {
+    "path": "output/clean_city_01_kuda_devaetsya_musor_v2.mp4",
+    "size": "9:16",
+    "fps": 30,
+    "crf": 18
+  },
+  "defaults": {
+    "fit": "cover",
+    "grade": "none"
+  },
+  "clips": [
+    {
+      "src": "projects/clean_city/s1/clips/s1.mp4",
+      "mute": true,
+      "transition": "cut",
+      "in": 0.0,
+      "out": 2.52
+    },
+    {
+      "src": "projects/clean_city/s1/talk/t01.mp4",
+      "mute": true,
+      "transition": "cut",
+      "in": 0.0,
+      "out": 2.594
+    },
+    {
+      "src": "projects/clean_city/s1/talk/t02.mp4",
+      "mute": true,
+      "transition": "cut",
+      "in": 0.0,
+      "out": 2.355
+    },
+    {
+      "src": "projects/clean_city/s1/talk/t03.mp4",
+      "mute": true,
+      "transition": "cut",
+      "in": 0.0,
+      "out": 2.978,
+      "speed": 0.9835
+    },
+    {
+      "src": "projects/clean_city/s1/talk/t04.mp4",
+      "mute": true,
+      "transition": "cut",
+      "in": 0.0,
+      "out": 1.89
+    },
+    {
+      "src": "projects/clean_city/s1/clips/s4.mp4",
+      "mute": true,
+      "transition": "cut",
+      "in": 0.5,
+      "out": 4.66
+    },
+    {
+      "src": "projects/clean_city/s1/talk/t04.mp4",
+      "mute": true,
+      "transition": "cut",
+      "in": 5.97,
+      "out": 7.67
+    },
+    {
+      "src": "projects/clean_city/s1/clips/s5.mp4",
+      "mute": true,
+      "transition": "cut",
+      "in": 0.3,
+      "out": 2.593
+    },
+    {
+      "src": "projects/clean_city/s1/talk/t05.mp4",
+      "mute": true,
+      "transition": "cut",
+      "in": 0.0,
+      "out": 1.657
+    },
+    {
+      "src": "projects/clean_city/s1/talk/t06.mp4",
+      "mute": true,
+      "transition": "cut",
+      "in": 0.0,
+      "out": 1.45
+    },
+    {
+      "src": "projects/clean_city/s1/clips/s6.mp4",
+      "mute": true,
+      "transition": "cut",
+      "in": 0.5,
+      "out": 6.359
+    },
+    {
+      "src": "projects/clean_city/s1/talk/t07.mp4",
+      "mute": true,
+      "transition": "cut",
+      "in": 0.0,
+      "out": 1.136
+    },
+    {
+      "src": "projects/clean_city/s1/talk/t08.mp4",
+      "mute": true,
+      "transition": "cut",
+      "in": 0.0,
+      "out": 1.41
+    },
+    {
+      "src": "projects/clean_city/s1/clips/s7.mp4",
+      "mute": true,
+      "transition": "cut",
+      "in": 0.5,
+      "out": 2.46
+    },
+    {
+      "src": "projects/clean_city/s1/talk/t08.mp4",
+      "mute": true,
+      "transition": "cut",
+      "in": 3.29,
+      "out": 5.222
+    },
+    {
+      "src": "projects/clean_city/s1/talk/t09.mp4",
+      "mute": true,
+      "transition": "cut",
+      "in": 0.0,
+      "out": 1.92
+    },
+    {
+      "src": "projects/clean_city/s1/talk/t10.mp4",
+      "mute": true,
+      "transition": "cut",
+      "in": 0.0,
+      "out": 2.49
+    },
+    {
+      "src": "projects/clean_city/s1/clips/s8.mp4",
+      "mute": true,
+      "transition": "cut",
+      "in": 0.5,
+      "out": 3.186
+    },
+    {
+      "src": "projects/clean_city/s1/talk/t11.mp4",
+      "mute": true,
+      "transition": "cut",
+      "in": 0.0,
+      "out": 0.85
+    },
+    {
+      "src": "projects/clean_city/s1/clips/s9.mp4",
+      "mute": true,
+      "transition": "cut",
+      "in": 0.8,
+      "out": 2.921
+    },
+    {
+      "src": "projects/clean_city/s1/talk/t12.mp4",
+      "mute": true,
+      "transition": {
+        "type": "fade",
+        "duration": 0.35
+      },
+      "in": 0.0,
+      "out": 2.978,
+      "speed": 0.9197
+    },
+    {
+      "src": "input/generated/clean_city_logo_card.mp4",
+      "in": 0,
+      "out": 2.5500000000000003,
+      "mute": true,
+      "grade": "none",
+      "transition": "cut"
+    }
+  ],
+  "voiceover": {
+    "src": "input/generated/clean_city_s1v2_voice.wav",
+    "start": 0,
+    "volume": 1.0
+  },
+  "loudness": -14
+}
