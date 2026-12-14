@@ -1,0 +1,42 @@
+{
+  "output": {"path": "output/frak_draft.mp4", "size": "16:9", "fps": 30, "crf": 18},
+  "defaults": {"fit": "cover", "grade": "none", "transition": "cut"},
+
+  "clips": [
+    {"src": "input/frak/01.mp4", "in": 0, "out": 5, "mute": true},
+    {"src": "input/frak/02.mp4", "in": 0, "out": 4, "mute": true},
+    {"src": "input/frak/03.mp4", "in": 0, "out": 3, "mute": true, "transition": {"type": "fade", "duration": 0.5}},
+    {"src": "input/frak/04.mp4", "in": 0, "out": 5, "speed": 0.85, "mute": true, "zoom": "in", "transition": {"type": "fade", "duration": 0.7}},
+    {"src": "input/frak/05.mp4", "in": 0, "out": 6, "speed": 0.85, "mute": true, "transition": {"type": "fade", "duration": 0.5}},
+    {"src": "input/frak/06.mp4", "in": 0, "out": 4, "mute": true},
+    {"src": "input/frak/07.mp4", "in": 0, "out": 4, "mute": true, "sfx_in": "ding"},
+    {"src": "input/frak/08.mp4", "in": 0, "out": 5, "mute": true, "transition": {"type": "fade", "duration": 0.6}},
+    {"src": "input/frak/09.mp4", "in": 0, "out": 4, "mute": true}
+  ],
+
+  "overlays": [
+    {"text": "Меня зовут Фрак. Мой мир — это они.", "start": 0.6, "end": 4.7, "anim": "fade", "pos": "bottom", "size": 0.045, "font": "Montserrat SemiBold", "color": "#FFFFFF"},
+
+    {"text": "31 декабря", "start": 5.2, "end": 8.8, "anim": "fade", "pos": "top", "size": 0.06, "font": "Montserrat SemiBold", "color": "#FFFFFF"},
+    {"text": "«До шести, сторож. Мы успеем»", "start": 5.8, "end": 8.8, "anim": "fade", "pos": "bottom", "size": 0.045, "font": "Montserrat SemiBold", "color": "#FFFFFF"},
+
+    {"text": "18:00", "start": 11.8, "end": 13.6, "anim": "fade", "pos": "top", "size": 0.06, "font": "Montserrat SemiBold", "color": "#CFE0FF"},
+    {"text": "21:30", "start": 13.6, "end": 15.4, "anim": "fade", "pos": "top", "size": 0.06, "font": "Montserrat SemiBold", "color": "#CFE0FF"},
+    {"text": "23:00", "start": 15.4, "end": 17.0, "anim": "fade", "pos": "top", "size": 0.06, "font": "Montserrat SemiBold", "color": "#CFE0FF"},
+    {"text": "Они обещали…", "start": 13.4, "end": 16.6, "anim": "fade", "pos": "bottom", "size": 0.045, "font": "Montserrat SemiBold", "color": "#CFE0FF"},
+
+    {"text": "Они ведь придут?", "start": 24.0, "end": 27.0, "anim": "fade", "pos": "bottom", "size": 0.045, "font": "Montserrat SemiBold", "color": "#CFE0FF"},
+
+    {"text": "23:59", "start": 27.3, "end": 30.0, "anim": "pop", "pos": "top", "size": 0.07, "font": "Montserrat Black", "color": "#FFE08A"},
+
+    {"text": "Три! Два! Один!", "start": 31.4, "end": 33.4, "anim": "pop", "pos": "bottom", "size": 0.05, "font": "Montserrat Black", "color": "#FFFFFF"},
+    {"text": "С Новым годом!", "start": 33.4, "end": 35.9, "anim": "pop", "pos": "upper", "size": 0.09, "font": "Montserrat Black", "color": "#FFE08A"},
+
+    {"text": "Для вас это просто вечер. Для него — весь мир.", "start": 36.2, "end": 39.6, "anim": "fade", "pos": "bottom", "size": 0.045, "font": "Montserrat SemiBold", "color": "#FFFFFF"}
+  ],
+
+  "music": {"src": "input/generated/frak_music.wav", "volume": 0.9, "duck": false, "fade_in": 0.2, "fade_out": 1.5},
+  "sfx": {"volume": 0.5, "extra": [{"src": "click", "at": 9.0, "volume": 0.8}]},
+  "vignette": 0.2,
+  "loudness": -14
+}
