@@ -1,0 +1,140 @@
+{
+  "output": {
+    "path": "output/clean_city_01_kuda_devaetsya_musor.mp4",
+    "size": "9:16",
+    "fps": 30,
+    "crf": 18
+  },
+  "defaults": {
+    "fit": "cover",
+    "grade": "warm"
+  },
+  "clips": [
+    {
+      "src": "projects/clean_city/s1/clips/s1.mp4",
+      "mute": true,
+      "transition": "cut",
+      "in": 0.0,
+      "out": 3.974
+    },
+    {
+      "src": "projects/clean_city/s1/clips/s2.mp4",
+      "mute": true,
+      "transition": "cut",
+      "in": 0.0,
+      "out": 2.355
+    },
+    {
+      "src": "projects/clean_city/s1/clips/s3.mp4",
+      "mute": true,
+      "transition": "cut",
+      "in": 0.0,
+      "out": 3.028
+    },
+    {
+      "src": "projects/clean_city/s1/clips/s4.mp4",
+      "mute": true,
+      "transition": "cut",
+      "in": 0.0,
+      "out": 10.043
+    },
+    {
+      "src": "projects/clean_city/s1/clips/s5.mp4",
+      "mute": true,
+      "transition": "cut",
+      "in": 0.0,
+      "out": 1.657
+    },
+    {
+      "src": "projects/clean_city/s1/clips/s6.mp4",
+      "mute": true,
+      "transition": "cut",
+      "in": 0.0,
+      "out": 7.309
+    },
+    {
+      "src": "projects/clean_city/s1/clips/s7.mp4",
+      "mute": true,
+      "transition": "cut",
+      "in": 0.0,
+      "out": 6.317
+    },
+    {
+      "src": "projects/clean_city/s1/clips/s8.mp4",
+      "mute": true,
+      "transition": "cut",
+      "in": 0.0,
+      "out": 6.976
+    },
+    {
+      "src": "projects/clean_city/s1/clips/s9.mp4",
+      "mute": true,
+      "transition": {
+        "type": "fade",
+        "duration": 0.4
+      },
+      "in": 0.0,
+      "out": 6.028
+    },
+    {
+      "src": "input/generated/clean_city_logo_card.mp4",
+      "in": 0,
+      "out": 3.0,
+      "mute": true,
+      "zoom": "in",
+      "grade": "none",
+      "no_captions": true,
+      "transition": "cut"
+    }
+  ],
+  "voiceover": {
+    "src": "input/generated/clean_city_s1_voice.wav",
+    "start": 0,
+    "volume": 1.0
+  },
+  "captions": {
+    "source": "projects/clean_city/s1/words_timeline.json",
+    "style": "tiktok",
+    "position": "lower"
+  },
+  "overlays": [
+    {
+      "text": "Куда девается *мусор?*",
+      "start": 0.2,
+      "end": 2.6,
+      "anim": "drop",
+      "pos": "top",
+      "size": 0.075,
+      "color": "#FFFFFF",
+      "accent": "#FFB000"
+    },
+    {
+      "text": "Мусор не исчезает.\n*Его увозят люди*",
+      "start": 47.99,
+      "end": 50.29,
+      "anim": "pop",
+      "pos": "lower",
+      "size": 0.085,
+      "color": "#0B3D91",
+      "accent": "#F28C00",
+      "outline": 0.0
+    }
+  ],
+  "music": {
+    "src": "input/generated/clean_city_music.wav",
+    "volume": 0.18,
+    "duck": true,
+    "fade_out": 2.0
+  },
+  "sfx": {
+    "extra": [
+      {
+        "src": "ding",
+        "at": 47.99,
+        "volume": 0.5
+      }
+    ]
+  },
+  "vignette": 0.15,
+  "loudness": -14
+}

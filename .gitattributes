@@ -7,3 +7,4 @@ input/**/*.m4v filter=lfs diff=lfs merge=lfs -text
 input/**/*.mp3 filter=lfs diff=lfs merge=lfs -text
 input/**/*.wav filter=lfs diff=lfs merge=lfs -text
 input/**/*.m4a filter=lfs diff=lfs merge=lfs -text
+projects/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
