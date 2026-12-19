@@ -1,0 +1,92 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"><style>
+/* Трещина по льду: ветвящиеся линии разбегаются из точки удара, кадр встряхивает, короткая вспышка.
+   params: cx, cy — точка удара (доли кадра), delay — момент удара (сек), rays — число главных лучей,
+           reach — длина лучей (доля большей стороны), seed, flash (true/false), shake (true/false),
+           color — цвет трещин, glow — цвет свечения, frost — ледяная дымка вокруг удара (true/false) */
+#shake { position: absolute; inset: 0; animation: shake .45s linear both; animation-delay: var(--t0); }
+@keyframes shake {
+  0% { transform: none; } 12% { transform: translate(-1.2%, .8%) rotate(-.6deg); }
+  28% { transform: translate(1%, -.9%) rotate(.5deg); } 46% { transform: translate(-.6%, .5%); }
+  64% { transform: translate(.4%, -.3%); } 82% { transform: translate(-.15%, .1%); } 100% { transform: none; } }
+svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cr { fill: none; stroke-linecap: round; stroke-linejoin: round; animation: draw var(--d) cubic-bezier(.15,.7,.3,1) both; }
+@keyframes draw { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
+.frost { position: absolute; border-radius: 50%; transform: translate(-50%, -50%) scale(.2); opacity: 0;
+         background: radial-gradient(circle, rgba(190,235,255,.22), rgba(140,210,255,.07) 45%, transparent 70%);
+         animation: frost .9s cubic-bezier(.1,.8,.3,1) both; animation-delay: var(--t0); }
+@keyframes frost { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.2); } 25% { opacity: 1; }
+                   100% { opacity: .75; transform: translate(-50%, -50%) scale(1); } }
+.flash { position: absolute; inset: 0; background: #e8fbff; opacity: 0; animation: flash .35s ease-out both;
+         animation-delay: var(--t0); }
+@keyframes flash { 0% { opacity: .75; } 100% { opacity: 0; } }
+</style></head><body><div id="wrap"><div id="shake"></div></div><script src="_base.js"></script><script>
+window.setup = () => {
+  let s = (P.seed || 7) * 9301 + 49297;
+  const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  const t0 = P.delay || 0;
+  css('--t0', t0 + 's');
+  const box = document.getElementById('shake');
+  if (P.shake === false) box.style.animation = 'none';
+  const cx = (P.cx ?? .5) * W, cy = (P.cy ?? .5) * H, reach = (P.reach || .55) * Math.max(W, H);
+  if (P.frost !== false) {
+    const f = el('div', 'frost', box);
+    Object.assign(f.style, { left: cx + 'px', top: cy + 'px', width: reach * 1.3 + 'px', height: reach * 1.3 + 'px' });
+  }
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  box.appendChild(svg);
+  const color = P.color || '#f2fdff', glow = P.glow || 'rgba(120,220,255,.85)';
+  const paths = [];
+  // ломаная от (x,y) в направлении a; ветки отходят под углом
+  function crack(x, y, a, len, width, start, depth) {
+    const pts = [[x, y]];
+    const segs = 6 + Math.floor(rnd() * 5);
+    let px = x, py = y, ang = a;
+    for (let i = 0; i < segs; i++) {
+      ang += (rnd() - .5) * .7;
+      const l = len / segs * (.6 + rnd() * .8);
+      px += Math.cos(ang) * l; py += Math.sin(ang) * l;
+      pts.push([px, py]);
+      if (depth < 2 && rnd() < (depth ? .25 : .45)) {
+        const side = rnd() < .5 ? -1 : 1;
+        const frac = (i + 1) / segs;
+        crack(px, py, ang + side * (.5 + rnd() * .6), len * (.35 + rnd() * .3) * (1 - frac * .5),
+              width * .6, start + frac * .32, depth + 1);
+      }
+    }
+    paths.push({ d: 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L'), width, start,
+                 dur: .28 + depth * .08 });
+  }
+  const rays = P.rays || 7;
+  for (let i = 0; i < rays; i++) {
+    const a = i / rays * Math.PI * 2 + (rnd() - .5) * .6;
+    crack(cx, cy, a, reach * (.55 + rnd() * .5), U * (.9 + rnd() * .5), rnd() * .05, 0);
+  }
+  // кольцевые трещины вокруг точки удара
+  for (let k = 0; k < 2; k++) {
+    const r = reach * (.1 + k * .12), pts = [];
+    const a0 = rnd() * 6.28, span = 3 + rnd() * 2;
+    for (let j = 0; j <= 14; j++) {
+      const a = a0 + span * j / 14, rr = r * (.85 + rnd() * .3);
+      pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]);
+    }
+    paths.push({ d: 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L'), width: U * .55,
+                 start: .12 + k * .08, dur: .4 });
+  }
+  paths.forEach(p => {
+    [[p.width * 2.6, glow, .22], [p.width * .8, color, .85]].forEach(([w, c, o]) => {
+      const e = document.createElementNS(NS, 'path');
+      e.setAttribute('d', p.d); e.setAttribute('class', 'cr');
+      Object.assign(e.style, { stroke: c, strokeWidth: w + 'px', opacity: o });
+      svg.appendChild(e);
+      const len = e.getTotalLength();
+      e.style.strokeDasharray = len;
+      e.style.setProperty('--len', len);
+      e.style.setProperty('--d', p.dur + 's');
+      e.style.animationDelay = (t0 + p.start) + 's';
+    });
+  });
+  if (P.flash !== false) el('div', 'flash', box);
+};
+</script></body></html>

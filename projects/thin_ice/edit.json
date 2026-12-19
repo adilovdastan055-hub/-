@@ -1,0 +1,437 @@
+{
+ "output": {
+  "path": "output/thin_ice.mp4",
+  "size": "9:16",
+  "fps": 30,
+  "crf": 18
+ },
+ "defaults": {
+  "fit": "cover",
+  "grade": null
+ },
+ "clips": [
+  {
+   "src": "input/generated/thin_ice/bg_00.mp4",
+   "in": 0,
+   "out": 3.14,
+   "zoom": {
+    "from": 1.0,
+    "to": 1.06
+   },
+   "transition": {
+    "type": "flash",
+    "duration": 0.14
+   }
+  },
+  {
+   "src": "input/generated/thin_ice/bg_01.mp4",
+   "in": 0,
+   "out": 3.45,
+   "zoom": {
+    "from": 1.0,
+    "to": 1.06
+   },
+   "transition": {
+    "type": "smoothup",
+    "duration": 0.25
+   }
+  },
+  {
+   "src": "input/generated/thin_ice/bg_02.mp4",
+   "in": 0,
+   "out": 3.65,
+   "zoom": {
+    "from": 1.0,
+    "to": 1.06
+   },
+   "transition": {
+    "type": "smoothup",
+    "duration": 0.25
+   }
+  },
+  {
+   "src": "input/generated/thin_ice/bg_03.mp4",
+   "in": 0,
+   "out": 3.85,
+   "zoom": {
+    "from": 1.0,
+    "to": 1.06
+   },
+   "transition": {
+    "type": "smoothup",
+    "duration": 0.25
+   }
+  },
+  {
+   "src": "input/generated/thin_ice/bg_04.mp4",
+   "in": 0,
+   "out": 3.65,
+   "zoom": {
+    "from": 1.0,
+    "to": 1.06
+   },
+   "transition": {
+    "type": "fade",
+    "duration": 0.25
+   }
+  },
+  {
+   "src": "input/generated/thin_ice/bg_05.mp4",
+   "in": 0,
+   "out": 3.4,
+   "zoom": {
+    "from": 1.0,
+    "to": 1.06
+   }
+  }
+ ],
+ "motion": [
+  {
+   "template": "ice_crack",
+   "start": 0.0,
+   "duration": 3.0,
+   "params": {
+    "delay": 0.12,
+    "cx": 0.5,
+    "cy": 0.46,
+    "seed": 3,
+    "rays": 8,
+    "reach": 0.6,
+    "flash": true,
+    "shake": true
+   }
+  },
+  {
+   "template": "kinetic",
+   "start": 0.0,
+   "duration": 3.0,
+   "params": {
+    "accent": "#FF7A1A",
+    "deco_colors": [
+     "#7FD8FF",
+     "#1B6FB0",
+     "#0E4C7A"
+    ],
+    "kicker": "Уральск · река Урал",
+    "delay": 0.55,
+    "lines": [
+     "*Тонкий*",
+     "лёд"
+    ],
+    "word_times": [
+     0.75,
+     1.0
+    ],
+    "size": 0.17,
+    "caption": "Первый лёд — *самый опасный*",
+    "caption_time": 1.6
+   }
+  },
+  {
+   "template": "kinetic",
+   "start": 3.0,
+   "duration": 3.2,
+   "params": {
+    "accent": "#FF7A1A",
+    "deco_colors": [
+     "#7FD8FF",
+     "#1B6FB0",
+     "#0E4C7A"
+    ],
+    "icon": "📏",
+    "kicker": "Безопасный лёд",
+    "lines": [
+     "не тоньше",
+     "*10 см*"
+    ],
+    "word_times": [
+     0.45,
+     0.6,
+     0.85
+    ],
+    "size": 0.13,
+    "caption": "Тоньше — *не выходи* на лёд",
+    "caption_time": 1.4
+   }
+  },
+  {
+   "template": "ice_crack",
+   "start": 6.2,
+   "duration": 3.4,
+   "params": {
+    "delay": 1.6,
+    "cx": 0.68,
+    "cy": 0.7,
+    "seed": 11,
+    "rays": 5,
+    "reach": 0.3,
+    "flash": false,
+    "shake": true
+   }
+  },
+  {
+   "template": "kinetic",
+   "start": 6.2,
+   "duration": 3.4,
+   "params": {
+    "accent": "#FF7A1A",
+    "deco_colors": [
+     "#7FD8FF",
+     "#1B6FB0",
+     "#0E4C7A"
+    ],
+    "icon": "⚠️",
+    "kicker": "Опасно, если лёд",
+    "chips": [
+     "Тёмный",
+     "Рыхлый",
+     "Трещит"
+    ],
+    "chip_times": [
+     0.5,
+     1.05,
+     1.6
+    ]
+   }
+  },
+  {
+   "template": "kinetic",
+   "start": 9.6,
+   "duration": 3.6,
+   "params": {
+    "accent": "#FF7A1A",
+    "deco_colors": [
+     "#7FD8FF",
+     "#1B6FB0",
+     "#0E4C7A"
+    ],
+    "icon": "🆘",
+    "kicker": "Провалился?",
+    "flow": [
+     "Не паникуй",
+     "Раскинь руки",
+     "Ползи назад"
+    ],
+    "chip_times": [
+     0.45,
+     1.15,
+     1.85
+    ]
+   }
+  },
+  {
+   "template": "kinetic",
+   "start": 13.2,
+   "duration": 3.4,
+   "params": {
+    "accent": "#FF7A1A",
+    "deco_colors": [
+     "#7FD8FF",
+     "#1B6FB0",
+     "#0E4C7A"
+    ],
+    "icon": "📞",
+    "kicker": "Видишь беду?",
+    "lines": [
+     "Звони",
+     "*112*"
+    ],
+    "word_times": [
+     0.45,
+     0.75
+    ],
+    "size": 0.17,
+    "caption": "Подай *шест или верёвку* — не подходи вплотную",
+    "caption_time": 1.4
+   }
+  },
+  {
+   "template": "kinetic",
+   "start": 16.6,
+   "duration": 3.4,
+   "params": {
+    "accent": "#FF7A1A",
+    "deco_colors": [
+     "#7FD8FF",
+     "#1B6FB0",
+     "#0E4C7A"
+    ],
+    "icon": "🎣",
+    "kicker": "МЧС напоминает",
+    "lines": [
+     "Ни один улов",
+     "не стоит *жизни*"
+    ],
+    "word_times": [
+     0.45,
+     0.6,
+     0.75,
+     1.05,
+     1.2,
+     1.35
+    ],
+    "size": 0.092,
+    "caption": "Уральск · *река Урал*",
+    "caption_time": 1.9
+   }
+  },
+  {
+   "template": "progress",
+   "start": 0,
+   "duration": 20.0,
+   "params": {
+    "accent": "#FF7A1A",
+    "thickness": 0.005
+   }
+  }
+ ],
+ "sfx": {
+  "transitions": "whoosh",
+  "volume": 0.5,
+  "extra": [
+   {
+    "src": "input/generated/thin_ice/wind.wav",
+    "at": 0.0,
+    "volume": 0.22
+   },
+   {
+    "src": "input/generated/thin_ice/crack_big.wav",
+    "at": 0.1,
+    "volume": 1.0
+   },
+   {
+    "src": "impact",
+    "at": 0.12,
+    "volume": 0.7
+   },
+   {
+    "src": "swoosh",
+    "at": 0.63,
+    "volume": 0.45
+   },
+   {
+    "src": "click",
+    "at": 0.85,
+    "volume": 0.5
+   },
+   {
+    "src": "swoosh",
+    "at": 1.5,
+    "volume": 0.25
+   },
+   {
+    "src": "pop",
+    "at": 3.05,
+    "volume": 0.35
+   },
+   {
+    "src": "swoosh",
+    "at": 3.33,
+    "volume": 0.45
+   },
+   {
+    "src": "click",
+    "at": 3.95,
+    "volume": 0.5
+   },
+   {
+    "src": "swoosh",
+    "at": 4.3,
+    "volume": 0.25
+   },
+   {
+    "src": "pop",
+    "at": 6.25,
+    "volume": 0.35
+   },
+   {
+    "src": "pop",
+    "at": 6.7,
+    "volume": 0.45
+   },
+   {
+    "src": "pop",
+    "at": 7.25,
+    "volume": 0.45
+   },
+   {
+    "src": "input/generated/thin_ice/crack_small.wav",
+    "at": 7.78,
+    "volume": 0.7
+   },
+   {
+    "src": "pop",
+    "at": 7.8,
+    "volume": 0.45
+   },
+   {
+    "src": "pop",
+    "at": 9.65,
+    "volume": 0.35
+   },
+   {
+    "src": "pop",
+    "at": 10.05,
+    "volume": 0.45
+   },
+   {
+    "src": "pop",
+    "at": 10.75,
+    "volume": 0.45
+   },
+   {
+    "src": "pop",
+    "at": 11.45,
+    "volume": 0.45
+   },
+   {
+    "src": "pop",
+    "at": 13.25,
+    "volume": 0.35
+   },
+   {
+    "src": "swoosh",
+    "at": 13.53,
+    "volume": 0.45
+   },
+   {
+    "src": "click",
+    "at": 14.05,
+    "volume": 0.5
+   },
+   {
+    "src": "swoosh",
+    "at": 14.5,
+    "volume": 0.25
+   },
+   {
+    "src": "pop",
+    "at": 16.65,
+    "volume": 0.35
+   },
+   {
+    "src": "swoosh",
+    "at": 16.93,
+    "volume": 0.45
+   },
+   {
+    "src": "click",
+    "at": 18.05,
+    "volume": 0.5
+   },
+   {
+    "src": "swoosh",
+    "at": 18.4,
+    "volume": 0.25
+   },
+   {
+    "src": "ding",
+    "at": 18.5,
+    "volume": 0.4
+   }
+  ]
+ },
+ "vignette": 0.3,
+ "grain": 3,
+ "loudness": -14
+}
