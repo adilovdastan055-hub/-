@@ -1,17 +1,23 @@
-"""МЧС: «Тонкий лёд» — Уральск, река Урал. Анимированный ролик ~20 с без голоса и музыки.
+"""МЧС РК: «Тонкий лёд» — Уральск, река Урал. 25 с, история с человечком, без голоса и музыки.
 
-usage: python3 projects/thin_ice/build.py → звуки, фоны, projects/thin_ice/edit.json
+usage: python3 projects/thin_ice/build.py → звуки, фон, projects/thin_ice/edit.json
 затем: python3 -m vedit render projects/thin_ice/edit.json [--preview]
-Звук — только эффекты: треск льда (синтез ниже), появление текста (swoosh/pop/click), удар. Без фонового шума.
-Фон — мазки кистью (tools/motion/paint_bg.html), рендерится в видео-клипы сцен.
-Шрифт — фирменный стиль прошлых роликов: шаблон kinetic, Montserrat 900, акцентные плашки.
+
+Раскадровка (TL — тайминги, общие для шаблона tools/motion/thin_ice_story.html и звуков):
+  0–3.2   хук: трещина по экрану, «ТОНКИЙ ЛЁД», «Уральск · река Урал»; рыбак на берегу
+  3.4–7.4 инфографика «Толщина льда»: 5 см — опасно, 10 см — по одному, 15 см — группой; выноска «≈ 3–5 см»
+  5.6–8.0 рыбак идёт по льду («Да выдержит!»), следы на снегу
+  7.9–10  трещина, пролом, всплеск, «ЛЁД ПРОВАЛИЛСЯ!»
+  10–18   шаги 1–4: не паникуй → раскинь руки → выкатывайся → ползи назад по своим следам
+  18–20.6 на берегу: «Звони 112», согреться и к врачу
+  20.6–25 «ТАК НЕЛЬЗЯ!»: первый лёд, в одиночку, промоины и камыш; эмблема МЧС РК, 112, «Ни один улов не стоит жизни»
+Звук — только эффекты (синтез ниже). Фон — мазки кистью (paint_bg). Шрифт — Montserrat 800/900, оранжевые плашки.
 """
+import base64
 import json
 import subprocess
-from pathlib import Path
-
-import base64
 import sys
+from pathlib import Path
 
 import numpy as np
 from scipy.io import wavfile
@@ -20,44 +26,17 @@ from scipy.signal import butter, sosfilt
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from vedit.motion import render_motion  # noqa: E402
-GEN = ROOT / "input/generated/thin_ice"
-SR = 48000
-TD = 0.25                  # переход
-ORANGE, ICE = "#FF7A1A", "#7FD8FF"   # оранжевый МЧС — акцент, ледяной голубой — пятна
 
-# (начало сцены, параметры kinetic, трещины [(момент от начала сцены, cx, cy, seed, большая?)])
-SCENES = [
-    (0.0, {"kicker": "Уральск · река Урал", "delay": 0.55, "lines": ["*Тонкий*", "лёд"],
-           "word_times": [0.75, 1.0], "size": 0.17,
-           "caption": "Первый лёд — *самый опасный*", "caption_time": 1.6},
-     [(0.12, 0.5, 0.46, 3, True)]),
-    (3.0, {"icon": "📏", "kicker": "Безопасный лёд", "lines": ["не тоньше", "*10\u00a0см*"],
-           "word_times": [0.45, 0.6, 0.85], "size": 0.13,
-           "caption": "Тоньше — *не выходи* на лёд", "caption_time": 1.4}, []),
-    (6.2, {"icon": "⚠️", "kicker": "Опасно, если лёд", "chips": ["Тёмный", "Рыхлый", "Трещит"],
-           "chip_times": [0.5, 1.05, 1.6]},
-     [(1.6, 0.68, 0.7, 11, False)]),
-    (9.6, {"icon": "🆘", "kicker": "Провалился?", "flow": ["Не паникуй", "Раскинь руки", "Ползи назад"],
-           "chip_times": [0.45, 1.15, 1.85]}, []),
-    (13.2, {"icon": "📞", "kicker": "Видишь беду?", "lines": ["Звони", "*112*"],
-            "word_times": [0.45, 0.75], "size": 0.17,
-            "caption": "Подай *шест или верёвку* — не подходи вплотную", "caption_time": 1.4}, []),
-    (16.6, {"icon_img": "EMBLEM", "icon_size": 0.36, "kicker": "МЧС напоминает", "lines": ["Ни один улов", "не стоит *жизни*"],
-            "word_times": [0.45, 0.6, 0.75, 1.05, 1.2, 1.35], "size": 0.092,
-            "caption": "Уральск · *река Урал*", "caption_time": 1.9}, []),
-]
-TOTAL = 20.0
+GEN = ROOT / "input/generated/thin_ice"
 EMBLEM = ROOT / "projects/thin_ice/assets/mchs_emblem.png"   # эмблема МЧС РК (ҚР ТЖМ), фон вырезан
-# фон «красками» (шаблон paint_bg): холст, цвета мазков; лёд и вода, оранжевый МЧС — редким мазком
-PAINT = [
-    ("#030b15", ["#0b3a5c", "#1f6f99", "#7fd8ff", "#0e5a86", "#d9f4ff"], 0.45),
-    ("#04101d", ["#0e4f7a", "#2a8fbf", "#bfeaff", "#0b3a5c", "#ff7a1a"], 0.42),
-    ("#050a14", ["#123a5e", "#3d6f96", "#8fb9d6", "#1b2f4a", "#ff7a1a"], 0.45),
-    ("#03101c", ["#0a4466", "#1f7fae", "#6fd0f5", "#0b2c48", "#e8f8ff"], 0.45),
-    ("#060b16", ["#0c3150", "#ff7a1a", "#2a7fa8", "#bfe6ff", "#0e4f7a"], 0.48),
-    ("#020c18", ["#0d4266", "#3a96c4", "#9fe2ff", "#ff7a1a", "#0b3a5c"], 0.42),
-]
-TRANS = ["flash", "smoothup", "smoothup", "smoothup", "fade"]
+SR = 48000
+TOTAL = 25.0
+ORANGE = "#FF7A1A"
+TL = dict(title=.35, kick=.7, sub1=1.3, titleOut=3.2, card=3.4, rows=[3.9, 4.5, 5.1], callout=5.4, cardOut=7.4,
+          walk0=5.6, walk1=8.0, sub2=6.3, crackHair=7.9, crackBig=8.35, brk=8.65, alarm=8.75,
+          s1=10.0, s2=12.0, s3=14.0, s4=16.0, shore=18.0, standUp=18.15, call=18.7, warn=20.6,
+          wrows=[21.3, 21.9, 22.5], fin=23.1, end=TOTAL)
+HX, SURF = 0.64, 0.6     # полынья и уровень льда (доли кадра) — как в шаблоне
 
 
 def bp(x, lo, hi, order=4):
@@ -105,76 +84,126 @@ def ice_crack(dur, n_snaps, seed, boom=True):
     return np.stack([L * fade, R * fade], 1)
 
 
+
+def env(n, a, d):
+    t = np.arange(n) / SR
+    return np.minimum(1, t / max(a, 1e-4)) * np.exp(-t / d)
+
+
+def crunch(seed):
+    """Шаг по снегу: зернистый хруст 0.16 с."""
+    rng = np.random.default_rng(seed)
+    n = int(0.16 * SR)
+    x = np.zeros(n)
+    for t0 in np.sort(rng.uniform(0, 0.09, 22)):
+        i = int(t0 * SR); m = min(int(0.008 * SR), n - i)
+        x[i:i + m] += rng.standard_normal(m) * np.exp(-np.arange(m) / SR * 900) * rng.uniform(.3, 1)
+    x = bp(x, 900, 7000, 2) + bp(rng.standard_normal(n), 200, 900, 2) * env(n, .005, .03) * .5
+    return np.stack([x, x * .9], 1)
+
+
+def splash():
+    """Всплеск: удар по воде, шум брызг и редкие капли."""
+    rng = np.random.default_rng(4)
+    n = int(1.4 * SR); t = np.arange(n) / SR
+    body = bp(rng.standard_normal(n), 120, 2500, 2) * env(n, .01, .22)
+    thud = np.sin(2 * np.pi * (70 + 80 * np.exp(-t * 12)) * t) * np.exp(-t * 7) * .8
+    spray = bp(rng.standard_normal(n), 2500, 9000, 2) * env(n, .03, .35) * .5
+    drops = np.zeros(n)
+    for t0 in rng.uniform(.25, 1.2, 16):
+        i = int(t0 * SR); m = min(int(.05 * SR), n - i); tt = np.arange(m) / SR
+        drops[i:i + m] += np.sin(2 * np.pi * (rng.uniform(900, 2200) + 4000 * tt) * tt) * np.exp(-tt * 70) * rng.uniform(.1, .35)
+    x = body + thud + spray + drops
+    return np.stack([x, np.roll(x, 90)], 1)
+
+
+def bubbles(dur=2.0):
+    rng = np.random.default_rng(6)
+    n = int(dur * SR); x = np.zeros(n)
+    for t0 in np.sort(rng.uniform(0, dur - .1, 14)):
+        i = int(t0 * SR); m = int(.07 * SR); tt = np.arange(m) / SR
+        f0 = rng.uniform(300, 650)
+        x[i:i + m] += np.sin(2 * np.pi * (f0 * tt + f0 * 6 * tt * tt)) * np.exp(-tt * 45) * rng.uniform(.3, 1)
+    return np.stack([x, x], 1)
+
+
+def buzzer():
+    """Тревожный зуммер: два коротких сигнала."""
+    n = int(.62 * SR); t = np.arange(n) / SR
+    sq = np.sign(np.sin(2 * np.pi * 220 * t)) * .5 + np.sign(np.sin(2 * np.pi * 330 * t)) * .3
+    gate = ((t % .31) < .22).astype(float)
+    x = bp(sq, 150, 4000, 2) * gate * np.minimum(1, (n - np.arange(n)) / (.02 * SR))
+    return np.stack([x, x], 1)
+
+
+def dtmf(digits="112"):
+    keys = {"1": (697, 1209), "2": (697, 1336)}
+    seg = []
+    for d in digits:
+        m = int(.13 * SR); tt = np.arange(m) / SR
+        a, b = keys[d]
+        seg += [(np.sin(2 * np.pi * a * tt) + np.sin(2 * np.pi * b * tt)) * np.minimum(1, np.minimum(tt, .13 - tt) / .005), np.zeros(int(.07 * SR))]
+    x = np.concatenate(seg)
+    return np.stack([x, x], 1)
+
+
 def main():
     GEN.mkdir(parents=True, exist_ok=True)
-    crack_big = save("crack_big.wav", ice_crack(1.6, 34, 1))
-    crack_small = save("crack_small.wav", ice_crack(0.8, 12, 2, boom=False))
     rel = lambda p: str(p.relative_to(ROOT))
-    emblem_uri = "data:image/png;base64," + base64.b64encode(EMBLEM.read_bytes()).decode()
+    snd = {k: rel(save(f"{k}.wav", v)) for k, v in {
+        "crack_big": ice_crack(1.6, 34, 1), "crack_small": ice_crack(0.8, 12, 2, boom=False), "splash": splash(),
+        "bubbles": bubbles(), "buzzer": buzzer(), "dtmf": dtmf(), **{f"step{i}": crunch(10 + i) for i in range(4)}}.items()}
+    emblem = "data:image/png;base64," + base64.b64encode(EMBLEM.read_bytes()).decode()
 
-    starts = [s for s, _, _ in SCENES]
-    ends = starts[1:] + [TOTAL]
-    clips, motion, sfx = [], [], []
-    for i, ((c0, sc, cracks), c1) in enumerate(zip(SCENES, ends)):
-        last = i == len(SCENES) - 1
-        tdur = 0 if last else (0.14 if TRANS[i] == "flash" else TD)
-        dur = c1 - c0 + tdur   # клип длиннее сцены на переход → склейка ровно в c1
-        bg = GEN / f"bg_{i:02d}.mp4"
-        base, cols, dark = PAINT[i]
-        mov = render_motion({"template": "paint_bg", "duration": round(dur, 3),
-                             "params": {"base": base, "colors": cols, "dark": dark, "seed": i * 5 + 2, "strokes": 9}},
-                            1080, 1920, 30, ROOT / "work/thin_ice_bg" / f"{i:02d}")
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(mov), "-c:v", "libx264", "-crf", "16",
-                        "-pix_fmt", "yuv420p", str(bg)], check=True)
-        clip = {"src": rel(bg), "in": 0, "out": round(dur, 3), "zoom": {"from": 1.0, "to": 1.06}}
-        if not last:
-            t = TRANS[i]
-            clip["transition"] = {"type": t, "duration": tdur}
-        clips.append(clip)
-        # трещины — под текстом
-        for (ct, cx, cy, seed, big) in cracks:
-            motion.append({"template": "ice_crack", "start": round(c0, 3), "duration": round(c1 - c0, 3),
-                           "params": {"delay": ct, "cx": cx, "cy": cy, "seed": seed, "rays": 8 if big else 5,
-                                      "reach": 0.6 if big else 0.3, "flash": big, "shake": True}})
-            sfx.append({"src": rel(crack_big if big else crack_small), "at": round(c0 + ct - 0.02, 3),
-                        "volume": 1.0 if big else 0.7})
-            if big:
-                sfx.append({"src": "impact", "at": round(c0 + ct, 3), "volume": 0.7})
-        if sc.get("icon_img") == "EMBLEM":
-            sc = {**sc, "icon_img": emblem_uri}
-        p = {"accent": ORANGE, "deco_colors": [ICE, "#1B6FB0", "#0E4C7A"], **sc}
-        motion.append({"template": "kinetic", "start": round(c0, 3), "duration": round(c1 - c0, 3), "params": p})
-        # звуки появления текста
-        first = (sc.get("word_times") or sc.get("chip_times") or [0.4])[0]
-        if sc.get("icon") or sc.get("icon_img"):
-            sfx.append({"src": "pop", "at": round(c0 + 0.05, 3), "volume": 0.35})
-        if "lines" in sc:
-            sfx.append({"src": "swoosh", "at": round(c0 + first - 0.12, 3), "volume": 0.45})
-            accent_i = [w for line in sc["lines"] for w in line.split(" ")].index(
-                next(w for line in sc["lines"] for w in line.split(" ") if w.startswith("*")))
-            sfx.append({"src": "click", "at": round(c0 + sc["word_times"][accent_i] + 0.1, 3), "volume": 0.5})
-        for ct in sc.get("chip_times", []):
-            sfx.append({"src": "pop", "at": round(c0 + ct, 3), "volume": 0.45})
-        if "caption_time" in sc:
-            sfx.append({"src": "swoosh", "at": round(c0 + sc["caption_time"] - 0.1, 3), "volume": 0.25})
-    sfx.append({"src": "ding", "at": round(SCENES[-1][0] + SCENES[-1][1]["caption_time"], 3), "volume": 0.4})
-    # значок МЧС в левом верхнем углу до финала (в финале — крупная эмблема)
-    motion.append({"template": "badge", "start": 0, "duration": SCENES[-1][0],
-                   "params": {"src": emblem_uri, "x": 0.115, "y": 0.08, "size": 0.15, "delay": 0.3}})
-    sfx.append({"src": "pop", "at": 0.3, "volume": 0.3})
-    motion.append({"template": "progress", "start": 0, "duration": TOTAL,
-                   "params": {"accent": ORANGE, "thickness": 0.005}})
+    # фон красками на весь ролик
+    bg = GEN / "story_bg.mp4"
+    mov = render_motion({"template": "paint_bg", "duration": TOTAL,
+                         "params": {"base": "#030c18", "colors": ["#0b3a5c", "#1f6f99", "#6fd0f5", "#0e5a86", "#c9eeff", "#14496e"],
+                                    "dark": 0.5, "seed": 21, "strokes": 10, "drift": 0.7}},
+                        1080, 1920, 30, ROOT / "work/thin_ice_bg/story")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(mov), "-c:v", "libx264", "-crf", "16",
+                    "-pix_fmt", "yuv420p", str(bg)], check=True)
+
+    T = TL
+    S = lambda src, at, v: {"src": snd.get(src, src), "at": round(at, 3), "volume": v}
+    sfx = [S("crack_big", 0.08, 1.0), S("impact", 0.1, 0.6), S("swoosh", T["title"] - .1, .5), S("pop", 0.3, .3),
+           S("click", T["kick"], .4), S("swoosh", T["sub1"] - .1, .3),
+           S("whoosh", T["card"] - .25, .35), *[S("pop", r + .3, .45) for r in T["rows"]], S("click", T["rows"][0] + .35, .5),
+           S("pop", T["callout"], .45), S("swoosh", T["sub2"] - .1, .3)]
+    # шаги: 1.7 цикла/с → шаг каждые 0.294 с
+    t, i = T["walk0"] + .1, 0
+    while t < T["walk1"]:
+        sfx.append(S(f"step{i % 4}", t, .55)); t += 1 / 3.4; i += 1
+    sfx += [S("crack_small", T["crackHair"], .7), S("crack_big", T["crackBig"], .9), S("splash", T["brk"], 1.0),
+            S("impact", T["brk"], .6), S("buzzer", T["alarm"], .35), S("bubbles", T["brk"] + .6, .35), S("bubbles", T["s1"] + 1.2, .25)]
+    for k in ("s1", "s2", "s3", "s4"):
+        sfx += [S("whoosh", T[k] - .25, .3), S("pop", T[k] + .2, .45), S("swoosh", T[k] + .15, .25)]
+    sfx += [S("swoosh", T["s3"] + .75, .35), S("swoosh", T["s3"] + 1.3, .3),
+            *[S(f"step{j % 4}", T["s4"] + .3 + j * .29, .25) for j in range(6)],
+            S("dtmf", T["call"] + .1, .35), S("pop", T["call"], .4), S("swoosh", T["call"] + .25, .3),
+            S("impact", T["warn"], .7), S("buzzer", T["warn"] + .05, .4),
+            *[S("pop", r + .1, .5) for r in T["wrows"]], S("pop", T["fin"], .4), S("ding", T["fin"] + .45, .45),
+            S("swoosh", T["fin"] + .2, .3)]
+    motion = [
+        {"template": "ice_crack", "start": 0, "duration": 3.4,
+         "params": {"delay": .1, "cx": .5, "cy": .45, "seed": 3, "rays": 8, "reach": .6, "flash": True, "shake": True}},
+        {"template": "thin_ice_story", "start": 0, "duration": TOTAL, "params": {"tl": TL, "emblem": emblem}},
+        {"template": "ice_crack", "start": T["crackHair"], "duration": T["s1"] - T["crackHair"],
+         "params": {"delay": T["crackBig"] - T["crackHair"], "cx": HX, "cy": SURF, "seed": 11, "rays": 6, "reach": .22,
+                    "flash": False, "shake": False, "frost": False}},
+        {"template": "progress", "start": 0, "duration": TOTAL, "params": {"accent": ORANGE, "thickness": 0.005}},
+    ]
     plan = {
         "output": {"path": "output/thin_ice.mp4", "size": "9:16", "fps": 30, "crf": 18},
         "defaults": {"fit": "cover", "grade": None},
-        "clips": clips,
+        "clips": [{"src": rel(bg), "in": 0, "out": TOTAL}],
         "motion": motion,
-        "sfx": {"transitions": "whoosh", "volume": 0.5, "extra": sorted(sfx, key=lambda e: e["at"])},
+        "sfx": {"volume": 0.6, "extra": sorted(sfx, key=lambda e: e["at"])},
         "vignette": 0.3, "grain": 3, "loudness": -14,
     }
     out = ROOT / "projects/thin_ice/edit.json"
     out.write_text(json.dumps(plan, ensure_ascii=False, indent=1))
-    print(f"{out} — {TOTAL:.1f}s, {len(clips)} сцен")
+    print(f"{out} — {TOTAL:.1f}s, {len(sfx)} звуков")
 
 
 if __name__ == "__main__":

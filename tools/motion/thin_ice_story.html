@@ -1,0 +1,377 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"><style>
+/* «Тонкий лёд» — история с человечком (река в разрезе), инфографика, плашки шагов и субтитры.
+   Прозрачный слой поверх фона «красками». Время — window.seek(t); тайминги — в P.tl (см. projects/thin_ice/build.py). */
+:root { --accent: #FF7A1A; --red: #FF3B3B; --ok: #3EE6B0; --warn: #FFD23F; --font: 'Montserrat'; }
+#wrap { animation: none; }
+svg#st { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#stage { filter: url(#rough); }
+.layer { position: absolute; inset: 0; }
+.kick { font-family: var(--font); font-weight: 800; font-size: calc(var(--u) * 4.2); letter-spacing: .26em; text-transform: uppercase;
+        color: var(--accent); text-shadow: 0 .1em .4em rgba(0,0,0,.6); }
+.title { font-family: var(--font); font-weight: 900; font-size: calc(var(--u) * 17); line-height: .98; color: #fff; text-transform: uppercase;
+         text-shadow: 0 .05em .16em rgba(0,0,0,.45); text-align: center; }
+.title b { display: inline-block; color: #111; background: var(--accent); padding: 0 .1em; border-radius: .06em; }
+.box { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 1.8); }
+.glass { background: linear-gradient(180deg, rgba(8,22,40,.82), rgba(6,16,30,.72)); border: calc(var(--u) * .25) solid rgba(160,220,255,.22);
+         border-radius: calc(var(--u) * 4); box-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 6) rgba(0,0,0,.45); }
+/* карточка толщины льда */
+#thick { width: 86%; padding: calc(var(--u) * 4) calc(var(--u) * 5); gap: calc(var(--u) * 2.4); left: 7%; right: auto; }
+.ct { font-family: var(--font); font-weight: 900; font-size: calc(var(--u) * 5.6); color: #fff; text-transform: uppercase; letter-spacing: .02em; }
+.ct small { display: block; font-weight: 700; font-size: .55em; letter-spacing: .2em; color: rgba(190,230,255,.8); margin-top: .3em; }
+.trow { width: 100%; display: flex; align-items: center; gap: calc(var(--u) * 2.6); }
+.trow .bar { height: calc(var(--u) * 5.4); border-radius: calc(var(--u) * 1.2); transform-origin: left; position: relative;
+             background: repeating-linear-gradient(115deg, rgba(255,255,255,.95) 0 10%, rgba(220,245,255,.85) 10% 20%); box-shadow: inset 0 -.4em .6em rgba(80,150,200,.35); }
+.trow .num { font-family: var(--font); font-weight: 900; font-size: calc(var(--u) * 5.4); color: #fff; min-width: 3.6em; white-space: nowrap; }
+.trow .tag { margin-left: auto; font-family: var(--font); font-weight: 900; font-size: calc(var(--u) * 3.7); padding: .35em .7em; border-radius: .4em;
+             text-transform: uppercase; white-space: nowrap; color: #111; }
+/* плашка шага */
+#steps { top: 14.5%; }
+.step { display: flex; align-items: center; gap: calc(var(--u) * 3); padding: calc(var(--u) * 2.2) calc(var(--u) * 5) calc(var(--u) * 2.2) calc(var(--u) * 2.2);
+        border-radius: 999px; }
+.step .n { width: calc(var(--u) * 12); height: calc(var(--u) * 12); border-radius: 50%; background: var(--accent); color: #111; display: grid; place-items: center;
+           font-family: var(--font); font-weight: 900; font-size: calc(var(--u) * 7); box-shadow: 0 0 calc(var(--u) * 4) rgba(255,122,26,.6); }
+.step .s { font-family: var(--font); font-weight: 900; font-size: calc(var(--u) * 7.4); color: #fff; text-transform: uppercase; white-space: nowrap; }
+.dots { display: flex; gap: calc(var(--u) * 1.6); }
+.dots i { width: calc(var(--u) * 8); height: calc(var(--u) * 1.3); border-radius: 99px; background: rgba(255,255,255,.22); }
+.dots i.on { background: var(--accent); }
+.alarm { font-family: var(--font); font-weight: 900; font-size: calc(var(--u) * 8.4); color: #fff; background: var(--red); text-transform: uppercase;
+         padding: .2em .55em; border-radius: .25em; box-shadow: 0 0 calc(var(--u) * 6) rgba(255,59,59,.65); white-space: nowrap; }
+.pill { font-family: var(--font); font-weight: 900; font-size: calc(var(--u) * 6); color: #111; background: var(--accent); border-radius: 999px;
+        padding: .3em .9em; display: inline-flex; align-items: center; gap: .35em; white-space: nowrap; box-shadow: 0 0 calc(var(--u) * 5) rgba(255,122,26,.5); }
+/* субтитры */
+.sub { position: absolute; max-width: 90%; width: max-content; text-align: center;
+       font-family: var(--font); font-weight: 800; font-size: calc(var(--u) * 5); line-height: 1.28; color: #fff; padding: .45em .8em; border-radius: .5em;
+       background: rgba(4,12,24,.78); border: calc(var(--u) * .2) solid rgba(255,255,255,.12); text-wrap: balance; }
+.sub b { color: #111; background: var(--accent); padding: 0 .22em; border-radius: .18em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+/* инфо-карточки шагов */
+.info { display: flex; align-items: center; gap: calc(var(--u) * 4); padding: calc(var(--u) * 3) calc(var(--u) * 5); width: 82%; }
+.info .ring { flex: none; width: calc(var(--u) * 20); height: calc(var(--u) * 20); position: relative; display: grid; place-items: center; }
+.info .ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.info .ring .v { font-family: var(--font); font-weight: 900; font-size: calc(var(--u) * 6.2); color: #fff; line-height: .9; text-align: center; }
+.info .ring .v small { display: block; font-size: .45em; font-weight: 800; color: var(--accent); letter-spacing: .06em; }
+.info .emo { flex: none; width: calc(var(--u) * 20); height: calc(var(--u) * 20); border-radius: 50%; display: grid; place-items: center;
+             font-size: calc(var(--u) * 10); background: rgba(255,122,26,.16); border: calc(var(--u) * .5) solid var(--accent); }
+.info .txt { font-family: var(--font); font-weight: 800; font-size: calc(var(--u) * 4.6); line-height: 1.2; color: #fff; text-align: left; }
+.info .txt b { color: var(--accent); }
+.info .txt small { display: block; font-weight: 700; font-size: .72em; color: rgba(200,230,255,.8); margin-top: .35em; }
+@keyframes ring { from { stroke-dashoffset: 0; } to { stroke-dashoffset: var(--len); } }
+/* финальное предупреждение */
+#warn { top: 13.5%; }
+#warn .card { width: 88%; padding: calc(var(--u) * 4.5) calc(var(--u) * 5); display: flex; flex-direction: column; gap: calc(var(--u) * 2.6);
+              border-color: rgba(255,80,80,.55); background: linear-gradient(180deg, rgba(60,6,10,.9), rgba(24,4,8,.86)); }
+.wh { display: flex; align-items: center; gap: calc(var(--u) * 2.4); justify-content: center; }
+.wh .ic { font-size: calc(var(--u) * 10); line-height: 1; }
+.wh .tx { font-family: var(--font); font-weight: 900; font-size: calc(var(--u) * 8.6); color: #fff; text-transform: uppercase; line-height: 1; white-space: nowrap; }
+.wh .tx small { display: block; font-size: .45em; color: #ff9a9a; letter-spacing: .14em; margin-top: .3em; }
+.wr { display: flex; align-items: center; gap: calc(var(--u) * 3); }
+.wr .x { flex: none; width: calc(var(--u) * 8.4); height: calc(var(--u) * 8.4); border-radius: 50%; background: var(--red); display: grid; place-items: center;
+         box-shadow: 0 0 calc(var(--u) * 3) rgba(255,59,59,.6); }
+.wr .t { font-family: var(--font); font-weight: 800; font-size: calc(var(--u) * 5); color: #fff; line-height: 1.15; text-align: left; }
+#fin { top: 55%; gap: calc(var(--u) * 1.4); }
+#fin img { height: calc(var(--u) * 22); filter: drop-shadow(0 calc(var(--u)) calc(var(--u) * 2) rgba(0,0,0,.5)); }
+#fin .k2 { font-family: var(--font); font-weight: 800; font-size: calc(var(--u) * 4); letter-spacing: .22em; color: #fff; text-transform: uppercase; }
+#badge { position: absolute; left: 4%; top: 4.6%; height: calc(var(--u) * 15); filter: drop-shadow(0 calc(var(--u) * .6) calc(var(--u) * 1.2) rgba(0,0,0,.5)); }
+#dim { position: absolute; inset: 0; background: rgba(2,6,12,.72); opacity: 0; }
+@keyframes up { from { opacity: 0; transform: translateY(35%); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes slideL { from { opacity: 0; transform: translateX(-40%); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { opacity: 0; transform: scale(.3); } 65% { opacity: 1; transform: scale(1.1); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes slam { 0% { opacity: 0; transform: scale(2.3); filter: blur(12px); } 70% { opacity: 1; transform: scale(.95); filter: none; } 100% { opacity: 1; transform: scale(1); } }
+@keyframes out { to { opacity: 0; transform: scale(.94); filter: blur(6px); } }
+@keyframes growx { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes shakeX { 0%,100% { transform: none; } 20% { transform: translateX(-4%) rotate(-2deg); } 40% { transform: translateX(4%) rotate(2deg); }
+                    60% { transform: translateX(-3%); } 80% { transform: translateX(2%); } }
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="4" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div id="wrap"></div>
+<script src="_base.js"></script><script>
+const NS = 'http://www.w3.org/2000/svg';
+const TL = Object.assign({
+  title: .35, kick: .7, sub1: 1.3, titleOut: 3.2,
+  card: 3.4, rows: [3.9, 4.5, 5.1], callout: 5.4, cardOut: 7.4,
+  walk0: 5.6, walk1: 8.0, sub2: 6.3, crackHair: 7.9, crackBig: 8.35, brk: 8.65, alarm: 8.75,
+  s1: 10.0, s2: 12.0, s3: 14.0, s4: 16.0, shore: 18.0, standUp: 18.15, call: 18.7, warn: 20.6,
+  wrows: [21.3, 21.9, 22.5], fin: 23.1, end: 25 }, P.tl || {});
+const u = U, SURF = H * .6, ICE = u * 1.7, WBOT = H * .75, SHORE = W * .2, HX = W * .64;
+const K = u * 29 / 136;                 // масштаб человечка: рост 29u
+const clamp = x => Math.max(0, Math.min(1, x)), lerp = (a, b, k) => a + (b - a) * k;
+const sm = k => k * k * (3 - 2 * k), D = Math.PI / 180;
+const $ = (tag, cls, parent, html) => { const e = document.createElement(tag); if (cls) e.className = cls;
+  if (html != null) e.innerHTML = html; (parent || document.getElementById('wrap')).appendChild(e); return e; };
+const sv = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+// появление/исчезновение элемента через CSS-анимации (их время двигает рендерер)
+const show = (e, a, b, name = 'up', dur = .5) => {
+  e.style.animation = `${name} ${dur}s cubic-bezier(.2,.9,.25,1.05) ${a}s both` + (b != null ? `, out .3s ease-in ${b - .3}s forwards` : ''); return e; };
+const markup = s => s.replace(/\*([^*]+)\*/g, '<b>$1</b>');
+const XICON = `<svg viewBox="0 0 24 24" width="55%" height="55%"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg>`;
+
+let stage, man, iceL, iceR, shards = [], foot = [], drops = [], bubbles = [], ripple, crackG, route, phone, callout;
+window.setup = () => {
+  css('--u', u + 'px');
+  const wrap = document.getElementById('wrap');
+  const svg = sv('svg', { id: 'st', viewBox: `0 0 ${W} ${H}` }, wrap);
+  // ── декорации: берег, вода, дно (полупрозрачно, чтобы просвечивал фон «красками»)
+  stage = sv('g', { id: 'stage' }, svg);
+  const back = sv('g', {}, stage);
+  sv('path', { d: `M${W * .55} ${SURF} Q ${W * .7} ${SURF - u * 9} ${W * .82} ${SURF - u * 4} T ${W * 1.05} ${SURF - u * 6} L ${W * 1.05} ${SURF} Z`, fill: 'rgba(30,60,90,.55)' }, back);
+  for (let i = 0; i < 6; i++) {  // камыш у дальнего берега
+    const x = W * (.86 + i * .025), hh = u * (5 + (i % 3) * 2);
+    sv('path', { d: `M${x} ${SURF} q ${u * .6} ${-hh * .5} ${u * .2} ${-hh}`, stroke: 'rgba(140,120,70,.8)', 'stroke-width': u * .5, fill: 'none', 'stroke-linecap': 'round' }, back);
+  }
+  const manL = sv('g', {}, svg);   // человечек — между декорацией и водой
+  const front = sv('g', { filter: 'url(#rough)' }, svg);
+  sv('rect', { x: 0, y: SURF + ICE * .5, width: W, height: WBOT - SURF, fill: 'url(#wg)' }, front);
+  const defs = sv('defs', {}, svg);
+  const lg = sv('linearGradient', { id: 'wg', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+  sv('stop', { offset: 0, 'stop-color': 'rgba(20,90,140,.86)' }, lg); sv('stop', { offset: 1, 'stop-color': 'rgba(4,22,44,.95)' }, lg);
+  ripple = sv('g', { opacity: 0 }, front);
+  for (let i = 0; i < 3; i++) sv('ellipse', { cx: HX, cy: SURF + ICE * .7, rx: u * (3 + i * 2.5), ry: u * .5, fill: 'none', stroke: 'rgba(200,240,255,.6)', 'stroke-width': u * .25 }, ripple);
+  // дно и берег
+  sv('path', { d: `M0 ${WBOT} Q ${W * .3} ${WBOT - u * 3} ${W * .55} ${WBOT + u} T ${W} ${WBOT - u} L ${W} ${H} L 0 ${H} Z`, fill: 'rgba(22,16,12,.92)' }, front);
+  sv('path', { d: `M-10 ${SURF - u * 1.2} L ${SHORE - u * 2} ${SURF - u * 1.6} Q ${SHORE + u * 2} ${SURF - u} ${SHORE + u * 5} ${SURF + u * 4} L ${SHORE + u * 12} ${WBOT + u} L -10 ${WBOT + u} Z`, fill: 'rgba(38,28,20,.96)' }, front);
+  sv('path', { d: `M-10 ${SURF - u * 1.2} L ${SHORE - u * 2} ${SURF - u * 1.6} Q ${SHORE + u * 2} ${SURF - u} ${SHORE + u * 4.2} ${SURF + u * 2.2} L ${SHORE + u * 2} ${SURF + u * .6} L -10 ${SURF + u * .8} Z`, fill: '#eef8ff' }, front);
+  // лёд: две половины (между ними откроется полынья)
+  iceL = sv('rect', { y: SURF, height: ICE, fill: '#e4f6ff', rx: u * .3 }, front);
+  iceR = sv('rect', { y: SURF, height: ICE, fill: '#e4f6ff', rx: u * .3 }, front);
+  for (let i = 0; i < 3; i++) shards.push(sv('polygon', { points: `0,0 ${u * 4},${u * .4} ${u * 3.4},${ICE} ${-u * .4},${ICE}`, fill: '#d2efff', opacity: 0 }, front));
+  crackG = sv('g', { opacity: 0, stroke: '#2b6f99', 'stroke-width': u * .35, fill: 'none', 'stroke-linecap': 'round' }, front);
+  [[-8, -3, -5, 0], [4, -4, 9, -1], [-2, -1, 2, 1], [-10, 0, -14, -2], [10, 0, 14, 1]].forEach(([a, b, c, d]) =>
+    sv('path', { d: `M${HX + a * u * .5} ${SURF + ICE * .3} L ${HX + b * u * .5} ${SURF + ICE * .7} L ${HX + c * u * .5} ${SURF + ICE * .35} L ${HX + d * u * .5} ${SURF + ICE * .9}` }, crackG));
+  // следы на льду и маршрут «по своим следам»
+  for (let x = SHORE + u * 6; x < HX - u * 6; x += u * 5.2) foot.push(sv('ellipse', { cx: x, cy: SURF - u * .15, rx: u * 1.1, ry: u * .35, fill: 'rgba(60,120,170,.75)', opacity: 0 }, front));
+  route = sv('path', { d: `M${HX - u * 8} ${SURF - u * 5} Q ${(HX + SHORE) / 2} ${SURF - u * 12} ${SHORE - u * 1} ${SURF - u * 6}`, fill: 'none', stroke: '#FFD23F',
+                       'stroke-width': u * .8, 'stroke-dasharray': `${u * 2} ${u * 1.6}`, 'stroke-linecap': 'round', opacity: 0 }, svg);
+  sv('path', { d: `M${SHORE + u * 1.5} ${SURF - u * 8.4} L ${SHORE - u * 1.2} ${SURF - u * 6} L ${SHORE + u * 2.4} ${SURF - u * 4.4}`, fill: 'none', stroke: '#FFD23F',
+               'stroke-width': u * .8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', class: 'rhead' }, route.parentNode).style.opacity = 0;
+  for (let i = 0; i < 14; i++) drops.push(sv('circle', { r: u * (.4 + (i % 4) * .25), fill: '#dff4ff', opacity: 0 }, svg));
+  for (let i = 0; i < 6; i++) bubbles.push(sv('circle', { r: u * (.35 + (i % 3) * .2), fill: 'none', stroke: 'rgba(210,240,255,.8)', 'stroke-width': u * .2, opacity: 0 }, svg));
+  // ── человечек
+  man = { g: sv('g', {}, manL) };
+  const st = { fill: 'none', stroke: '#fff', 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+  man.legB = sv('polyline', { ...st, stroke: '#cfe3f2' }, man.g); man.armB = sv('polyline', { ...st, stroke: '#cfe3f2' }, man.g);
+  man.torso = sv('line', { ...st, stroke: '#FF7A1A', 'stroke-width': 15 }, man.g);   // оранжевая куртка
+  man.legF = sv('polyline', st, man.g); man.armF = sv('polyline', st, man.g);
+  man.head = sv('circle', { r: 12, fill: '#fff' }, man.g);
+  man.hat = sv('path', { fill: '#2a7fd0' }, man.g);
+  man.rod = sv('line', { stroke: '#d8c49a', 'stroke-width': 3, 'stroke-linecap': 'round' }, man.g);
+  phone = sv('rect', { width: 9, height: 15, rx: 2, fill: '#111', stroke: '#FFD23F', 'stroke-width': 2, opacity: 0 }, man.g);
+  // ── DOM-слой: тексты, карточки
+  const L = $('div', 'layer', wrap);
+  $('div', '', L).id = 'dim';
+  if (P.emblem) { const b = $('img', '', L); b.id = 'badge'; b.src = P.emblem; show(b, .3, TL.warn, 'pop', .6); }
+  // хук
+  const hb = $('div', 'box', L); hb.style.top = '17%';
+  show($('div', 'kick', hb, 'Уральск · река Урал'), TL.kick, TL.titleOut);
+  show($('div', 'title', hb, '<b>Тонкий</b><br>лёд'), TL.title, TL.titleOut, 'slam', .55);
+  // карточка толщины
+  const tc = $('div', 'box glass', L); tc.id = 'thick'; tc.style.top = '15%';
+  show(tc, TL.card, TL.cardOut, 'up', .5);
+  $('div', 'ct', tc, 'Толщина льда<small>когда можно выходить</small>');
+  [['5 см', .3, 'Опасно', '#FF3B3B', '#fff'], ['10 см', .6, 'По одному', '#FFD23F', '#111'], ['15 см', .9, 'Группой', '#3EE6B0', '#0b1a15']].forEach(([n, w, tag, bg, fg], i) => {
+    const r = $('div', 'trow', tc); show(r, TL.rows[i], null, 'slideL', .45);
+    $('div', 'num', r, n);
+    const bar = $('div', 'bar', r); bar.style.width = w * 34 * u + 'px'; show(bar, TL.rows[i] + .1, null, 'growx', .5);
+    const tg = $('div', 'tag', r, tag); tg.style.background = bg; tg.style.color = fg; show(tg, TL.rows[i] + .3, null, 'pop', .4);
+  });
+  // выноска «первый лёд ≈ 3–5 см» на сцене
+  callout = $('div', 'pill', L, '≈ 3–5 см'); Object.assign(callout.style, { position: 'absolute', left: (SHORE + u * 8) + 'px', top: (SURF + u * 4) + 'px',
+    background: '#FF3B3B', color: '#fff', fontSize: 4.6 * u + 'px', boxShadow: '0 0 ' + 4 * u + 'px rgba(255,59,59,.6)' });
+  show(callout, TL.callout, TL.cardOut + .4, 'pop', .45);
+  // тревога
+  const al = $('div', 'box', L); al.style.top = '22%';
+  const alarm = show($('div', 'alarm', al, 'Лёд провалился!'), TL.alarm, TL.s1, 'slam', .45);
+  // шаги 1–4
+  const sb = $('div', 'box', L); sb.id = 'steps';
+  const STEPS = ['Не паникуй', 'Раскинь руки', 'Выкатывайся', 'Ползи назад'], ST = [TL.s1, TL.s2, TL.s3, TL.s4, TL.shore];
+  STEPS.forEach((s, i) => {
+    const row = $('div', 'box', sb); row.style.position = 'absolute'; row.style.top = '0';
+    const p = $('div', 'step glass', row, `<div class="n">${i + 1}</div><div class="s">${s}</div>`);
+    show(p, ST[i], ST[i + 1], 'slideL', .45);
+    const d = $('div', 'dots', row, [0, 1, 2, 3].map(j => `<i class="${j <= i ? 'on' : ''}"></i>`).join(''));
+    show(d, ST[i] + .15, ST[i + 1], 'fadein', .3);
+  });
+  // инфо-карточки под плашками шагов: правило холодной воды «1 минута — 10 минут»
+  const INFO = [
+    ['ring', '1<small>мин</small>', '<b>Успокой дыхание</b><small>первый шок от холодной воды проходит за минуту</small>'],
+    ['ring', '10<small>мин</small>', '<b>Есть, чтобы выбраться</b><small>потом руки слабеют — действуй сразу</small>'],
+    ['emo', '🔄', '<b>Вес — на всё тело</b><small>лёжа лёд держит лучше, чем стоя</small>'],
+    ['emo', '👣', '<b>Назад — тем же путём</b><small>там, где ты прошёл, лёд уже выдержал</small>']];
+  const ib = $('div', 'box', L); ib.style.top = '27%';
+  INFO.forEach(([kind, v, tx], i) => {
+    const c = $('div', 'info glass', ib); c.style.position = 'absolute';
+    show(c, ST[i] + .35, ST[i + 1], 'up', .5);
+    if (kind === 'ring') {
+      const r = $('div', 'ring', c), R = 44, len = 2 * Math.PI * R;
+      r.innerHTML = `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${R}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="8"/>
+        <circle cx="50" cy="50" r="${R}" fill="none" stroke="#FF7A1A" stroke-width="8" stroke-linecap="round" stroke-dasharray="${len}"
+        style="--len:${len};animation:ring ${ST[i + 1] - ST[i] - .4}s linear ${ST[i] + .4}s both"/></svg><div class="v">${v}</div>`;
+    } else $('div', 'emo', c, v);
+    $('div', 'txt', c, tx);
+  });
+  // звонок
+  const cb = $('div', 'box', L); cb.style.top = '16%';
+  show($('div', 'pill', cb, '📞 Звони 112'), TL.call, TL.warn, 'pop', .5).style.fontSize = 8 * u + 'px';
+  // субтитры
+  const SUBS = [[TL.sub1, TL.titleOut, 'Декабрь. <b>Первый лёд</b> ещё не окреп'],
+                [TL.sub2, TL.brk, 'Но рыбак решил: <b>«Да выдержит!»</b>'],
+                [TL.brk + .1, TL.s1, 'Пара шагов — и <b>треск</b>'],
+                [TL.s1 + .2, TL.s2, 'Одежда держит воздух — <b>не снимай её</b>'],
+                [TL.s2 + .2, TL.s3, 'Грудью на кромку, <b>руки шире</b>'],
+                [TL.s3 + .2, TL.s4, 'Ногу на лёд — и <b>перекатом</b> от полыньи'],
+                [TL.s4 + .2, TL.shore, 'По <b>своим следам</b> — там лёд держал'],
+                [TL.call + .3, TL.warn, 'Согрейся, переоденься — и <b>сразу к врачу</b>'],
+                [TL.fin + .3, TL.end + 1, 'Ни один улов <b>не стоит жизни</b>']];
+  const sw = $('div', 'box', L); sw.style.top = '78.5%';
+  SUBS.forEach(([a, b, s]) => show($('div', 'sub', sw, s), a, b, 'up', .4));
+  // предупреждение
+  const wb = $('div', 'box', L); wb.id = 'warn';
+  const card = $('div', 'card glass', wb); show(card, TL.warn, null, 'pop', .5);
+  const wh = $('div', 'wh', card, `<div class="ic">⚠️</div><div class="tx">Так нельзя!<small>опасно для жизни</small></div>`);
+  wh.style.animation = `shakeX .5s ease ${TL.warn + .45}s both`;
+  ['Выходить на <b style="color:#ff9a9a">первый лёд</b>', 'Ходить по льду <b style="color:#ff9a9a">в одиночку</b>', 'Подходить к <b style="color:#ff9a9a">промоинам и камышу</b>']
+    .forEach((s, i) => { const r = $('div', 'wr', card, `<div class="x">${XICON}</div><div class="t">${s}</div>`); show(r, TL.wrows[i], null, 'slideL', .4);
+                         show(r.firstChild, TL.wrows[i] + .1, null, 'pop', .4); });
+  const fb = $('div', 'box', L); fb.id = 'fin';
+  if (P.emblem) { const im = $('img', '', fb); im.src = P.emblem; show(im, TL.fin, null, 'pop', .6); }
+  show($('div', 'k2', fb, 'МЧС РК напоминает'), TL.fin + .25, null, 'up', .45);
+  show($('div', 'pill', fb, '📞 112'), TL.fin + .45, null, 'pop', .45);
+  window.seek(0);
+};
+
+// ── позы человечка: углы от вертикали вниз, «+» — вперёд; координаты в единицах фигуры (рост 136)
+function walkPose(t, sp = 1.7) {
+  const ph = 2 * Math.PI * sp * t, legs = [], arms = [];
+  for (const i of [0, 1]) {
+    const s = Math.sin(ph + i * Math.PI), th = s * 30 * D, bend = (8 + 38 * clamp(-Math.cos(ph + i * Math.PI))) * D;
+    legs.push([th, th - bend]); const a = -s * 30 * D; arms.push([a, a + 60 * D]);
+  }
+  return { lean: 6 * D, legs, arms, bob: -Math.abs(Math.cos(ph)) * 3 };
+}
+const standPose = t => { const b = Math.sin(t * 2.2) * 4 * D; return { lean: 0, legs: [[6 * D, 6 * D], [-6 * D, -6 * D]], arms: [[14 * D + b, 24 * D + b], [-12 * D - b, -20 * D - b]], bob: 0 }; };
+function mix(a, b, k) {
+  const m = (x, y) => Array.isArray(x) ? x.map((v, i) => m(v, y[i])) : lerp(x, y, k);
+  return { lean: m(a.lean, b.lean), legs: m(a.legs, b.legs), arms: m(a.arms, b.arms), bob: m(a.bob, b.bob) };
+}
+// где человечек и как стоит в момент t
+function state(t) {
+  const T = TL;
+  const hipStand = SURF - 50 * K, hipWater = SURF + 30 * K, hipLie = SURF - 12 * K;
+  const x0 = SHORE - u * 7, xHole = HX;
+  let s = { x: x0, y: hipStand, rot: 0, dir: 1, roll: 1, pose: standPose(t), rod: true, phone: 0, jitter: 0 };
+  if (t < T.walk0) return s;
+  if (t < T.walk1) { const k = (t - T.walk0) / (T.walk1 - T.walk0); s.x = lerp(x0, xHole - u * 1.5, k); s.pose = walkPose(t); return s; }
+  if (t < T.brk) { s.x = xHole - u * 1.5; s.pose = mix(walkPose(T.walk1), standPose(t), clamp((t - T.walk1) / .25));
+    if (t > T.crackHair) s.pose.arms = [[40 * D, 70 * D], [-40 * D, -60 * D]]; return s; }
+  s.rod = false;
+  if (t < T.s1) {   // падение и паника
+    const k = sm(clamp((t - T.brk) / .45)); s.x = lerp(xHole - u * 1.5, xHole, k); s.y = lerp(hipStand, hipWater + 8 * K, k) - Math.sin(t * 9) * 3 * K * k;
+    const w = Math.sin(t * 14) * 20 * D;
+    s.pose = { lean: 0, legs: [[20 * D, -10 * D], [-20 * D, 10 * D]], arms: [[150 * D + w, 170 * D + w], [-150 * D - w, -170 * D - w]], bob: 0 };
+    s.dir = t > T.brk + .6 ? -1 : 1; return s;
+  }
+  s.dir = -1; s.x = xHole;
+  if (t < T.s2) {   // спокойно держится, руки на кромке
+    s.y = hipWater + Math.sin(t * 2.4) * 2 * K;
+    s.pose = { lean: 12 * D, legs: [[10 * D, 0], [-10 * D, -5 * D]], arms: [[95 * D, 100 * D], [80 * D, 95 * D]], bob: 0 }; return s;
+  }
+  if (t < T.s3) {   // грудью на лёд, руки шире
+    const k = sm(clamp((t - T.s2) / .6)); s.y = lerp(hipWater, hipWater - 10 * K, k); s.x = xHole - u * k;
+    s.pose = { lean: lerp(12, 55, k) * D, legs: [[10 * D, 0], [-15 * D, -8 * D]], arms: [[lerp(95, 120, k) * D, lerp(100, 115, k) * D], [lerp(80, 60, k) * D, lerp(95, 75, k) * D]], bob: 0 };
+    return s;
+  }
+  if (t < T.s4) {   // нога на лёд → перекат
+    const lie = { lean: 0, legs: [[0, 0], [0, 0]], arms: [[175 * D, 180 * D], [170 * D, 175 * D]], bob: 0 };
+    if (t < T.s3 + .7) {
+      const k = sm((t - T.s3) / .7); s.y = lerp(hipWater - 10 * K, hipLie, k); s.x = xHole - u * (1 + 3 * k); s.rot = lerp(55, 90, k);
+      s.pose = { lean: 0, legs: [[-lerp(0, 60, k) * D, 0], [lerp(0, 20, k) * D, 0]], arms: [[120 * D, 115 * D], [60 * D, 75 * D]], bob: 0 }; s.pose = mix(s.pose, lie, k * .6);
+      s.rot = lerp(0, 90, k); s.pose.lean = lerp(55, 0, k) * D;
+      return s;
+    }
+    const k = clamp((t - T.s3 - .7) / (T.s4 - T.s3 - .7)); s.rot = 90; s.y = hipLie; s.x = xHole - u * 4 - k * u * 14;
+    s.roll = Math.cos(k * Math.PI * 2 * 1.5); s.pose = lie; return s;
+  }
+  if (t < T.shore) {   // ползком к берегу по своим следам
+    const k = (t - T.s4) / (T.shore - T.s4); s.rot = 90; s.y = hipLie; s.x = lerp(xHole - u * 18, SHORE - u * 3, k);
+    const w = Math.sin(t * 11);
+    s.pose = { lean: 0, legs: [[w * 14 * D, -w * 10 * D], [-w * 14 * D, w * 10 * D]], arms: [[(150 + w * 20) * D, (165 + w * 10) * D], [(150 - w * 20) * D, (165 - w * 10) * D]], bob: 0 };
+    s.y -= Math.abs(w) * 2 * K; return s;
+  }
+  // на берегу: встал, дрожит, звонит
+  const k = sm(clamp((t - T.standUp) / .5)); s.x = SHORE - u * 3 - k * u * 4; s.rot = lerp(90, 0, k); s.y = lerp(hipLie, hipStand - u * 1.3, k);
+  s.pose = mix({ lean: 0, legs: [[0, 0], [0, 0]], arms: [[150 * D, 165 * D], [150 * D, 165 * D]], bob: 0 }, standPose(t), k);
+  s.jitter = Math.sin(t * 60) * 1.2 * K * k;
+  if (t > T.call) { const c = sm(clamp((t - T.call) / .35)); s.pose.arms[0] = [lerp(s.pose.arms[0][0], 150 * D, c), lerp(s.pose.arms[0][1], 330 * D, c)]; s.phone = c; s.dir = 1; }
+  return s;
+}
+function drawMan(t) {
+  const s = state(t), p = s.pose;
+  const hip = [0, p.bob];
+  const dir = (th, L) => [Math.sin(th) * L, Math.cos(th) * L];
+  const neck = [hip[0] + Math.sin(p.lean) * 42, hip[1] - Math.cos(p.lean) * 42], sh = [hip[0] + Math.sin(p.lean) * 36, hip[1] - Math.cos(p.lean) * 36];
+  const P2 = a => a.map(v => v.toFixed(1)).join(',');
+  const limb = (o, [a1, a2], L) => { const k = [o[0] + dir(a1, L)[0], o[1] + dir(a1, L)[1]]; const e = [k[0] + dir(a2, L)[0], k[1] + dir(a2, L)[1]]; return [k, e, `${P2(o)} ${P2(k)} ${P2(e)}`]; };
+  man.legF.setAttribute('points', limb(hip, p.legs[0], 25)[2]); man.legB.setAttribute('points', limb(hip, p.legs[1], 25)[2]);
+  const af = limb(sh, p.arms[0], 20); man.armF.setAttribute('points', af[2]); man.armB.setAttribute('points', limb(sh, p.arms[1], 20)[2]);
+  man.torso.setAttribute('x1', hip[0]); man.torso.setAttribute('y1', hip[1] - 4); man.torso.setAttribute('x2', neck[0]); man.torso.setAttribute('y2', neck[1] + 2);
+  const hx = neck[0] + Math.sin(p.lean) * 14, hy = neck[1] - Math.cos(p.lean) * 14;
+  man.head.setAttribute('cx', hx); man.head.setAttribute('cy', hy);
+  const la = p.lean;  // шапка повёрнута вместе с головой
+  man.hat.setAttribute('d', `M${hx - 12} ${hy - 2} A 12 12 0 0 1 ${hx + 12} ${hy - 2} Z`);
+  man.hat.setAttribute('transform', `rotate(${la / D} ${hx} ${hy})`);
+  const hand = af[1];
+  man.rod.setAttribute('opacity', s.rod ? 1 : 0);
+  man.rod.setAttribute('x1', hand[0]); man.rod.setAttribute('y1', hand[1]); man.rod.setAttribute('x2', hand[0] + 34); man.rod.setAttribute('y2', hand[1] - 30);
+  phone.setAttribute('opacity', s.phone); phone.setAttribute('x', hand[0] - 4.5); phone.setAttribute('y', hand[1] - 9);
+  man.g.setAttribute('transform', `translate(${(s.x + s.jitter).toFixed(1)} ${s.y.toFixed(1)}) scale(1 ${s.roll.toFixed(3)}) scale(${(s.dir * K).toFixed(4)} ${K.toFixed(4)}) rotate(${s.rot.toFixed(2)})`);
+  return s;
+}
+
+window.seek = t => {
+  if (!man) return;
+  const T = TL, s = drawMan(t);
+  // полынья: щель растёт после пролома
+  const gap = t < T.brk ? 0 : u * 7 * sm(clamp((t - T.brk) / .25));
+  iceL.setAttribute('x', SHORE + u * 2); iceL.setAttribute('width', Math.max(0, HX - gap - SHORE - u * 2));
+  iceR.setAttribute('x', HX + gap); iceR.setAttribute('width', W - HX - gap + u);
+  crackG.setAttribute('opacity', t < T.crackHair ? 0 : t < T.brk ? clamp((t - T.crackHair) / .15) : 0);
+  shards.forEach((sh, i) => {
+    const k = clamp((t - T.brk) / 1.2);
+    const x = HX + (i - 1) * u * 3.2, y = SURF + k * u * (4 + i * 2);
+    sh.setAttribute('opacity', t < T.brk ? 0 : 1 - k); sh.setAttribute('transform', `translate(${x - u * 2} ${y}) rotate(${(i - 1) * 35 * k + 20 * k})`);
+  });
+  ripple.setAttribute('opacity', t < T.brk ? 0 : .5 + .3 * Math.sin(t * 3));
+  ripple.childNodes.forEach((r, i) => r.setAttribute('rx', u * (3 + i * 2.5 + ((t * 2 + i * .7) % 1) * 1.5)));
+  // брызги
+  drops.forEach((d, i) => {
+    const a = (i / drops.length - .5) * 2.2, k = (t - T.brk) / .9;
+    if (k < 0 || k > 1) { d.setAttribute('opacity', 0); return; }
+    const v = u * (14 + (i % 5) * 4);
+    d.setAttribute('cx', HX + Math.sin(a) * v * k); d.setAttribute('cy', SURF - Math.cos(a) * v * k * 1.4 + u * 30 * k * k);
+    d.setAttribute('opacity', 1 - k);
+  });
+  // пузырьки, пока он в воде
+  bubbles.forEach((b, i) => {
+    const on = t > T.brk + .3 && t < T.s3 + .4, ph = (t * .8 + i / bubbles.length) % 1;
+    b.setAttribute('opacity', on ? (1 - ph) * .9 : 0); b.setAttribute('cx', HX + (i - 2.5) * u * 1.4 + Math.sin(t * 3 + i) * u * .5);
+    b.setAttribute('cy', SURF + u * 6 - ph * u * 6);
+  });
+  // следы: появляются по ходу, на шаге 4 подсвечиваются
+  foot.forEach(f => {
+    const cx = +f.getAttribute('cx');
+    const seen = t > T.walk0 && cx < s.x + u * 2 || t > T.walk1;
+    const hl = t > T.s4 && t < T.shore + .5;
+    f.setAttribute('opacity', seen ? (hl ? .7 + .3 * Math.sin(t * 8 + cx) : .55) : 0);
+    f.setAttribute('fill', hl ? '#FFD23F' : 'rgba(60,120,170,.75)');
+  });
+  const ro = t > T.s4 && t < T.shore + .3 ? clamp((t - T.s4) / .3) * (1 - clamp((t - T.shore) / .3)) : 0;
+  route.setAttribute('opacity', ro); route.parentNode.querySelector('.rhead').style.opacity = ro;
+  route.setAttribute('stroke-dashoffset', -t * u * 8);
+  // затемнение сцены под предупреждением
+  document.getElementById('dim').style.opacity = clamp((t - T.warn) / .4) * .85;
+  // встряска кадра при проломе
+  const sk = t > T.brk && t < T.brk + .5 ? (1 - (t - T.brk) / .5) : 0;
+  document.getElementById('st').style.transform = sk ? `translate(${Math.sin(t * 90) * u * 1.2 * sk}px, ${Math.cos(t * 70) * u * .8 * sk}px)` : '';
+};
+</script></body></html>
