@@ -2,18 +2,24 @@
 
 usage: python3 projects/thin_ice/build.py → звуки, фоны, projects/thin_ice/edit.json
 затем: python3 -m vedit render projects/thin_ice/edit.json [--preview]
-Звук — только эффекты: треск льда (синтез ниже), вспышки текста (swoosh/pop), удар, тихий ветер.
+Звук — только эффекты: треск льда (синтез ниже), появление текста (swoosh/pop/click), удар. Без фонового шума.
+Фон — мазки кистью (tools/motion/paint_bg.html), рендерится в видео-клипы сцен.
 Шрифт — фирменный стиль прошлых роликов: шаблон kinetic, Montserrat 900, акцентные плашки.
 """
 import json
 import subprocess
 from pathlib import Path
 
+import base64
+import sys
+
 import numpy as np
 from scipy.io import wavfile
 from scipy.signal import butter, sosfilt
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from vedit.motion import render_motion  # noqa: E402
 GEN = ROOT / "input/generated/thin_ice"
 SR = 48000
 TD = 0.25                  # переход
@@ -36,15 +42,21 @@ SCENES = [
     (13.2, {"icon": "📞", "kicker": "Видишь беду?", "lines": ["Звони", "*112*"],
             "word_times": [0.45, 0.75], "size": 0.17,
             "caption": "Подай *шест или верёвку* — не подходи вплотную", "caption_time": 1.4}, []),
-    (16.6, {"icon": "🎣", "kicker": "МЧС напоминает", "lines": ["Ни один улов", "не стоит *жизни*"],
+    (16.6, {"icon_img": "EMBLEM", "icon_size": 0.36, "kicker": "МЧС напоминает", "lines": ["Ни один улов", "не стоит *жизни*"],
             "word_times": [0.45, 0.6, 0.75, 1.05, 1.2, 1.35], "size": 0.092,
             "caption": "Уральск · *река Урал*", "caption_time": 1.9}, []),
 ]
 TOTAL = 20.0
-# тёмная вода подо льдом → ледяной голубой; финал теплее (оранжевый блик)
-PALETTE = [("0x01060d", "0x06263f", "0x1a5f84", "radial"), ("0x020b16", "0x0a3456", "0x2a7fa8", "linear"),
-           ("0x02070f", "0x0b2a45", "0x1f5a80", "radial"), ("0x030c18", "0x0a3a5c", "0x1f6f99", "linear"),
-           ("0x02080f", "0x0c3150", "0x245f86", "radial"), ("0x01070e", "0x0a3352", "0x3a86ad", "radial")]
+EMBLEM = ROOT / "projects/thin_ice/assets/mchs_emblem.png"   # эмблема МЧС РК (ҚР ТЖМ), фон вырезан
+# фон «красками» (шаблон paint_bg): холст, цвета мазков; лёд и вода, оранжевый МЧС — редким мазком
+PAINT = [
+    ("#030b15", ["#0b3a5c", "#1f6f99", "#7fd8ff", "#0e5a86", "#d9f4ff"], 0.45),
+    ("#04101d", ["#0e4f7a", "#2a8fbf", "#bfeaff", "#0b3a5c", "#ff7a1a"], 0.42),
+    ("#050a14", ["#123a5e", "#3d6f96", "#8fb9d6", "#1b2f4a", "#ff7a1a"], 0.45),
+    ("#03101c", ["#0a4466", "#1f7fae", "#6fd0f5", "#0b2c48", "#e8f8ff"], 0.45),
+    ("#060b16", ["#0c3150", "#ff7a1a", "#2a7fa8", "#bfe6ff", "#0e4f7a"], 0.48),
+    ("#020c18", ["#0d4266", "#3a96c4", "#9fe2ff", "#ff7a1a", "#0b3a5c"], 0.42),
+]
 TRANS = ["flash", "smoothup", "smoothup", "smoothup", "fade"]
 
 
@@ -93,41 +105,27 @@ def ice_crack(dur, n_snaps, seed, boom=True):
     return np.stack([L * fade, R * fade], 1)
 
 
-def wind(dur, seed=5):
-    """Тихий холодный ветер над рекой: розовый шум, полоса гуляет медленно."""
-    rng = np.random.default_rng(seed)
-    n = int(dur * SR)
-    t = np.arange(n) / SR
-    out = []
-    for ch in range(2):
-        w = np.cumsum(rng.standard_normal(n)); w -= np.convolve(w, np.ones(4800) / 4800, "same")
-        w = bp(w, 180, 1400, 2)
-        mod = 0.55 + 0.45 * np.sin(2 * np.pi * (0.11 + ch * 0.03) * t + ch) * np.sin(2 * np.pi * 0.047 * t + 1)
-        out.append(w * mod)
-    st = np.stack(out, 1)
-    edge = np.minimum(1, np.minimum(t / 1.0, (dur - t) / 1.5))[:, None]
-    return st * edge
-
-
 def main():
     GEN.mkdir(parents=True, exist_ok=True)
     crack_big = save("crack_big.wav", ice_crack(1.6, 34, 1))
     crack_small = save("crack_small.wav", ice_crack(0.8, 12, 2, boom=False))
-    wind_p = save("wind.wav", wind(TOTAL))
     rel = lambda p: str(p.relative_to(ROOT))
+    emblem_uri = "data:image/png;base64," + base64.b64encode(EMBLEM.read_bytes()).decode()
 
     starts = [s for s, _, _ in SCENES]
     ends = starts[1:] + [TOTAL]
-    clips, motion, sfx = [], [], [{"src": rel(wind_p), "at": 0.0, "volume": 0.22}]
+    clips, motion, sfx = [], [], []
     for i, ((c0, sc, cracks), c1) in enumerate(zip(SCENES, ends)):
         last = i == len(SCENES) - 1
         tdur = 0 if last else (0.14 if TRANS[i] == "flash" else TD)
         dur = c1 - c0 + tdur   # клип длиннее сцены на переход → склейка ровно в c1
         bg = GEN / f"bg_{i:02d}.mp4"
-        a, b, c, typ = PALETTE[i]
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i",
-                        f"gradients=s=1080x1920:r=30:c0={a}:c1={b}:c2={c}:n=3:speed=0.012:type={typ}:seed={i * 7 + 3}",
-                        "-t", f"{dur:.3f}", "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", str(bg)], check=True)
+        base, cols, dark = PAINT[i]
+        mov = render_motion({"template": "paint_bg", "duration": round(dur, 3),
+                             "params": {"base": base, "colors": cols, "dark": dark, "seed": i * 5 + 2, "strokes": 9}},
+                            1080, 1920, 30, ROOT / "work/thin_ice_bg" / f"{i:02d}")
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(mov), "-c:v", "libx264", "-crf", "16",
+                        "-pix_fmt", "yuv420p", str(bg)], check=True)
         clip = {"src": rel(bg), "in": 0, "out": round(dur, 3), "zoom": {"from": 1.0, "to": 1.06}}
         if not last:
             t = TRANS[i]
@@ -142,11 +140,13 @@ def main():
                         "volume": 1.0 if big else 0.7})
             if big:
                 sfx.append({"src": "impact", "at": round(c0 + ct, 3), "volume": 0.7})
+        if sc.get("icon_img") == "EMBLEM":
+            sc = {**sc, "icon_img": emblem_uri}
         p = {"accent": ORANGE, "deco_colors": [ICE, "#1B6FB0", "#0E4C7A"], **sc}
         motion.append({"template": "kinetic", "start": round(c0, 3), "duration": round(c1 - c0, 3), "params": p})
         # звуки появления текста
         first = (sc.get("word_times") or sc.get("chip_times") or [0.4])[0]
-        if sc.get("icon"):
+        if sc.get("icon") or sc.get("icon_img"):
             sfx.append({"src": "pop", "at": round(c0 + 0.05, 3), "volume": 0.35})
         if "lines" in sc:
             sfx.append({"src": "swoosh", "at": round(c0 + first - 0.12, 3), "volume": 0.45})
@@ -158,6 +158,10 @@ def main():
         if "caption_time" in sc:
             sfx.append({"src": "swoosh", "at": round(c0 + sc["caption_time"] - 0.1, 3), "volume": 0.25})
     sfx.append({"src": "ding", "at": round(SCENES[-1][0] + SCENES[-1][1]["caption_time"], 3), "volume": 0.4})
+    # значок МЧС в левом верхнем углу до финала (в финале — крупная эмблема)
+    motion.append({"template": "badge", "start": 0, "duration": SCENES[-1][0],
+                   "params": {"src": emblem_uri, "x": 0.115, "y": 0.08, "size": 0.15, "delay": 0.3}})
+    sfx.append({"src": "pop", "at": 0.3, "volume": 0.3})
     motion.append({"template": "progress", "start": 0, "duration": TOTAL,
                    "params": {"accent": ORANGE, "thickness": 0.005}})
     plan = {

@@ -36,7 +36,7 @@
          animation: popIn .4s cubic-bezier(.2,.9,.3,1.4) both; }
 </style></head><body><div id="wrap"></div><script src="_base.js"></script><script>
 // params:
-//   icon      — эмодзи сверху (📱 🚁 🤖 🔥 🚀)
+//   icon      — эмодзи сверху (📱 🚁 🤖 🔥 🚀); icon_img — картинка вместо эмодзи (путь/URL/data:), icon_size — её высота (доля ширины)
 //   kicker    — маленькая надпись над текстом
 //   lines     — массив строк; *слово* — акцентная плашка
 //   chips     — массив плашек, появляются по очереди (chip_step сек)
@@ -65,7 +65,11 @@ window.setup = () => {
       d.style.setProperty('--dy', [.8, 1, -1][i % 3] * 10 * U + 'px');
     });
   }
-  if (P.icon) { const i = el('div', 'icon', wrap, P.icon); i.style.animationDelay = `${t}s, ${t + .7}s`; t += .25; }
+  if (P.icon_img) {
+    const i = el('img', 'icon', wrap); i.src = P.icon_img;
+    i.style.height = ((P.icon_size || .3) * W) + 'px';
+    i.style.animationDelay = `${t}s, ${t + .7}s`; t += .25;
+  } else if (P.icon) { const i = el('div', 'icon', wrap, P.icon); i.style.animationDelay = `${t}s, ${t + .7}s`; t += .25; }
   if (P.kicker) { const k = el('div', 'kicker', wrap, P.kicker); k.style.animationDelay = t + 's'; t += .15; }
   if (P.lines) {
     const box = el('div', 'lines', wrap);

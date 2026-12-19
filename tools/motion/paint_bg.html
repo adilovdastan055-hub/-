@@ -1,0 +1,107 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"><style>
+/* Фон «красками»: широкие мазки кисти с ворсом, рваные акварельные края, фактура бумаги.
+   Непрозрачный — рендерится как видео-фон сцены. Движение — window.seek(t).
+   params: base — цвет холста, colors — цвета мазков, seed, strokes — число мазков,
+           dark — затемнение поверх (0…1, для читаемости текста), drift — сила движения */
+html, body { background: var(--base, #06121f); }
+#wrap { animation: none; }
+canvas { position: absolute; left: -6%; top: -6%; width: 112%; height: 112%; filter: url(#rough); }
+#paper { position: absolute; inset: 0; filter: url(#grain); mix-blend-mode: multiply; opacity: .55; }
+#shade { position: absolute; inset: 0; }
+</style></head><body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="3" seed="3" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="38" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="grain">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="9"/>
+    <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.4 1.25"/>
+  </filter>
+</svg>
+<div id="wrap"><canvas id="c"></canvas><div id="paper"></div><div id="shade"></div></div>
+<script src="_base.js"></script><script>
+let draw = () => {};
+window.setup = () => {
+  css('--base', P.base || '#06121f');
+  const cv = document.getElementById('c');
+  cv.width = Math.round(W * 1.12); cv.height = Math.round(H * 1.12);
+  const g = cv.getContext('2d');
+  let s = (P.seed || 1) * 7919 + 13;
+  const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  const cols = P.colors || ['#0b3a5c', '#1f6f99', '#7fd8ff', '#ff7a1a'];
+  const drift = P.drift ?? 1;
+  const N = P.strokes || 9;
+  document.getElementById('shade').style.background =
+    `radial-gradient(ellipse at 50% 45%, rgba(0,0,0,${(P.dark ?? .35) * .6}), rgba(0,0,0,${P.dark ?? .35}) 75%)`;
+  // мазок: кубическая кривая через кадр, ворс — параллельные линии с дрожанием и «сухим» концом
+  const strokes = [];
+  for (let k = 0; k < N; k++) {
+    const horiz = rnd() < .65;
+    const y0 = rnd() * H, y1 = rnd() * H, x0 = rnd() * W, x1 = rnd() * W;
+    const p = horiz
+      ? [[-.15 * W, y0], [W * (.2 + rnd() * .3), y0 + (rnd() - .5) * H * .4],
+         [W * (.5 + rnd() * .3), y1 + (rnd() - .5) * H * .4], [1.15 * W, y1]]
+      : [[x0, -.1 * H], [x0 + (rnd() - .5) * W * .8, H * .35], [x1 + (rnd() - .5) * W * .8, H * .65], [x1, 1.1 * H]];
+    const width = W * (.18 + rnd() * .32);
+    const B = 46;
+    const bristles = [];
+    for (let b = 0; b < B; b++) bristles.push({
+      o: (b / (B - 1) - .5) * width + (rnd() - .5) * width * .04,
+      a: .25 + rnd() * .6, lw: width / B * (1.4 + rnd() * 1.8),
+      start: rnd() * .08, end: .78 + rnd() * .22, wob: rnd() * 6.28, light: rnd() < .18 });
+    strokes.push({ p, width, bristles, col: cols[k % cols.length], alpha: .55 + rnd() * .35,
+                   ph: rnd() * 6.28, sp: .25 + rnd() * .35 });
+  }
+  const bez = (p, t) => {
+    const u = 1 - t;
+    return [u*u*u*p[0][0] + 3*u*u*t*p[1][0] + 3*u*t*t*p[2][0] + t*t*t*p[3][0],
+            u*u*u*p[0][1] + 3*u*u*t*p[1][1] + 3*u*t*t*p[2][1] + t*t*t*p[3][1]];
+  };
+  const splats = Array.from({ length: 22 }, () => ({ x: rnd() * W, y: rnd() * H, r: U * (.3 + rnd() * rnd() * 2.6),
+                                                     c: cols[Math.floor(rnd() * cols.length)], a: .3 + rnd() * .5 }));
+  draw = t => {
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.clearRect(0, 0, cv.width, cv.height);
+    // лёгкий общий «наплыв» камеры
+    const sc = 1.04 + .03 * Math.sin(t * .35);
+    g.setTransform(sc, 0, 0, sc, W * .06 + W * (1 - sc) / 2 + Math.sin(t * .2) * U * 2 * drift, H * .06 + H * (1 - sc) / 2);
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    for (const st of strokes) {
+      const SEG = 56;
+      const pts = [];
+      for (let i = 0; i <= SEG; i++) {
+        const tt = i / SEG;
+        const [x, y] = bez(st.p, tt);
+        const [x2, y2] = bez(st.p, Math.min(tt + .01, 1));
+        let nx = -(y2 - y), ny = x2 - x; const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l;
+        // мазок «дышит»: волна по длине, медленная во времени
+        const w = Math.sin(tt * 5 + st.ph + t * st.sp) * U * 2.2 * drift;
+        pts.push([x + nx * w, y + ny * w, nx, ny]);
+      }
+      g.strokeStyle = st.col;
+      for (const b of st.bristles) {
+        g.globalAlpha = st.alpha * b.a;
+        g.lineWidth = b.lw;
+        g.beginPath();
+        const i0 = Math.floor(b.start * SEG), i1 = Math.floor(b.end * SEG);
+        for (let i = i0; i <= i1; i++) {
+          const [x, y, nx, ny] = pts[i];
+          const j = Math.sin(i * .9 + b.wob) * U * .25;
+          const o = b.o * (1 - .25 * Math.pow(Math.abs(i / SEG - .5) * 2, 3)) + j;
+          i === i0 ? g.moveTo(x + nx * o, y + ny * o) : g.lineTo(x + nx * o, y + ny * o);
+        }
+        if (b.light) { g.save(); g.strokeStyle = 'rgba(255,255,255,.5)'; g.globalAlpha *= .35; g.stroke(); g.restore(); }
+        else g.stroke();
+      }
+    }
+    for (const p of splats) {
+      g.globalAlpha = p.a; g.fillStyle = p.c;
+      g.beginPath(); g.arc(p.x, p.y + Math.sin(t * .4 + p.x) * U * .4, p.r, 0, 6.29); g.fill();
+    }
+    g.globalAlpha = 1;
+  };
+  draw(0);
+};
+window.seek = t => draw(t);
+</script></body></html>

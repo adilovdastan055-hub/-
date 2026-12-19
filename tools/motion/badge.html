@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_base.css"><style>
+/* Значок/логотип в углу на весь ролик. params: src (путь/URL/data:), x, y — центр (доли кадра),
+   size — высота (доля ширины), delay — появление, label — подпись рядом (необязательно) */
+#wrap { animation: none; }
+#b { position: absolute; display: flex; align-items: center; gap: calc(var(--u) * 1.6);
+     transform: translate(-50%, -50%); animation: bIn .6s cubic-bezier(.2,.9,.3,1.4) both; }
+#b img { filter: drop-shadow(0 calc(var(--u) * .6) calc(var(--u) * 1.2) rgba(0,0,0,.45)); }
+#b span { font-family: 'Montserrat'; font-weight: 800; font-size: calc(var(--u) * 3.4); color: #fff; letter-spacing: .06em;
+          text-transform: uppercase; line-height: 1.05; text-shadow: 0 .08em .3em rgba(0,0,0,.6); }
+@keyframes bIn { from { opacity: 0; transform: translate(-50%, -50%) scale(.3) rotate(-30deg); }
+                 to { opacity: 1; transform: translate(-50%, -50%); } }
+</style></head><body><div id="wrap"><div id="b"></div></div><script src="_base.js"></script><script>
+window.setup = () => {
+  css('--u', U + 'px');
+  const b = document.getElementById('b');
+  Object.assign(b.style, { left: (P.x ?? .14) * W + 'px', top: (P.y ?? .15) * H + 'px', animationDelay: (P.delay || 0) + 's' });
+  const i = el('img', null, b); i.src = P.src; i.style.height = (P.size || .14) * W + 'px';
+  if (P.label) { const s = el('span', null, b); s.innerHTML = P.label; }
+};
+</script></body></html>
