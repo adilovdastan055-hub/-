@@ -1,0 +1,6 @@
+// node cli.mjs sheet|render|script <история.mjs> <выход> [папка озвучки]
+import fs from 'fs'; import path from 'path'; import { pathToFileURL } from 'url'; import { render, build } from './engine.mjs';
+const [, , cmd, file, out, voice] = process.argv; const story = (await import(pathToFileURL(path.resolve(file)))).default;
+if (cmd === 'sheet') { const B = await render(story, out, { stills: 1, fr: process.env.FR?.split(',').map(Number), cols: +process.env.COLS || 0, w: +process.env.TW || 0 }); console.log(story.id, B.dur.toFixed(1) + 'с', B.shots.length + ' сцен'); }
+else if (cmd === 'render') { const B = await render(story, out, { voice }); fs.writeFileSync(out.replace(/\.mp4$/, '.cues.json'), JSON.stringify({ dur: B.dur, cues: B.cues, voice: B.shots.filter(s => s.voice).map(s => ({ f: s.voice, t: s.T0 + .08 })) })); console.log(story.id, B.dur.toFixed(1)); }
+else { const B = build(story); const f = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`; fs.writeFileSync(out, `${story.title}\n\nТЕКСТ ДЛЯ ОЗВУЧКИ (целиком)\n${B.shots.map(s => s.say.replace(/\*/g, '')).join(' ')}\n\nПО СЦЕНАМ (номер файла озвучки — время — текст)\n${B.shots.map((s, i) => `${String(i + 1).padStart(2, '0')}  ${f(s.T0)}–${f(s.T0 + s.dur)}  ${s.say.replace(/\*/g, '')}`).join('\n')}\n`); }
