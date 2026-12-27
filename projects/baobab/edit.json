@@ -91,13 +91,5 @@
    "color": "#FFF6E0"
   }
  ],
- "music": {
-  "src": "output/baobab/montazh/music.wav",
-  "volume": 0.3,
-  "duck": true,
-  "fade_in": 0.2,
-  "fade_out": 2,
-  "loop": false
- },
  "loudness": -14
 }
