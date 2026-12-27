@@ -1,0 +1,103 @@
+{
+ "output": {
+  "path": "output/baobab/multik_720p.mp4",
+  "size": [
+   720,
+   1280
+  ],
+  "fps": 25,
+  "crf": 17
+ },
+ "defaults": {
+  "fit": "cover",
+  "grade": "none",
+  "transition": "cut"
+ },
+ "clips": [
+  {
+   "src": "output/baobab/nachalo_720p.mp4",
+   "transition": "cut"
+  },
+  {
+   "src": "output/baobab/montazh/3a.mp4",
+   "transition": "cut"
+  },
+  {
+   "src": "output/baobab/montazh/3b.mp4",
+   "transition": "cut"
+  },
+  {
+   "src": "output/baobab/scene4_720p.mp4",
+   "transition": "cut",
+   "volume": 1.25
+  },
+  {
+   "src": "output/baobab/montazh/5.mp4",
+   "transition": "cut"
+  },
+  {
+   "src": "output/baobab/montazh/6b.mp4",
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   }
+  },
+  {
+   "src": "output/baobab/montazh/7.mp4",
+   "transition": {
+    "type": "fade",
+    "duration": 0.4
+   },
+   "volume": 1.0
+  },
+  {
+   "src": "output/baobab/montazh/8b.mp4",
+   "transition": {
+    "type": "fade",
+    "duration": 0.5
+   },
+   "freeze_end": 0.6
+  },
+  {
+   "src": "output/baobab/montazh/9.mp4",
+   "transition": "cut"
+  }
+ ],
+ "overlays": [
+  {
+   "text": "Настоящий друг",
+   "start": 55.6,
+   "end": 59.6,
+   "anim": "fade",
+   "pos": [
+    0.5,
+    0.105
+   ],
+   "size": 0.108,
+   "font": "Montserrat ExtraBold",
+   "color": "#FFF6E0"
+  },
+  {
+   "text": "проигрывает молча",
+   "start": 56.1,
+   "end": 59.6,
+   "anim": "fade",
+   "pos": [
+    0.5,
+    0.158
+   ],
+   "size": 0.108,
+   "font": "Montserrat ExtraBold",
+   "color": "#FFF6E0"
+  }
+ ],
+ "music": {
+  "src": "output/baobab/montazh/music.wav",
+  "volume": 0.3,
+  "duck": true,
+  "fade_in": 0.2,
+  "fade_out": 2,
+  "loop": false
+ },
+ "loudness": -14
+}
