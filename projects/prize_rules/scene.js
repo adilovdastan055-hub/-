@@ -4,9 +4,13 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-window.DURATION = 30.5;
+window.DURATION = 37;
+// паузы на чтение: [начало, конец, сколько секунд добавить] — на участке сцена плавно замедляется; удары и появления не трогаем
+const HOLDS = [[2.25, 2.62, .7], [6.7, 7.15, .9], [12.0, 13.05, 1.5], [17.2, 18.05, 1.2], [23.5, 24.55, 1.0]];
+const toOut = s => s + HOLDS.reduce((v, [a, b, add]) => { const x = Math.max(0, Math.min(1, (s - a) / (b - a))); return v + add * x * x * (3 - 2 * x); }, 0);
+const toScene = o => { let a = 0, b = o; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; toOut(m) < o ? a = m : b = m; } return b; };
 const SFX = window.SFX = [];
-const fx = (name, t, vol = 1, o = {}) => SFX.push({ name, t: +t.toFixed(3), vol, ...o });
+const fx = (name, t, vol = 1, o = {}) => SFX.push({ name, t: +toOut(t).toFixed(3), vol, ...o });
 const INK = '#17201C', CREAM = '#F5EAD3', GREEN = '#0A6B4E', NAVY = '#1C2B52', ORANGE = '#FF6A3A', GOLD = '#FFC93C', RED = '#FF4B3A';
 
 // ── математика ──
@@ -193,7 +197,7 @@ const cards = [[NAVY, '#fff', 'lock', 'Главный приз', 'пауза 3 �
 [0, 1, 2].forEach(i => fx('pop', 26.27 + i * .1, .4, { pitch: .8 + i * .12, pan: i * .5 - .5 })); fx('thud', 27.12, .5); fx('bell', 27.15, .6); fx('sparkle', 27.25, .4);
 
 const dm = new THREE.Object3D();
-window.seek = t => {
+window.seek = o => { const t = toScene(o);
   for (const b of bgs) { const x = p(t, b.t, b.d); b.e.style.visibility = x > 0 ? 'visible' : 'hidden'; b.e.style.clipPath = x >= 1 ? 'none' : `circle(${130 * io(x)}% at ${b.x}% ${b.y}%)`; }
   drawLines(t);
   cards.forEach((e, i) => { const x = p(t, CARD[i], .55); e.style.visibility = x > 0 ? 'visible' : 'hidden'; const s = i % 2 ? 1 : -1; e.style.transform = `translateX(${s * 1100 * (1 - back(x))}px) rotate(${s * 6 * (1 - outC(x))}deg)`; });
