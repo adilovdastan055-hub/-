@@ -1,5 +1,8 @@
-"""Синтез звуковых эффектов (без внешних библиотек звуков): whoosh, impact, pop, riser, click."""
-from .util import WORK, ffmpeg
+"""Звуковые эффекты: синтез (whoosh, impact, pop, riser, click, ding) + библиотека CC0-звуков tools/sfx/
+(Kenney, freesound CC0 — список, источники и точка пика в tools/sfx/library.json)."""
+import json
+
+from .util import TOOLS, WORK, ffmpeg
 
 SR = 48000
 RECIPES = {
@@ -21,7 +24,14 @@ RECIPES = {
 PEAK = {"whoosh": 0.38, "swoosh": 0.18, "impact": 0.0, "pop": 0.0, "click": 0.0, "riser": 1.5, "ding": 0.0}
 
 
+LIB_DIR = TOOLS / "sfx"
+LIBRARY = json.loads((LIB_DIR / "library.json").read_text()) if (LIB_DIR / "library.json").exists() else {}
+PEAK.update({k: v["peak"] for k, v in LIBRARY.items()})
+
+
 def sfx_path(name):
+    if name in LIBRARY:
+        return LIB_DIR / LIBRARY[name]["file"]
     if name not in RECIPES:
         return None
     d = WORK / "sfx"

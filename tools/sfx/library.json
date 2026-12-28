@@ -1,0 +1,346 @@
+{
+ "whoosh_slide": {
+  "file": "whoosh_slide.wav",
+  "category": "whoosh",
+  "peak": 0.256,
+  "duration": 0.573,
+  "source": "Woosh Slide In — https://freesound.org/s/184325/ (через github.com/editin-labs/free-sound-effects-for-video)",
+  "license": "CC0-1.0"
+ },
+ "whoosh_whip": {
+  "file": "whoosh_whip.wav",
+  "category": "whoosh",
+  "peak": 0.056,
+  "duration": 0.663,
+  "source": "Whip Swoosh — https://freesound.org/s/72190/ (через github.com/editin-labs/free-sound-effects-for-video)",
+  "license": "CC0-1.0"
+ },
+ "whoosh_fast": {
+  "file": "whoosh_fast.wav",
+  "category": "whoosh",
+  "peak": 0.101,
+  "duration": 0.849,
+  "source": "Swish Swipe — https://freesound.org/s/877976/ (через github.com/editin-labs/free-sound-effects-for-video)",
+  "license": "CC0-1.0"
+ },
+ "whoosh_clean": {
+  "file": "whoosh_clean.wav",
+  "category": "whoosh",
+  "peak": 0.046,
+  "duration": 0.436,
+  "source": "Swipe Whoosh Clean — https://freesound.org/s/60007/ (через github.com/editin-labs/free-sound-effects-for-video)",
+  "license": "CC0-1.0"
+ },
+ "whoosh_space": {
+  "file": "whoosh_space.wav",
+  "category": "whoosh",
+  "peak": 0.236,
+  "duration": 0.99,
+  "source": "Space Swoosh Bright — https://freesound.org/s/220191/ (через github.com/editin-labs/free-sound-effects-for-video)",
+  "license": "CC0-1.0"
+ },
+ "whoosh_hit": {
+  "file": "whoosh_hit.wav",
+  "category": "whoosh",
+  "peak": 0.068,
+  "duration": 0.386,
+  "source": "Cinematic Whoosh Hit — https://freesound.org/s/127196/ (через github.com/editin-labs/free-sound-effects-for-video)",
+  "license": "CC0-1.0"
+ },
+ "whoosh_hit2": {
+  "file": "whoosh_hit2.wav",
+  "category": "whoosh",
+  "peak": 0.123,
+  "duration": 0.489,
+  "source": "Cinematic Whoosh Hit Alt — https://freesound.org/s/127197/ (через github.com/editin-labs/free-sound-effects-for-video)",
+  "license": "CC0-1.0"
+ },
+ "whoosh_trailer": {
+  "file": "whoosh_trailer.wav",
+  "category": "whoosh",
+  "peak": 0.529,
+  "duration": 1.619,
+  "source": "Sliding Trailer Woosh — https://freesound.org/s/171255/ (через github.com/editin-labs/free-sound-effects-for-video)",
+  "license": "CC0-1.0"
+ },
+ "text_pop": {
+  "file": "text_pop.wav",
+  "category": "text",
+  "peak": 0.01,
+  "duration": 0.054,
+  "source": "Blop Pop Sound — https://freesound.org/s/161628/ (через github.com/editin-labs/free-sound-effects-for-video)",
+  "license": "CC0-1.0"
+ },
+ "text_bubble": {
+  "file": "text_bubble.wav",
+  "category": "text",
+  "peak": 0.038,
+  "duration": 0.242,
+  "source": "Bubble Wrap Pop — https://freesound.org/s/217761/ (через github.com/editin-labs/free-sound-effects-for-video)",
+  "license": "CC0-1.0"
+ },
+ "text_drop": {
+  "file": "text_drop.wav",
+  "category": "text",
+  "peak": 0.005,
+  "duration": 0.202,
+  "source": "Kenney — Interface Sounds (kenney.nl), github.com/Calinou/kenney-interface-sounds",
+  "license": "CC0-1.0"
+ },
+ "text_drop2": {
+  "file": "text_drop2.wav",
+  "category": "text",
+  "peak": 0.005,
+  "duration": 0.295,
+  "source": "Kenney — Interface Sounds (kenney.nl), github.com/Calinou/kenney-interface-sounds",
+  "license": "CC0-1.0"
+ },
+ "text_max": {
+  "file": "text_max.wav",
+  "category": "text",
+  "peak": 0.16,
+  "duration": 0.205,
+  "source": "Kenney — Interface Sounds (kenney.nl), github.com/Calinou/kenney-interface-sounds",
+  "license": "CC0-1.0"
+ },
+ "text_max2": {
+  "file": "text_max2.wav",
+  "category": "text",
+  "peak": 0.065,
+  "duration": 0.388,
+  "source": "Kenney — Interface Sounds (kenney.nl), github.com/Calinou/kenney-interface-sounds",
+  "license": "CC0-1.0"
+ },
+ "text_select": {
+  "file": "text_select.wav",
+  "category": "text",
+  "peak": 0.011,
+  "duration": 0.375,
+  "source": "Kenney — Interface Sounds (kenney.nl), github.com/Calinou/kenney-interface-sounds",
+  "license": "CC0-1.0"
+ },
+ "text_bong": {
+  "file": "text_bong.wav",
+  "category": "text",
+  "peak": 0.006,
+  "duration": 0.132,
+  "source": "Kenney — Interface Sounds (kenney.nl), github.com/Calinou/kenney-interface-sounds",
+  "license": "CC0-1.0"
+ },
+ "text_pluck": {
+  "file": "text_pluck.wav",
+  "category": "text",
+  "peak": 0.005,
+  "duration": 0.112,
+  "source": "Kenney — Interface Sounds (kenney.nl), github.com/Calinou/kenney-interface-sounds",
+  "license": "CC0-1.0"
+ },
+ "text_pluck2": {
+  "file": "text_pluck2.wav",
+  "category": "text",
+  "peak": 0.005,
+  "duration": 0.181,
+  "source": "Kenney — Interface Sounds (kenney.nl), github.com/Calinou/kenney-interface-sounds",
+  "license": "CC0-1.0"
+ },
+ "type_tick": {
+  "file": "type_tick.wav",
+  "category": "type",
+  "peak": 0.005,
+  "duration": 0.023,
+  "source": "Kenney — Interface Sounds (kenney.nl), github.com/Calinou/kenney-interface-sounds",
+  "license": "CC0-1.0"
+ },
+ "type_tick2": {
+  "file": "type_tick2.wav",
+  "category": "type",
+  "peak": 0.038,
+  "duration": 0.046,
+  "source": "Kenney — Interface Sounds (kenney.nl), github.com/Calinou/kenney-interface-sounds",
+  "license": "CC0-1.0"
+ },
+ "type_click": {
+  "file": "type_click.wav",
+  "category": "type",
+  "peak": 0.013,
+  "duration": 0.038,
+  "source": "Kenney — UI Audio (kenney.nl), github.com/Calinou/kenney-ui-audio",
+  "license": "CC0-1.0"
+ },
+ "type_click2": {
+  "file": "type_click2.wav",
+  "category": "type",
+  "peak": 0.014,
+  "duration": 0.035,
+  "source": "Kenney — UI Audio (kenney.nl), github.com/Calinou/kenney-ui-audio",
+  "license": "CC0-1.0"
+ },
+ "ui_click": {
+  "file": "ui_click.wav",
+  "category": "ui",
+  "peak": 0.008,
+  "duration": 0.3,
+  "source": "Mouse Click Clean — https://freesound.org/s/256455/ (через github.com/editin-labs/free-sound-effects-for-video)",
+  "license": "CC0-1.0"
+ },
+ "ui_click_short": {
+  "file": "ui_click_short.wav",
+  "category": "ui",
+  "peak": 0.101,
+  "duration": 0.166,
+  "source": "Mouse Click — https://freesound.org/s/503275/ (через github.com/editin-labs/free-sound-effects-for-video)",
+  "license": "CC0-1.0"
+ },
+ "ui_rollover": {
+  "file": "ui_rollover.wav",
+  "category": "ui",
+  "peak": 0.01,
+  "duration": 0.045,
+  "source": "Kenney — UI Audio (kenney.nl), github.com/Calinou/kenney-ui-audio",
+  "license": "CC0-1.0"
+ },
+ "ui_switch": {
+  "file": "ui_switch.wav",
+  "category": "ui",
+  "peak": 0.029,
+  "duration": 0.504,
+  "source": "Kenney — Interface Sounds (kenney.nl), github.com/Calinou/kenney-interface-sounds",
+  "license": "CC0-1.0"
+ },
+ "ui_toggle": {
+  "file": "ui_toggle.wav",
+  "category": "ui",
+  "peak": 0.009,
+  "duration": 0.141,
+  "source": "Kenney — Interface Sounds (kenney.nl), github.com/Calinou/kenney-interface-sounds",
+  "license": "CC0-1.0"
+ },
+ "ui_scroll": {
+  "file": "ui_scroll.wav",
+  "category": "ui",
+  "peak": 0.65,
+  "duration": 1.012,
+  "source": "Kenney — Interface Sounds (kenney.nl), github.com/Calinou/kenney-interface-sounds",
+  "license": "CC0-1.0"
+ },
+ "ui_open": {
+  "file": "ui_open.wav",
+  "category": "ui",
+  "peak": 0.303,
+  "duration": 0.31,
+  "source": "Kenney — Interface Sounds (kenney.nl), github.com/Calinou/kenney-interface-sounds",
+  "license": "CC0-1.0"
+ },
+ "glass_1": {
+  "file": "glass_1.wav",
+  "category": "glass",
+  "peak": 0.005,
+  "duration": 0.129,
+  "source": "Kenney — Interface Sounds (kenney.nl), github.com/Calinou/kenney-interface-sounds",
+  "license": "CC0-1.0"
+ },
+ "glass_2": {
+  "file": "glass_2.wav",
+  "category": "glass",
+  "peak": 0.005,
+  "duration": 0.132,
+  "source": "Kenney — Interface Sounds (kenney.nl), github.com/Calinou/kenney-interface-sounds",
+  "license": "CC0-1.0"
+ },
+ "glitch_digital": {
+  "file": "glitch_digital.wav",
+  "category": "glitch",
+  "peak": 0.296,
+  "duration": 0.632,
+  "source": "Digital Error — https://freesound.org/s/349899/ (через github.com/editin-labs/free-sound-effects-for-video)",
+  "license": "CC0-1.0"
+ },
+ "glitch_tiny": {
+  "file": "glitch_tiny.wav",
+  "category": "glitch",
+  "peak": 0.006,
+  "duration": 0.029,
+  "source": "Short Glitch — https://freesound.org/s/249705/ (через github.com/editin-labs/free-sound-effects-for-video)",
+  "license": "CC0-1.0"
+ },
+ "glitch_corrupt": {
+  "file": "glitch_corrupt.wav",
+  "category": "glitch",
+  "peak": 0.035,
+  "duration": 0.699,
+  "source": "Glitch Corruption — https://freesound.org/s/348585/ (через github.com/editin-labs/free-sound-effects-for-video)",
+  "license": "CC0-1.0"
+ },
+ "glitch_short": {
+  "file": "glitch_short.wav",
+  "category": "glitch",
+  "peak": 0.005,
+  "duration": 0.036,
+  "source": "Kenney — Interface Sounds (kenney.nl), github.com/Calinou/kenney-interface-sounds",
+  "license": "CC0-1.0"
+ },
+ "impact_punch": {
+  "file": "impact_punch.wav",
+  "category": "impact",
+  "peak": 0.15,
+  "duration": 0.845,
+  "source": "Punch Impact — https://freesound.org/s/104183/ (через github.com/editin-labs/free-sound-effects-for-video)",
+  "license": "CC0-1.0"
+ },
+ "impact_hit": {
+  "file": "impact_hit.wav",
+  "category": "impact",
+  "peak": 0.03,
+  "duration": 0.598,
+  "source": "Punch Hit — https://freesound.org/s/118513/ (через github.com/editin-labs/free-sound-effects-for-video)",
+  "license": "CC0-1.0"
+ },
+ "impact_sub": {
+  "file": "impact_sub.wav",
+  "category": "impact",
+  "peak": 0.146,
+  "duration": 1.799,
+  "source": "Dance Bass Sub Hit — https://freesound.org/s/251462/ (через github.com/editin-labs/free-sound-effects-for-video)",
+  "license": "CC0-1.0"
+ },
+ "chime_success": {
+  "file": "chime_success.wav",
+  "category": "chime",
+  "peak": 0.018,
+  "duration": 0.9,
+  "source": "Success Power Up Chime — https://freesound.org/s/242501/ (через github.com/editin-labs/free-sound-effects-for-video)",
+  "license": "CC0-1.0"
+ },
+ "chime_ping": {
+  "file": "chime_ping.wav",
+  "category": "chime",
+  "peak": 0.009,
+  "duration": 0.995,
+  "source": "Single Ping Tone — https://freesound.org/s/341871/ (через github.com/editin-labs/free-sound-effects-for-video)",
+  "license": "CC0-1.0"
+ },
+ "chime_blip": {
+  "file": "chime_blip.wav",
+  "category": "chime",
+  "peak": 0.089,
+  "duration": 0.472,
+  "source": "Clean Blip Notification — https://freesound.org/s/264828/ (через github.com/editin-labs/free-sound-effects-for-video)",
+  "license": "CC0-1.0"
+ },
+ "chime_glock": {
+  "file": "chime_glock.wav",
+  "category": "chime",
+  "peak": 0.151,
+  "duration": 1.6,
+  "source": "Glockenspiel Success Sound — https://freesound.org/s/456965/ (через github.com/editin-labs/free-sound-effects-for-video)",
+  "license": "CC0-1.0"
+ },
+ "chime_confirm": {
+  "file": "chime_confirm.wav",
+  "category": "chime",
+  "peak": 0.005,
+  "duration": 0.562,
+  "source": "Kenney — Interface Sounds (kenney.nl), github.com/Calinou/kenney-interface-sounds",
+  "license": "CC0-1.0"
+ }
+}
