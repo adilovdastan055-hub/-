@@ -24,7 +24,7 @@ const R=s=>{let x=Math.sin(s*127.1+3.7)*43758.5;return x-Math.floor(x)};
 const D=(tag,cls,par,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;par.appendChild(e);return e};
 const ups=[],scenes=[],pics={};
 // ---------- сцена: цветная бумага + рваная земля
-const PAL={blue:'#1f4b9c',yellow:'#e2ad1e',green:'#1f7245',red:'#b8241d',cream:'#d8c795',navy:'#122a5e',orange:'#db7420',teal:'#14706c',black:'#222325'};
+const PAL={blue:'#1f4b9c',yellow:'#e2ad1e',green:'#1f7245',red:'#b8241d',cream:'#d8c795',navy:'#122a5e',orange:'#db7420',teal:'#14706c',purple:'#54308c',black:'#222325'};
 function scene(col,a,b,o={}){
   const el=D('div','sc',document.body),cv=D('canvas','',el),inn=D('div','in',el);cv.width=W;cv.height=H;
   const S={el,inn,a,b,col,g:o.g||1330,shake:[]};scenes.push(S);
@@ -57,7 +57,7 @@ function put(S,src,o){
     const b=Math.floor(t*8);if(!o.still){r+=(R(sd+b*3)-.5)*1.1;x+=(R(sd+b*5)-.5)*2}
     e.style.opacity=op;e.style.visibility=op<=0?'hidden':'visible';e.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${s},${s*sy})`}});return e}
 // ---------- тексты
-const INK={blue:['#f8f5ec','#ffcf3a'],yellow:['#17130c','#8d2a12'],green:['#f8f5ec','#ffcf3a'],red:['#f8f5ec','#ffcf3a'],cream:['#17130c','#c22a1c'],navy:['#f8f5ec','#ffcf3a'],orange:['#17130c','#fff8e6'],teal:['#f8f5ec','#ffcf3a'],black:['#f8f5ec','#ffcf3a']};
+const INK={blue:['#f8f5ec','#ffcf3a'],yellow:['#17130c','#8d2a12'],green:['#f8f5ec','#ffcf3a'],red:['#f8f5ec','#ffcf3a'],cream:['#17130c','#c22a1c'],navy:['#f8f5ec','#ffcf3a'],orange:['#17130c','#fff8e6'],teal:['#f8f5ec','#ffcf3a'],purple:['#f8f5ec','#ffcf3a'],black:['#f8f5ec','#ffcf3a']};
 function words(S,cls,y,size,list,o={}){ // list: [[слово,время],...]
   const e=D('div','tx '+cls,S.inn);e.style.top=y+'px';e.style.fontSize=size+'px';e.style.zIndex=30;const[c1,c2]=INK[S.col];
   const sp=list.map(([w,t],i)=>{const s=D('span','',e,w);if(i<list.length-1)e.appendChild(document.createTextNode(' '));return[s,t]});
@@ -78,30 +78,32 @@ function truck(S,o){const box=D('div','',document.createElement('div'));D('img',
 
 const clouds=(S,l)=>l.forEach(([x,y,w],i)=>{const n='http://www.w3.org/2000/svg',s=document.createElementNS(n,'svg');s.setAttribute('viewBox','0 0 300 150');s.style.width='100%';s.innerHTML='<path d="M30 140Q2 138 8 110Q12 88 40 90Q44 52 84 56Q104 10 152 26Q190 6 214 44Q256 38 260 78Q296 82 292 114Q290 140 262 140Z" fill="#efefec" stroke="#fff" stroke-width="7"/><path d="M84 56Q104 10 152 26Q190 6 214 44Q190 30 170 46Q140 30 120 50Q100 46 84 56Z" fill="#b9b9b7" opacity=".7"/><path d="M40 90Q60 74 80 92" stroke="#c4c4c2" stroke-width="6" fill="none"/>';put(S,s,{x,y,w,t:S.a+.1+i*.08,a:'pop',z:1,m:t=>({x:Math.sin(t*.7+i)*14})})});
 
+// точка на полу внутри сетки (u: слева направо, rw: ряд вверх); сетка: центр cx, низ cy, ширина w
+const inCage=(cx,cy,w,u,rw,dh=.17)=>({x:cx-w/2+w*(.12+.70*u),y:cy-1.1*w*(1-(u<.68?lerp(.66,.90,u/.68):lerp(.90,.70,(u-.68)/.32)))-rw*w*dh});
 /* ================= СЦЕНЫ (время — секунды исходника) ================= */
 { // 1. Сетки и контейнеры
  const S=scene('blue',2.35,10.15,{houses:1});clouds(S,[[210,800,250],[900,690,180]]);
  words(S,'head',250,132,[['СЕТКИ',2.86]],{out:6.75});words(S,'hand',400,92,[['для',3.54],['ПЭТ-бутылок',4.0]],{out:6.75});
  const mv=t=>({x:lerp(0,-275,io((t-6.7)/.6)),s:lerp(1,.68,io((t-6.7)/.6))});
- for(let i=0;i<9;i++){const c=i%5,rw=i<5?0:1;const x=540+(c-2+(rw?.5:0))*104,y=1272-rw*150;
-  put(S,'bottle',{x,y,w:92,t:3.65+i*.2,a:'drop',z:4,r:(R(i+9)-.5)*36,h:1200,s:i%2?'bottle':'bottle2',sd:.32,v:.75,m:t=>{const p=io((t-6.7)/.6);return{x:p*(-275-(x-540)*.32),y:p*(1356-y)*.32,s:1-.32*p}}})}
- put(S,'cage',{x:540,y:1360,w:640,t:2.75,a:'up',z:6,s:'thud',sd:.3,v:.8,m:mv});
+ for(let i=0;i<10;i++){const q=inCage(540,1400,620,i<5?i/4:.16+(i-5)*.17,i<5?0:1,.17);
+  put(S,'bottle',{x:q.x,y:q.y,w:68,t:3.65+i*.19,a:'drop',z:4,r:(R(i+9)-.5)*36,h:1200,s:i%2?'bottle':'bottle2',sd:.32,v:.75,m:t=>{const p=io((t-6.7)/.6);return{x:p*(-275-(q.x-540)*.32),y:p*(1400-q.y)*.32,s:1-.32*p}}})}
+ put(S,'cage_y',{x:540,y:1400,w:620,t:2.75,a:'up',z:6,s:'thud',sd:.3,v:.8,m:mv});
  words(S,'head',250,92,[['ВСЁ',6.95],['ОСТАЛЬНОЕ',7.2]]);tag(S,365,94,'В КОНТЕЙНЕРЫ',9.1,'#ffcb2d','#17130c');
- put(S,'bin',{x:805,y:1385,w:440,t:7.1,a:'right',d:.6,z:7,s:'roll'});
- [[715,500],[850,540],[770,470]].forEach(([x,yy],i)=>put(S,'bag',{x,y:1000-i*18,w:170,t:7.8+i*.38,a:'drop',z:6,h:900,s:'bag',sd:.32,r:i*9-8}));
+ put(S,'bin_go',{x:805,y:1430,w:430,t:7.1,a:'right',d:.6,z:7,s:'roll'});
+ [[725,0],[850,0],[785,0]].forEach(([x,yy],i)=>put(S,'bag',{x,y:1070-i*22,w:140,t:7.8+i*.38,a:'drop',z:8,h:900,s:'bag',sd:.32,r:i*9-8}));
 }
 { // 2. Одна машина
- const S=scene('yellow',11.55,17.05,{});clouds(S,[[190,760,230],[880,820,260]]);
+ const S=scene('purple',11.55,17.05,{});clouds(S,[[190,760,230],[880,820,260]]);
  words(S,'head',250,104,[['ОДНА',11.95],['МАШИНА',12.15]]);words(S,'hand',375,90,[['и',13.48],['сетки,',13.76],['и',14.24],['контейнеры',14.7]]);tag(S,490,82,'В РАЗНОМ ПОРЯДКЕ',16.0,'#f6f3ea','#17130c');
  const sw=t=>io((t-15.75)/.7);
- put(S,'cage',{x:215,y:1365,w:350,t:13.7,a:'pop',z:3,s:'thud',m:t=>({x:sw(t)*650,y:-Math.sin(sw(t)*Math.PI)*230})});
- put(S,'bin',{x:865,y:1375,w:310,t:14.9,a:'pop',z:3,s:'thud',m:t=>({x:-sw(t)*650,y:-Math.sin(sw(t)*Math.PI)*60})});sfx('swish',15.85,.8);
+ put(S,'cage_y',{x:215,y:1385,w:350,t:13.7,a:'pop',z:3,s:'thud',m:t=>({x:sw(t)*650,y:-Math.sin(sw(t)*Math.PI)*230})});
+ put(S,'bin_g',{x:860,y:1385,w:350,t:14.9,a:'pop',z:3,s:'thud',m:t=>({x:-sw(t)*650,y:-Math.sin(sw(t)*Math.PI)*60})});sfx('swish',15.85,.8);
  truck(S,{x:540,y:1690,w:860,t:11.9,z:8,s:'truck',m:t=>({x:lerp(-1150,0,oc((t-11.9)/1.5))+Math.sin(t*1.5)*18,y:Math.floor(t*9)%2*-4})});
 }
 { // 3. Рейс 1
  const S=scene('green',18.1,23.35,{covered:1});clouds(S,[[880,830,230]]);
  words(S,'head',250,122,[['РЕЙС',18.45],['№1',18.75]]);words(S,'hand',385,90,[['вывозит',19.88],['только',20.44]]);tag(S,490,112,'СЕТКИ',20.95,'#f6f3ea','#17130c');
- put(S,'cage',{x:180,y:1395,w:330,t:18.5,a:'pop',z:5,s:'thud'});for(let i=0;i<4;i++)put(S,'bottle',{x:90+i*60,y:1375,w:62,t:18.55,a:'pop',z:4,r:(R(i)-.5)*30,out:20+i*.75});
+ put(S,'cage_y',{x:180,y:1420,w:330,t:18.5,a:'pop',z:5,s:'thud'});for(let i=0;i<4;i++)put(S,'bottle',{...inCage(180,1420,330,i/3.2,0),w:50,t:18.55,a:'pop',z:4,r:(R(i)-.5)*30,out:20+i*.75});
  for(let i=0;i<9;i++)fly(S,'bottle',{x0:180,y0:1200,x1:385,y1:1270,w:78,t:19.5+i*.33,h:260,r1:260,d:.5,s:i%2?'bottle':'bottle2',v:.7});
  truck(S,{x:680,y:1420,w:740,t:18.2,z:8,s:'truck',v:.8,fill:[['pile',0,-12,100,0],['pile',-8,32,115,180]],lvl:t=>cl((t-19.9)/2.9),m:t=>({x:lerp(-1200,0,oc((t-18.2)/1.1)),y:Math.floor(t*9)%2*-3})});
  words(S,'hand',645,78,[['забивается',22.04],['ПЭТом',22.75]]);
@@ -109,7 +111,7 @@ const clouds=(S,l)=>l.forEach(([x,y,w],i)=>{const n='http://www.w3.org/2000/svg'
 { // 4. Рейс 2
  const S=scene('red',23.35,27.0,{});clouds(S,[[200,830,230]]);
  words(S,'head',250,122,[['РЕЙС',23.65],['№2',23.8]]);words(S,'hand',385,90,[['вывозит',23.98],['только',24.34]]);tag(S,490,100,'КОНТЕЙНЕРЫ',24.65,'#ffcb2d','#17130c');
- put(S,'bin',{x:175,y:1400,w:300,t:23.6,a:'pop',z:5,s:'thud'});
+ put(S,'bin_go',{x:165,y:1425,w:295,t:23.6,a:'pop',z:5,s:'thud'});
  for(let i=0;i<6;i++)fly(S,'bag',{x0:175,y0:1130,x1:385,y1:1290,w:125,t:24.4+i*.36,h:250,r1:150,d:.5,s:'bag'});
  truck(S,{x:680,y:1420,w:740,t:23.4,z:8,s:'truck',v:.8,fill:[['bag',-2,-8,42,0],['bag',30,-10,42,12],['bag',62,-8,42,-9],['bag',12,38,42,8],['bag',48,40,42,-14],['bag',-14,42,38,4],['bag',76,36,38,4]],lvl:t=>cl((t-24.8)/1.9),m:t=>({x:lerp(-1200,0,oc((t-23.4)/.9)),y:Math.floor(t*9)%2*-3})});
  words(S,'hand',632,78,[['забивается',26.36],['мусором',26.64]]);
@@ -137,12 +139,12 @@ const clouds=(S,l)=>l.forEach(([x,y,w],i)=>{const n='http://www.w3.org/2000/svg'
  tag(S,610,84,'МАКСИМУМ 55%',53.2,'#ffcb2d','#17130c');
 }
 { // 7. Половина — обычный мусор
- const S=scene('orange',54.05,58.5,{houses:1});
+ const S=scene('red',54.05,58.5,{houses:1});
  words(S,'head',250,112,[['ЭТА',54.3],['СЕТКА',54.5]]);words(S,'hand',375,88,[['которую',54.84],['вы',55.06],['видите',55.26],['во',56.4],['дворах',56.58]]);
- for(let i=0;i<15;i++){const c=i%5,rw=Math.floor(i/5);put(S,'bottle',{x:540+(c-2)*122+(rw%2?26:-8),y:1290-rw*140,w:98,t:54.25+i*.03,a:'pop',z:4-rw,r:(R(i+30)-.5)*50,out:c>=3||(c==2&&rw==1)?56.9+rw*.1:null})}
- put(S,'cage',{x:540,y:1390,w:720,t:54.15,a:'up',z:6,s:'thud',sd:.3});
- [[690,1345],[820,1340],[755,1215],[655,1210],[830,1130],[700,1085]].forEach(([x,y],i)=>put(S,'bag',{x,y,w:190,t:56.85+i*.17,a:'drop',z:5,h:1100,s:'bag',sd:.32,r:(i%3-1)*12}));
- tag(S,490,96,'ПОЛОВИНА',57.1,'#f6f3ea','#17130c');tag(S,622,74,'ОБЫЧНЫЙ МУСОР',57.75,'#b8241d','#fff',{r:1.5});
+ for(let i=0;i<15;i++){const rw=Math.floor(i/5),u=rw==0?(i%5)/4:rw==1?.1+(i%5)*.19:.3+(i%5)*.12,q=inCage(540,1420,620,u,rw,.15);put(S,'bottle',{x:q.x,y:q.y,w:66,t:54.25+i*.03,a:'pop',z:4-rw,r:(R(i+30)-.5)*44,out:u>=.5?56.9+rw*.1:null})}
+ put(S,'cage_y',{x:540,y:1420,w:620,t:54.15,a:'up',z:6,s:'thud',sd:.3});
+ [[.6,0],[.88,0],[.72,.3],[.62,1.1],[.84,1.1],[.72,1.8]].forEach(([u,rw],i)=>put(S,'bag',{...inCage(540,1420,620,u,rw,.17),w:188,t:56.85+i*.17,a:'drop',z:5,h:1100,s:'bag',sd:.32,r:(i%3-1)*12}));
+ tag(S,490,96,'ПОЛОВИНА',57.1,'#f6f3ea','#17130c');tag(S,622,74,'ОБЫЧНЫЙ МУСОР',57.75,'#ffcb2d','#17130c',{r:1.5});
 }
 { // 8. Сортировка
  const S=scene('teal',65.35,73.3,{covered:1,g:1640});sfx('belt',65.6,.8);
@@ -181,8 +183,8 @@ SUB.forEach(L=>{L.words=L.slice(1);L.a=L.words[0][1];const ln=[[]];let n=0;L.wor
 // карточки справа
 const cards=[];function card(a,b,css,html,s='pop'){const e=D('div','card',document.body,html);e.style.cssText+=css;cards.push({e,a,b});sfx('slide',a,.55);sfx(s,a+.2,.6);return e}
 const th=(n,w)=>`<div style="background:#1f4b9c;height:235px;display:flex;align-items:flex-end;justify-content:center"><img src="${G+n}.png" style="width:${w}px;margin-bottom:8px"></div>`;
-card(29.2,33.75,'top:560px;width:330px;',th('cage',235)+'<div style="font-size:31px;padding:16px 0 18px"><b style="color:#e3bb5f">Сегодня</b><br>сетка</div>');
-card(31.35,33.75,'top:912px;width:330px;',th('bin',178).replace('#1f4b9c','#b8241d')+'<div style="font-size:31px;padding:16px 0 18px"><b style="color:#e3bb5f">Завтра</b><br>контейнер</div>');
+card(29.2,33.75,'top:560px;width:330px;',th('cage_y',205)+'<div style="font-size:31px;padding:16px 0 18px"><b style="color:#e3bb5f">Сегодня</b><br>сетка</div>');
+card(31.35,33.75,'top:912px;width:330px;',th('bin_g',215).replace('#1f4b9c','#b8241d')+'<div style="font-size:31px;padding:16px 0 18px"><b style="color:#e3bb5f">Завтра</b><br>контейнер</div>');
 card(42.0,44.65,'top:640px;width:340px;padding:30px 10px 34px','<div style="font-size:66px;color:#e3bb5f">1 рейс</div><div style="height:2px;background:#3a4350;margin:20px 34px"></div><div style="font-size:66px">1 вид</div><div style="font-size:28px;margin-top:10px">мусора</div>');
 card(59.0,61.9,'top:640px;width:320px;padding:26px 10px 32px','<div style="font-size:150px;line-height:1;color:#e3bb5f">7</div><div style="font-size:54px">лет</div><div style="font-size:27px;margin-top:14px">и всё ещё<br>не привыкли</div>');
 
