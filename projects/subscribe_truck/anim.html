@@ -1,0 +1,99 @@
+<!doctype html><meta charset=utf8><style>
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;font-family:Inter;color:#fff;background:#0c7a3a}
+#bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,#8be04e 0,#2fae4c 38%,#0b6b38 75%,#064a29 100%)}
+#rays{position:absolute;left:-860px;top:-500px;width:2800px;height:2800px;background:repeating-conic-gradient(#ffffff14 0 9deg,transparent 9deg 18deg);-webkit-mask:radial-gradient(circle,#000 10%,transparent 62%)}
+#stage{position:absolute;inset:0;perspective:2000px;perspective-origin:540px 900px;transform-style:preserve-3d}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;transform-style:preserve-3d}
+#card{position:absolute;zoom:2;width:886px;height:904px;transform-style:preserve-3d}
+#plate{position:absolute;inset:0;border-radius:52px;background:#0b0f14;box-shadow:0 40px 90px #00260fa0,0 0 0 2px #ffffff22}
+.p{position:absolute;white-space:nowrap;line-height:1}.b{font-weight:700}
+.p img{display:block}
+.btn{position:absolute;top:802px;height:66px;border-radius:17px;background:#2b3036;font-weight:700;font-size:32px;display:flex;align-items:center;justify-content:center}
+#sub{left:33px;width:366px;transform-origin:50% 100%;overflow:hidden}
+#sub span{position:absolute;white-space:nowrap}
+.pill{position:absolute;top:598px;height:49px;border:2px solid #262c33;border-radius:25px;font-weight:600;font-size:26px;display:flex;align-items:center;justify-content:center}
+.pt{position:absolute;left:0;top:0}
+</style><div id=bg></div><div id=rays></div><div id=stage><div id=world><div id=card>
+<div id=plate></div>
+<svg class=p style="left:62px;top:16px" width=30 height=46 fill=none stroke=#fff stroke-width=4 stroke-linecap=round stroke-linejoin=round><path d="M25 4 6 23l19 19"/></svg>
+<div class="p b" style="left:149px;top:20px;font-size:39px">tazaoral</div>
+<svg class=p id=bell style="left:674px;top:24px;transform-origin:50% 10%" width=48 height=52 viewBox="0 0 48 52" fill=none stroke=#fff stroke-width=4 stroke-linejoin=round stroke-linecap=round><path id=bellp d="M24 5c-9 0-14 7-14 15 0 10-5 12-5 17 0 2 1 3 3 3h32c2 0 3-1 3-3 0-5-5-7-5-17 0-8-5-15-14-15z"/><path d="M19 45c2 3 8 3 10 0"/></svg>
+<svg class=p style="left:790px;top:34px" width=36 height=12 fill=#fff><circle cx=5 cy=6 r=3.4 /><circle cx=17 cy=6 r=3.4 /><circle cx=29 cy=6 r=3.4 /></svg>
+<div class=p id=ava style="left:33px;top:112px;width:178px;height:178px"><div id=ring style="position:absolute;inset:-11px;border-radius:50%;background:conic-gradient(#d8ff5a,#27c75a,#0fa37a,#d8ff5a)"></div><img src=a/ava.png width=178 style="position:absolute;border-radius:50%;clip-path:circle(49.3%)"></div>
+<div class="p b" style="left:255px;top:104px;font-size:33px;line-height:39px">ОРАЛ ТАЗА СЕРВИС <img src=a/e0.png width=38 style="display:inline;vertical-align:-7px"> ЭКО-<br>СЕРВИС</div>
+<div class="p st" style="left:255px;top:211px"><div class=b style="font-size:36px">443</div><div style="font-size:32px;margin-top:10px">публикации</div></div>
+<div class="p st" style="left:475px;top:211px"><div class=b id=cnt style="font-size:36px;display:inline-flex;height:36px;transform-origin:0 60%">7&#8198;32<span style="position:relative;width:24px;height:44px;margin-top:-4px;overflow:hidden;display:inline-block"><i id=d0 style="position:absolute;top:4px;left:0;font-style:normal">0</i><i id=d1 style="position:absolute;top:4px;left:0;font-style:normal">1</i></span></div><div style="font-size:32px;margin-top:10px">подписчики</div></div>
+<div class="p st" style="left:696px;top:211px"><div class=b style="font-size:36px">100</div><div style="font-size:32px;margin-top:10px">подписки</div></div>
+<div class=p style="left:34px;top:316px;font-size:32px;color:#a2a7b0">Общественные услуги</div>
+<div class="p bio" style="left:35px;top:353px"><img src=a/e1.png width=42></div><div class="p bio" style="left:89px;top:358px;font-size:32px">Сбор, сортировка и утилизация отходов</div>
+<div class="p bio" style="left:35px;top:395px"><img src=a/e2.png width=42></div><div class="p bio" style="left:89px;top:400px;font-size:32px">Быстро, надёжно, экологично</div>
+<div class="p bio" style="left:35px;top:436px"><img src=a/e3.png width=42></div><div class="p bio" style="left:89px;top:441px;font-size:32px">ЭКО-ПУНКТЫ: Ср-Вс / 10:00 - 19:00</div>
+<div class="p bio" style="left:35px;top:477px"><img src=a/e4.png width=42></div><div class="p bio" style="left:89px;top:482px;font-size:32px">Пн-Пт / 09:00 - 18:00 (офис)</div>
+<div class="p b" style="left:35px;top:533px;font-size:31px;display:flex;gap:14px;align-items:center"><svg width=34 height=34 viewBox="0 0 24 24" fill=none stroke=#fff stroke-width=2 stroke-linecap=round><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.700 1.700M14 11a5 5 0 0 0-7.500-.5l-3 3a5 5 0 0 0 7 7l1.700-1.700"/></svg>tazaoral-p1b499n.gamma.si… и еще 3</div>
+<div class=pill style="left:33px;width:220px"><svg width=24 height=24 viewBox="0 0 24 24" fill=none stroke=#fff stroke-width=2 stroke-linecap=round stroke-linejoin=round style="margin-right:8px"><circle cx=12 cy=12 r=10 /><path d="M12 21v-11q0-3 3-3M9 13h6"/></svg>Орал Таза</div><div class=pill style="left:270px;width:160px"><svg width=24 height=24 viewBox="0 0 24 24" fill=none stroke=#fff stroke-width=2 stroke-linecap=round stroke-linejoin=round style="margin-right:8px"><path d="M12 22C6 15 4 13 4 10a8 8 0 0 1 16 0c0 3-2 5-8 12z"/><circle cx=12 cy=10 r=2 /></svg>Места</div><div class=pill style="left:446px;width:402px"><svg width=24 height=24 viewBox="0 0 24 24" fill=none stroke=#fff stroke-width=2 stroke-linecap=round stroke-linejoin=round style="margin-right:8px"><path d="M4 3h4l2 6-3 2c1 3 3 5 6 6l2-3 6 2v4c-9 3-20-8-17-17z"/></svg>Контактная инфор…</div>
+<div class=p style="left:32px;top:690px"><img src=a/fr.png width=120></div>
+<div class=p style="left:168px;top:682px;font-size:31px;line-height:41px">Подписаны: <b>dastanadilov_</b> и<br><b>west_agro_food</b></div>
+<div class=btn id=sub><span id=s0>Подписаться</span><span id=s1>Вы подписаны ✓</span></div>
+<div class=btn style="left:410px;width:366px">Сообщение</div><div class=btn style="left:787px;width:66px;overflow:hidden"><img src=a/add.png width=44></div>
+<svg id=fx style="position:absolute;left:0;top:0;overflow:visible" width=886 height=904></svg>
+<div id=parts></div>
+<div class="p b" id=plus style="left:0;top:0;font-size:60px;font-weight:900;color:#d8ff5a;text-shadow:0 5px 0 #0a5b2d,0 8px 20px #0008">+1</div>
+<div id=truck style="position:absolute;left:0;top:0;width:360px;height:200px;transform-origin:50% 100%"><svg width=360 height=200 viewBox="0 0 360 200" style="overflow:visible;filter:drop-shadow(0 12px 12px #0009)">
+<defs><linearGradient id=g x2=0 y2=1><stop stop-color=#63e06c /><stop offset=1 stop-color=#12953f /></linearGradient><linearGradient id=w x2=0 y2=1><stop stop-color=#fff /><stop offset=1 stop-color=#cfdce2 /></linearGradient></defs>
+<rect x=22 y=140 width=318 height=24 rx=8 fill=#26323a />
+<path d="M36 34 6 66v72q0 12 12 12h34V34z" fill=#0d7a35 /><path d="M14 78h32M14 98h32M14 118h32" stroke=#0a5b2d stroke-width=6 stroke-linecap=round />
+<rect x=40 y=16 width=196 height=134 rx=18 fill=url(#g) /><path d="M52 26h170" stroke=#c9ffb8 stroke-width=6 stroke-linecap=round opacity=.7 /><path d="M40 122q90-44 196-14v24q0 18-18 18H58q-18 0-18-18z" fill=#d8ff5a opacity=.85 />
+<g transform="translate(138 74)"><circle r=39 fill=#fff /><g id=rec fill=none stroke=#12953f stroke-width=9><g id=ar><path d="M-19-9A21 21 0 0 1 12-17"/><path d="M8-30 25-11 3-7z" fill=#12953f stroke=none /></g><use href=#ar transform=rotate(120) /><use href=#ar transform=rotate(240) /></g></g>
+<path d="M246 46h52q14 0 20 13l20 42q4 8 4 16v25q0 10-10 10h-86z" fill=url(#w) /><path d="M268 60h28q8 0 11 7l15 34h-54z" fill=#17303c /><path d="M276 66h12l-10 30h-6z" fill=#fff opacity=.35 /><rect x=262 y=112 width=22 height=6 rx=3 fill=#8fa3ad /><rect x=326 y=118 width=16 height=14 rx=5 fill=#ffe45c /><rect x=262 y=34 width=26 height=13 rx=6 fill=#ff9d1c />
+<g id=wh></g></svg></div>
+</div></div></div><div id=flash style="position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#fff,#e9ffb0 40%,transparent 75%)"></div>
+<script>
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),L=(a,b,x)=>a+(b-a)*x,pr=(t,a,b)=>cl((t-a)/(b-a));
+const oc=x=>1-(1-x)**3,io=x=>x<.5?4*x**3:1-(-2*x+2)**3/2,ic=x=>x*x*x,ob=(x,s=1.9)=>x<=0?0:x>=1?1:1+(s+1)*(x-1)**3+s*(x-1)**2;
+const osc=(t,f,d)=>t<0?0:Math.exp(-d*t)*Math.sin(t*f);
+const HIT=.8; let sd=11;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
+$('wh').innerHTML=[78,128,290].map(x=>`<g transform="translate(${x} 166)"><circle r=30 fill=#141a1f /><g class=wr><circle r=17 fill=#dfe8ec /><path d="M-15 0h30M0-15v30" stroke=#6b7c86 stroke-width=6 /></g></g>`).join('');
+const leaf=c=>`<path d="M0-26C22-14 20 14 0 26C-20 14-22-14 0-26z" fill="${c}"/><path d="M0-20V30" stroke="#0a5b2d" stroke-width="3" opacity=".55"/>`,
+heart=`<path d="M0 22C-34-2-22-24-9-22-3-21 0-16 0-12 0-16 3-21 9-22 22-24 34-2 0 22z" fill="#ff3860"/>`,
+dot=c=>`<circle r=9 fill="${c}"/>`;
+const PS=[...Array(46)].map((_,i)=>{const k=i%6,c=['#7dea4f','#d8ff5a','#27c75a'][i%3];const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.setAttribute('class','pt');e.setAttribute('width',2);e.setAttribute('height',2);e.style.overflow='visible';e.innerHTML=k==4?heart:k==5?dot('#fff'):leaf(c);$('parts').append(e);
+const a=-Math.PI*(.04+.92*R()),v=900+1700*R();return{e,x:60+310*R(),vx:Math.cos(a)*v+280,vy:Math.sin(a)*v,r:R()*360,w:(R()-.5)*900,s:.7+R()*1.1,z:40+R()*260}});
+window.seek=t=>{
+ const e=oc(pr(t,-.1,.34)),ov=osc(t-.2,16,7),zin=io(pr(t,.3,.72)),zout=ob(pr(t,.9,1.3),1.1),z=zin*(1-zout);
+ const fx=L(443,250,z),fy=L(452,735,z),s=L(1.12,1.78,z)*L(.62,1,e)/2;
+ const k=t-HIT,sh=osc(k,75,9);
+ const px=540+sh*16,py=L(900,960,z)+L(1150,0,e)-ov*28+osc(k,38,8)*46;
+ const fl=Math.sin(t*2.4)*1.5;
+ $('world').style.transform=`translate3d(${px}px,${py}px,0) rotateX(${L(58,0,e)+z*14+osc(k,24,6)*-9}deg) rotateY(${L(-34,0,e)+ov*8-z*13+fl*2+osc(t-.95,11,4)*9}deg) rotateZ(${L(-16,0,e)+ov*2-z*4+osc(k,22,6)*2.5}deg) scale(${s}) translate(${-fx*2}px,${-fy*2}px)`;
+ $('rays').style.transform=`rotate(${t*14}deg) scale(${1+osc(k,14,5)*.12})`;
+ document.querySelectorAll('.st').forEach((n,i)=>{const q=ob(pr(t,.1+i*.04,.36+i*.04));n.style.transform=`translateZ(24px) scale(${q})`});
+ document.querySelectorAll('.bio').forEach((n,i)=>{const q=oc(pr(t,.08+(i>>1)*.035,.32+(i>>1)*.035));n.style.transform=`translateX(${(1-q)*-70}px)`;n.style.opacity=q});
+ const rq=ob(pr(t,1.12,1.4),2.5);$('ring').style.transform=`scale(${.86+.14*rq}) rotate(${t*260}deg)`;$('ring').style.opacity=pr(t,1.12,1.18);
+ $('ava').style.transform=`translateZ(50px) scale(${ob(pr(t,.04,.34))*(1+osc(t-1.12,15,6)*.18)}) rotate(${osc(t-1.12,15,6)*-7}deg)`;
+ // кнопка
+ const an=pr(t,.42,.76)*(k<0),pulse=an*Math.sin((t-.42)*22)*.018,sq=k<0?0:Math.exp(-9*k)*Math.cos(k*30);
+ $('sub').style.transform=`translateZ(${20+zin*(1-zout)*26}px) scale(${1+pulse+an*.03+sq*.13},${1+pulse+an*.03-sq*.42})`;
+ $('sub').style.background=k<0?'#4a5df9':`linear-gradient(90deg,#1fb851,#58d64a)`;
+ $('sub').style.boxShadow=k<0?`0 0 ${50*an}px #5b6cffcc`:`0 0 ${20+60*Math.exp(-3*k)}px #7dff6acc`;
+ $('s0').style.opacity=k<0?1:0;$('s1').style.opacity=k<0?0:1;$('s1').style.transform=`scale(${k<0?0:ob(pr(k,0,.24),2.5)})`;
+ // мусоровоз: прыжок -> удар -> отскок -> уезжает вправо
+ let x,y,r,sy=1;const X0=36,Y0=602;
+ if(k<0){const q=pr(t,.4,HIT);x=L(-520,X0,q);y=Y0-(420*(1-q)+520*4*q*(1-q)*.55);r=L(-34,9,q)+osc(q-.0,3,.2)*0;if(q>.85)r=L(r,0,pr(q,.85,1));sy=1+.1*Math.sin(q*3.14)}
+ else{const b=pr(k,.05,.3),h=4*b*(1-b),go=ic(pr(k,.2,.72));x=X0+go*1500;y=Y0-h*95+(k<.05?14*Math.sin(k/.05*Math.PI):0);r=-h*9-go*5+(go>0?-7*Math.sin(cl(go*5)*3.14):0);sy=1-.3*Math.exp(-14*k)*Math.cos(k*34)}
+ $('truck').style.transform=`translate3d(${x}px,${y}px,110px) rotate(${r}deg) scale(${2-sy},${sy})`;$('truck').style.opacity=(t>.4&&k<.72)?1:0;
+ document.querySelectorAll('.wr').forEach(n=>n.setAttribute('transform',`rotate(${x*2})`));$('rec').setAttribute('transform',`rotate(${t*300})`);
+ // ударная волна + скоростные линии
+ let f='';if(k>=0&&k<.45){const q=oc(k/.45);for(const m of[1,.7])f+=`<rect x="${33-230*q*m}" y="${802-190*q*m}" width="${366+460*q*m}" height="${66+380*q*m}" rx="${17+190*q*m}" fill="none" stroke="#eaffb0" stroke-width="${16*(1-q)}" opacity="${1-q}"/>`}
+ if(k>.3&&k<.75){for(let i=0;i<5;i++){const l=80+i*37%130;f+=`<rect x="${x-l-20-i*17}" y="${650+i*29}" width="${l+90}" height="7" rx="3.500" fill="#fff" opacity="${.6*pr(k,.3,.4)}"/>`}}
+ $('fx').innerHTML=f;
+ for(const p of PS){const on=k>=0;p.e.style.opacity=on?1:0;if(!on)continue;const d=(1-Math.exp(-3.1*k))/3.1;
+  p.e.style.transform=`translate3d(${p.x+p.vx*d}px,${800+p.vy*d+900*k*k}px,${p.z*oc(cl(k*3))}px) rotate(${p.r+p.w*k}deg) scale(${p.s*ob(pr(k,0,.14))*(1-ic(pr(k,.55,1.0)))},${p.s*(.55+.45*Math.cos(k*9+p.r))*ob(pr(k,0,.14))*(1-ic(pr(k,.55,1.0)))})`}
+ // +1 летит к счётчику
+ const q=io(pr(k,.06,.4));$('plus').style.opacity=k>.03&&k<.42?1:0;$('plus').style.transform=`translate3d(${L(300,560,q)+90*Math.sin(q*3.14)}px,${L(745,205,q)}px,150px) scale(${ob(pr(k,.03,.16),3)*(1-.45*ic(q))*1.35})`;
+ const c=pr(t,1.19,1.38),cc=ob(c,1.5);$('d0').style.transform=`translateY(${-cc*44}px)`;$('d1').style.transform=`translateY(${(1-cc)*44}px)`;
+ const pop=t<1.19?0:Math.exp(-3.6*(t-1.19))*Math.cos((t-1.19)*13);$('cnt').style.transform=`scale(${1+Math.max(-.08,pop)*.6})`;$('cnt').style.color=t<1.19?'#fff':'#b9ff5a';
+ const bq=ob(pr(t,1.3,1.5),2.6);$('bell').style.transform=`translateZ(40px) scale(${bq}) rotate(${osc(t-1.36,34,3.2)*30}deg)`;$('bellp').setAttribute('fill',t>1.3?'#ffd84a':'none');$('bell').setAttribute('stroke','#ffd84a');
+ $('flash').style.opacity=k<0?0:.32*Math.exp(-18*k);
+};
+if(!window.NOAUTO){const t=+new URLSearchParams(location.search).get('t')||0;seek(t)}
+</script>
